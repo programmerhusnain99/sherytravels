@@ -15,6 +15,7 @@ import { PackagesShowcase } from "@/components/home/packages/PackagesShowcase";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/seo";
 import { PACKAGE_CARDS, type PackageCard } from "@/data/home/packageCards";
+import { pageImages } from "@/lib/umrahImages";
 
 export interface PackageTier {
   star: string; // e.g. "3 Star"
@@ -36,10 +37,8 @@ export interface PackageLandingData {
   description: string;
   crumb: string;
   heroImage: string;
-  /** Per-page images for the package-card grid (owner-provided). */
-  cardImages?: string[];
-  /** Per-page images for the "Explore more packages" showcase. */
-  exploreImages?: string[];
+  /** Folder key under public/images/umrah/pages/<imageKey>/ for owner photos. */
+  imageKey: string;
   h1: string;
   heroIntro: string[];
   packagesHeading?: string;
@@ -84,20 +83,35 @@ export function PackageLandingPage({
   const hilite = splitHeading(data.highlightHeading);
   const plan = splitHeading(data.planHeading);
 
-  const gridCards: PackageCard[] = data.tiers
-    .flatMap((tier) =>
-      tier.rooms.map((r) => ({
-        title: `${tier.star} · ${r.room}`,
-        image: data.heroImage,
-        highlights: [tier.nights, tier.split, "Visa & Transport included"],
-        price: r.price,
-        href: data.path,
-      })),
-    )
-    .map((c, i) => ({ ...c, image: data.cardImages?.[i] ?? c.image }));
+  const img = pageImages(data.imageKey);
 
-  const exploreCards = data.exploreImages
-    ? PACKAGE_CARDS.map((c, i) => ({ ...c, image: data.exploreImages![i] ?? c.image }))
+  // One card per owner-provided image (loops over ALL). Room type/price cycle
+  // through the tiers, so adding an image adds a card.
+  const roomList = data.tiers.flatMap((tier) => tier.rooms.map((r) => ({ tier, r })));
+  const gridCards: PackageCard[] =
+    img.cards.length && roomList.length
+      ? img.cards.map((image, i) => {
+          const { tier, r } = roomList[i % roomList.length];
+          return {
+            title: `${tier.star} · ${r.room}`,
+            image,
+            highlights: [tier.nights, tier.split, "Visa & Transport included"],
+            price: r.price,
+            href: data.path,
+          };
+        })
+      : data.tiers.flatMap((tier) =>
+          tier.rooms.map((r) => ({
+            title: `${tier.star} · ${r.room}`,
+            image: img.hero,
+            highlights: [tier.nights, tier.split, "Visa & Transport included"],
+            price: r.price,
+            href: data.path,
+          })),
+        );
+
+  const exploreCards = img.explore.length
+    ? img.explore.map((image, i) => ({ ...PACKAGE_CARDS[i % PACKAGE_CARDS.length], image }))
     : PACKAGE_CARDS;
 
   return (
@@ -124,7 +138,7 @@ export function PackageLandingPage({
             <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 hidden h-[500px] w-[450px] -translate-x-1/2 rounded-t-[225px] rounded-b-[18px] border border-navy/10 dt:block" />
             <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 -z-0 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(219,183,37,0.12),transparent_70%)]" />
             <div className="hero-float relative h-[360px] w-[300px] overflow-hidden rounded-t-[150px] rounded-b-[16px] bg-lightblue shadow-[0_34px_62px_-26px_rgba(26,62,110,0.5)] dt:h-[480px] dt:w-[420px]">
-              <Image src={data.heroImage} alt={`${data.crumb} Umrah packages`} fill sizes="(max-width:900px) 300px, 420px" priority className="object-cover" />
+              <Image src={img.hero} alt={`${data.crumb} Umrah packages`} fill sizes="(max-width:900px) 300px, 420px" priority className="object-cover" />
             </div>
           </div>
         </Container>

@@ -23,9 +23,15 @@ export function UmrahPackagesCommon({
   /** Per-page images for the "Explore more packages" showcase. */
   exploreImages?: string[];
 }) {
-  const exploreCards = exploreImages
-    ? PACKAGE_CARDS.map((c, i) => ({ ...c, image: exploreImages[i] ?? c.image }))
-    : PACKAGE_CARDS;
+  // One explore card per provided image (loops over ALL of them); card copy
+  // cycles through the shared package blurbs.
+  const exploreCards =
+    exploreImages && exploreImages.length
+      ? exploreImages.map((image, i) => ({
+          ...PACKAGE_CARDS[i % PACKAGE_CARDS.length],
+          image,
+        }))
+      : PACKAGE_CARDS;
 
   return (
     <>

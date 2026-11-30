@@ -10,30 +10,29 @@ import { HERO_DESCRIPTION } from "@/components/sections/heroCopy";
 import { PackageGrid } from "@/components/home/packages/PackageGrid";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/seo";
-import { TIERS, type UmrahTier } from "@/data/umrah/packages";
+import { type UmrahTier } from "@/data/umrah/packages";
 import type { PackageCard } from "@/data/home/packageCards";
+import { pageImages } from "@/lib/umrahImages";
 import { UmrahPackagesCommon } from "./UmrahPackagesCommon";
 
 const PACKAGES_PATH = "/umrah-packages/";
 
-const toCards = (t: UmrahTier): PackageCard[] =>
-  t.rooms.map((r) => ({
-    title: `${t.star} · ${r.room}`,
-    image: r.image,
-    highlights: [t.nights, t.split, "Visa & Transport included"],
-    price: r.price,
-    href: `${PACKAGES_PATH}${t.slug}/`,
-  }));
-
 /** Full tier page (3/4/5-star) for `/umrah-packages/<tier>`. */
 export function UmrahTierPage({ tier }: { tier: UmrahTier }) {
   const path = `${PACKAGES_PATH}${tier.slug}/`;
-  // This tier's rooms first, then the other tiers' rooms — 9 cards for load-more.
-  // Card imagery uses this tier's owner-provided photo set.
-  const pool: PackageCard[] = [
-    ...toCards(tier),
-    ...TIERS.filter((t) => t.slug !== tier.slug).flatMap(toCards),
-  ].map((c, i) => ({ ...c, image: tier.cardImages[i] ?? c.image }));
+  const img = pageImages(tier.slug);
+  // One card per owner-provided image (loops over ALL of them). Room type and
+  // price cycle through this tier's room list, so adding an image adds a card.
+  const pool: PackageCard[] = img.cards.map((image, i) => {
+    const r = tier.rooms[i % tier.rooms.length];
+    return {
+      title: `${tier.star} · ${r.room}`,
+      image,
+      highlights: [tier.nights, tier.split, "Visa & Transport included"],
+      price: r.price,
+      href: path,
+    };
+  });
 
   return (
     <PageShell active="/umrah-packages/" cta={false}>
@@ -65,7 +64,7 @@ export function UmrahTierPage({ tier }: { tier: UmrahTier }) {
             <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 hidden h-[500px] w-[450px] -translate-x-1/2 rounded-t-[225px] rounded-b-[18px] border border-navy/10 dt:block" />
             <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 -z-0 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(219,183,37,0.12),transparent_70%)]" />
             <div className="hero-float relative h-[360px] w-[300px] overflow-hidden rounded-t-[150px] rounded-b-[16px] bg-lightblue shadow-[0_34px_62px_-26px_rgba(26,62,110,0.5)] dt:h-[480px] dt:w-[420px]">
-              <Image src={tier.heroImage} alt={`${tier.star} Umrah packages`} fill sizes="(max-width:900px) 300px, 420px" priority className="object-cover" />
+              <Image src={img.hero} alt={`${tier.star} Umrah packages`} fill sizes="(max-width:900px) 300px, 420px" priority className="object-cover" />
             </div>
           </div>
         </Container>
@@ -90,8 +89,8 @@ export function UmrahTierPage({ tier }: { tier: UmrahTier }) {
 
       {/* Why choose us → Explore → Spiritual highlights → CTA → FAQ */}
       <UmrahPackagesCommon
-        highlightImage={tier.highlightImage}
-        exploreImages={tier.exploreImages}
+        highlightImage={img.highlight}
+        exploreImages={img.explore}
         cta={{
           eyebrow: "Plan your Umrah",
           headingBefore: `Ready to Begin Your ${tier.star} Umrah `,

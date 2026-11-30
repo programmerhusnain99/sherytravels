@@ -6,8 +6,7 @@ export const PAGE_DATA: PackageLandingData = {
   "description": "Join Shery Travels for unforgettable Ramadan Umrah packages designed for U.S. Muslims. Experience the holy journey with ease and devotion. Book now!",
   "crumb": "Ramadan",
   "heroImage": "/images/umrah/pages/ramadan/hero.jpg",
-  "cardImages": Array.from({ length: 9 }, (_, i) => `/images/umrah/pages/ramadan/card-${i + 1}.jpg`),
-  "exploreImages": Array.from({ length: 9 }, (_, i) => `/images/umrah/pages/ramadan/explore-${i + 1}.jpg`),
+  "imageKey": "ramadan",
   "h1": "Ramadan Umrah Packages - A Journey Filled with Blessings",
   "heroIntro": [
     "Experience the beauty of Umrah during Ramadan, the most sacred month when acts of kindness are rewarded abundantly. At Shery Travels, we understand the spiritual significance of this journey for U.S. Muslims. Our specially designed Ramadan Umrah packages combine ease, devotion, and serenity, allowing you to focus on your prayers and reflection."
