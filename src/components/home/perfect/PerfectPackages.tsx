@@ -17,11 +17,11 @@ type Tile = {
 };
 
 const TILES: Tile[] = [
-  { title: "Ziyarat in Makkah", href: "/ziyarat/", src: "/images/ziarat/ziarat-makkah.webp" },
-  { title: "Ziyarat in Madinah", href: "/ziyarat/", src: "/images/ziarat/ziarat-madinah.webp" },
-  { title: "Jabal al-Noor & Cave of Hira", href: "/ziyarat/", src: "/images/home/home-hero-jabal.webp" },
-  { title: "Quba Mosque", href: "/ziyarat/", src: "/images/home/home-hero-quba.webp" },
-  { title: "Masjid an-Nabawi", href: "/ziyarat/", src: "/images/home/home-hero-madinah.webp" },
+  { title: "Ziyarat in Makkah", href: "/ziyarat/", src: "/images/home/ziyarat/ziyarat-1.jpg" },
+  { title: "Ziyarat in Madinah", href: "/ziyarat/", src: "/images/home/ziyarat/ziyarat-2.jpg" },
+  { title: "Jabal al-Noor & Cave of Hira", href: "/ziyarat/", src: "/images/home/ziyarat/ziyarat-3.jpg" },
+  { title: "Quba Mosque", href: "/ziyarat/", src: "/images/home/ziyarat/ziyarat-4.jpg" },
+  { title: "Masjid an-Nabawi", href: "/ziyarat/", src: "/images/home/ziyarat/ziyarat-5.jpg" },
 ];
 
 // Navy gradient scrim over the lower half of each tile.

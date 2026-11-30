@@ -14,7 +14,7 @@ type Stat = { value: string; label: string };
  */
 const SLIDES: { src: string; alt: string; stats: [Stat, Stat, Stat] }[] = [
   {
-    src: "/images/home/home-hero-kaaba.webp",
+    src: "/images/home/hero-1.jpg",
     alt: "The Kaaba, Masjid al-Haram",
     stats: [
       { value: "10+", label: "Years of service" },
@@ -23,7 +23,7 @@ const SLIDES: { src: string; alt: string; stats: [Stat, Stat, Stat] }[] = [
     ],
   },
   {
-    src: "/images/home/home-hero-madinah.webp",
+    src: "/images/home/hero-2.jpg",
     alt: "Masjid an-Nabawi, Madinah",
     stats: [
       { value: "4.9★", label: "Average rating" }, // TODO(client): confirm
@@ -32,7 +32,7 @@ const SLIDES: { src: string; alt: string; stats: [Stat, Stat, Stat] }[] = [
     ],
   },
   {
-    src: "/images/home/home-hero-jabal.webp",
+    src: "/images/home/hero-3.jpg",
     alt: "Jabal al-Nour, Makkah",
     stats: [
       { value: "15+", label: "Yearly departures" }, // TODO(client): confirm
