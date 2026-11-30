@@ -5,13 +5,28 @@ import { CustomPackageForm } from "@/components/inquiry/CustomPackageForm";
 import { WhyChooseUs } from "./WhyChooseUs";
 import { SpiritualHighlights } from "./SpiritualHighlights";
 import { FAQ } from "@/data/umrah/packages";
+import { PACKAGE_CARDS } from "@/data/home/packageCards";
 
 /**
  * The shared lower half of every Umrah page (index + tier pages):
  * Why choose us → Explore more → Spiritual highlights → enquiry CTA → FAQ.
  * The enquiry CTA ("Ready to begin your Umrah journey") sits above the FAQ.
  */
-export function UmrahPackagesCommon({ cta }: { cta?: FormSectionProps }) {
+export function UmrahPackagesCommon({
+  cta,
+  highlightImage,
+  exploreImages,
+}: {
+  cta?: FormSectionProps;
+  /** Arch image for the Spiritual Highlights section. */
+  highlightImage?: string;
+  /** Per-page images for the "Explore more packages" showcase. */
+  exploreImages?: string[];
+}) {
+  const exploreCards = exploreImages
+    ? PACKAGE_CARDS.map((c, i) => ({ ...c, image: exploreImages[i] ?? c.image }))
+    : PACKAGE_CARDS;
+
   return (
     <>
       <CustomPackageForm
@@ -29,12 +44,13 @@ export function UmrahPackagesCommon({ cta }: { cta?: FormSectionProps }) {
         headingBefore="Explore more "
         headingAccent="packages"
         description="Browse other Umrah packages — flights, visa, hotels near the Haram and transport, all arranged for you."
+        packages={exploreCards}
         viewAllHref="/umrah-packages/"
         bg="lightblue"
         py="py-9 dt:py-12"
       />
 
-      <SpiritualHighlights />
+      <SpiritualHighlights image={highlightImage} />
 
       <FormSection {...cta} />
 

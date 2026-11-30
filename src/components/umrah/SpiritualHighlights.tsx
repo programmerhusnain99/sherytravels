@@ -16,7 +16,9 @@ const ACCENTS = [
  * "Spiritual Highlights of Our Umrah Packages" — white, two-column editorial
  * layout: an arch image beside a compact numbered highlight list.
  */
-export function SpiritualHighlights() {
+export function SpiritualHighlights({
+  image = "/images/home/home-umrah-haram.webp",
+}: { image?: string } = {}) {
   return (
     <Section bg="white" className="relative overflow-hidden bg-gradient-to-b from-white via-ice/40 to-white py-10 dt:py-14">
       <div aria-hidden className="pointer-events-none absolute -left-24 top-10 h-[320px] w-[320px] rounded-full bg-[radial-gradient(circle,rgba(47,128,237,0.1),transparent_70%)] blur-2xl" />
@@ -29,7 +31,7 @@ export function SpiritualHighlights() {
           <div aria-hidden className="pointer-events-none absolute -right-6 -bottom-6 hidden h-36 w-36 rounded-full bg-[radial-gradient(circle,rgba(219,183,37,0.14),transparent_70%)] dt:block" />
           <div className="relative mx-auto h-[380px] w-[300px] overflow-hidden rounded-t-[150px] rounded-b-[18px] bg-lightblue shadow-[0_40px_80px_-32px_rgba(26,62,110,0.5)] dt:h-[480px] dt:w-full dt:rounded-t-[200px]">
             <Image
-              src="/images/home/home-umrah-haram.webp"
+              src={image}
               alt="Pilgrims at the Haram"
               fill
               sizes="(max-width:900px) 300px, 440px"

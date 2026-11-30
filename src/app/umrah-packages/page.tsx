@@ -12,7 +12,7 @@ import { HeroEnquiryForm } from "@/components/home/hero/HeroEnquiryForm";
 import { HERO_DESCRIPTION } from "@/components/sections/heroCopy";
 import { PackageRow } from "@/components/home/packages/PackageRow";
 import { UmrahPackagesCommon } from "@/components/umrah/UmrahPackagesCommon";
-import { TIERS } from "@/data/umrah/packages";
+import { TIERS, INDEX_IMAGES } from "@/data/umrah/packages";
 
 const PATH = "/umrah-packages/";
 
@@ -49,7 +49,7 @@ export default function UmrahPackagesPage() {
             <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 hidden h-[500px] w-[450px] -translate-x-1/2 rounded-t-[225px] rounded-b-[18px] border border-navy/10 dt:block" />
             <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 -z-0 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(219,183,37,0.12),transparent_70%)]" />
             <div className="hero-float relative h-[360px] w-[300px] overflow-hidden rounded-t-[150px] rounded-b-[16px] bg-lightblue shadow-[0_34px_62px_-26px_rgba(26,62,110,0.5)] dt:h-[480px] dt:w-[420px]">
-              <Image src="/images/umrah/usa-packages-hero.webp" alt="Umrah packages" fill sizes="(max-width:900px) 300px, 420px" priority className="object-cover" />
+              <Image src={INDEX_IMAGES.hero} alt="Umrah packages" fill sizes="(max-width:900px) 300px, 420px" priority className="object-cover" />
             </div>
           </div>
         </Container>
@@ -70,7 +70,7 @@ export default function UmrahPackagesPage() {
           </div>
 
           <div className="space-y-14">
-            {TIERS.map((tier) => (
+            {TIERS.map((tier, ti) => (
               <div key={tier.slug}>
                 <div className="mb-6 flex flex-col items-center gap-3 dt:flex-row dt:items-end dt:justify-between">
                   <div className="text-center dt:text-left">
@@ -91,9 +91,9 @@ export default function UmrahPackagesPage() {
                   </Link>
                 </div>
                 <PackageRow
-                  cards={tier.rooms.map((r) => ({
+                  cards={tier.rooms.map((r, ri) => ({
                     title: `${tier.star} · ${r.room}`,
-                    image: r.image,
+                    image: INDEX_IMAGES.cards[ti * 3 + ri] ?? r.image,
                     highlights: [tier.nights, tier.split, "Visa & Transport included"],
                     price: r.price,
                     href: `${PATH}${tier.slug}/`,
@@ -107,6 +107,8 @@ export default function UmrahPackagesPage() {
 
       {/* Why choose us → Explore → Spiritual highlights → CTA → FAQ */}
       <UmrahPackagesCommon
+        highlightImage={INDEX_IMAGES.highlight}
+        exploreImages={INDEX_IMAGES.explore}
         cta={{
           eyebrow: "Plan your Umrah",
           headingBefore: "Ready to Begin Your Umrah ",

@@ -23,6 +23,12 @@ export interface UmrahTier {
   nights: string; // "7 Nights"
   split: string; // "4 nights in Makkah · 3 in Madina"
   heroImage: string;
+  /** Arch image beside the "Spiritual highlights" section. */
+  highlightImage: string;
+  /** 9 images for the package-card grid on this tier page. */
+  cardImages: string[];
+  /** 9 images for the "Explore more packages" showcase on this tier page. */
+  exploreImages: string[];
   heroEyebrow: string;
   heroHeadBefore: string;
   heroHeadAccent: string;
@@ -40,6 +46,18 @@ const ROOM_IMAGES = {
   quad: "/images/home/home-hotel-manar.webp",
 };
 
+/** Build the ordered image list for a page folder, e.g. pageImg("3-star", "card"). */
+export const pageImg = (page: string, prefix: string, n = 9) =>
+  Array.from({ length: n }, (_, i) => `/images/umrah/pages/${page}/${prefix}-${i + 1}.jpg`);
+
+/** Images for the `/umrah-packages` index page (owner-provided). */
+export const INDEX_IMAGES = {
+  hero: "/images/umrah/pages/index/hero.jpg",
+  highlight: "/images/umrah/pages/index/highlight.jpg",
+  cards: pageImg("index", "card"),
+  explore: pageImg("index", "explore"),
+};
+
 export const TIERS: UmrahTier[] = [
   {
     slug: "3-star",
@@ -47,7 +65,10 @@ export const TIERS: UmrahTier[] = [
     stars: 3,
     nights: "7 Nights",
     split: "4 nights in Makkah · 3 in Madina",
-    heroImage: "/images/umrah/umrah-hero.webp",
+    heroImage: "/images/umrah/pages/3-star/hero.jpg",
+    highlightImage: "/images/umrah/pages/3-star/highlight.jpg",
+    cardImages: pageImg("3-star", "card"),
+    exploreImages: pageImg("3-star", "explore"),
     heroEyebrow: "3-Star Umrah packages",
     heroHeadBefore: "Comfortable & Affordable 3-Star Umrah ",
     heroHeadAccent: "Packages",
@@ -71,7 +92,10 @@ export const TIERS: UmrahTier[] = [
     stars: 4,
     nights: "10 Nights",
     split: "5 nights in Makkah · 5 in Madina",
-    heroImage: "/images/umrah/usa-packages-hero.webp",
+    heroImage: "/images/umrah/pages/4-star/hero.jpg",
+    highlightImage: "/images/umrah/pages/4-star/highlight.jpg",
+    cardImages: pageImg("4-star", "card"),
+    exploreImages: pageImg("4-star", "explore"),
     heroEyebrow: "4-Star Umrah packages",
     heroHeadBefore: "Premium Comfort with Our 4-Star Umrah ",
     heroHeadAccent: "Packages",
@@ -95,7 +119,10 @@ export const TIERS: UmrahTier[] = [
     stars: 5,
     nights: "6 Nights",
     split: "3 nights in Makkah · 3 in Madina",
-    heroImage: "/images/umrah/usa-path.webp",
+    heroImage: "/images/umrah/pages/5-star/hero.jpg",
+    highlightImage: "/images/umrah/pages/5-star/highlight.jpg",
+    cardImages: pageImg("5-star", "card"),
+    exploreImages: pageImg("5-star", "explore"),
     heroEyebrow: "5-Star Umrah packages",
     heroHeadBefore: "Luxury & Serenity with Our 5-Star Umrah ",
     heroHeadAccent: "Packages",

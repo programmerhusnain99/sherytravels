@@ -82,7 +82,7 @@ export default function AboutPage() {
           <div className="relative mt-6 flex justify-center dt:mt-7">
             <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(219,183,37,0.12),transparent_70%)]" />
             <div className="hero-float relative h-[330px] w-[290px] overflow-hidden rounded-t-[145px] rounded-b-[16px] bg-lightblue shadow-[0_34px_62px_-26px_rgba(26,62,110,0.5)] dt:h-[420px] dt:w-[380px] dt:rounded-t-[190px]">
-              <Image src="/images/about/about-story.webp" alt="Shery Travels — about us" fill sizes="(max-width:900px) 290px, 380px" priority className="object-cover" />
+              <Image src="/images/about/about-1.jpg" alt="Shery Travels — about us" fill sizes="(max-width:900px) 290px, 380px" priority className="object-cover" />
             </div>
           </div>
           <p className="mx-auto mt-7 max-w-[620px] text-[15.5px] font-light leading-[1.7] text-navy/80 dt:text-[16.5px]">{HERO_DESCRIPTION}</p>
@@ -98,7 +98,7 @@ export default function AboutPage() {
           <div className="relative order-2 mx-auto w-full max-w-[420px] dt:order-1">
             <div aria-hidden className="pointer-events-none absolute -left-5 -top-5 hidden h-28 w-28 rounded-full border border-gold/25 dt:block" />
             <div className="hero-float relative mx-auto h-[380px] w-[300px] overflow-hidden rounded-t-[160px] rounded-b-[18px] bg-lightblue shadow-[0_44px_90px_-30px_rgba(0,0,0,0.6)] dt:h-[480px] dt:w-full dt:rounded-t-[220px]">
-              <Image src="/images/about/about-story.webp" alt="Pilgrims on their journey with Shery Travels" fill sizes="(max-width:900px) 300px, 440px" className="object-cover" />
+              <Image src="/images/about/about-2.jpg" alt="Pilgrims on their journey with Shery Travels" fill sizes="(max-width:900px) 300px, 440px" className="object-cover" />
               <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(26,62,110,0.4)_100%)]" />
             </div>
             <div className="absolute inset-x-0 -bottom-4 flex justify-center dt:inset-x-auto dt:left-[-20px] dt:block">
@@ -187,7 +187,7 @@ export default function AboutPage() {
           <div className="relative order-2 mx-auto w-full max-w-[440px]">
             <div aria-hidden className="pointer-events-none absolute -left-5 -bottom-5 hidden h-28 w-28 rounded-full bg-[radial-gradient(circle,rgba(219,183,37,0.18),transparent_70%)] dt:block" />
             <div className="relative mx-auto h-[380px] w-[300px] overflow-hidden rounded-t-[160px] rounded-b-[18px] bg-lightblue shadow-[0_40px_80px_-32px_rgba(26,62,110,0.5)] dt:h-[460px] dt:w-full dt:rounded-t-[210px]">
-              <Image src="/images/about/about-team.webp" alt="The Shery Travels team" fill sizes="(max-width:900px) 300px, 440px" className="object-cover" />
+              <Image src="/images/about/about-3.jpg" alt="The Shery Travels team" fill sizes="(max-width:900px) 300px, 440px" className="object-cover" />
             </div>
           </div>
         </Container>

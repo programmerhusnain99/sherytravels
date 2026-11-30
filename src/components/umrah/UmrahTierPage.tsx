@@ -29,10 +29,11 @@ const toCards = (t: UmrahTier): PackageCard[] =>
 export function UmrahTierPage({ tier }: { tier: UmrahTier }) {
   const path = `${PACKAGES_PATH}${tier.slug}/`;
   // This tier's rooms first, then the other tiers' rooms — 9 cards for load-more.
+  // Card imagery uses this tier's owner-provided photo set.
   const pool: PackageCard[] = [
     ...toCards(tier),
     ...TIERS.filter((t) => t.slug !== tier.slug).flatMap(toCards),
-  ];
+  ].map((c, i) => ({ ...c, image: tier.cardImages[i] ?? c.image }));
 
   return (
     <PageShell active="/umrah-packages/" cta={false}>
@@ -89,6 +90,8 @@ export function UmrahTierPage({ tier }: { tier: UmrahTier }) {
 
       {/* Why choose us → Explore → Spiritual highlights → CTA → FAQ */}
       <UmrahPackagesCommon
+        highlightImage={tier.highlightImage}
+        exploreImages={tier.exploreImages}
         cta={{
           eyebrow: "Plan your Umrah",
           headingBefore: `Ready to Begin Your ${tier.star} Umrah `,

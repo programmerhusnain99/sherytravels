@@ -14,7 +14,7 @@ import { PackageGrid } from "@/components/home/packages/PackageGrid";
 import { PackagesShowcase } from "@/components/home/packages/PackagesShowcase";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/seo";
-import type { PackageCard } from "@/data/home/packageCards";
+import { PACKAGE_CARDS, type PackageCard } from "@/data/home/packageCards";
 
 export interface PackageTier {
   star: string; // e.g. "3 Star"
@@ -36,6 +36,10 @@ export interface PackageLandingData {
   description: string;
   crumb: string;
   heroImage: string;
+  /** Per-page images for the package-card grid (owner-provided). */
+  cardImages?: string[];
+  /** Per-page images for the "Explore more packages" showcase. */
+  exploreImages?: string[];
   h1: string;
   heroIntro: string[];
   packagesHeading?: string;
@@ -80,6 +84,22 @@ export function PackageLandingPage({
   const hilite = splitHeading(data.highlightHeading);
   const plan = splitHeading(data.planHeading);
 
+  const gridCards: PackageCard[] = data.tiers
+    .flatMap((tier) =>
+      tier.rooms.map((r) => ({
+        title: `${tier.star} · ${r.room}`,
+        image: data.heroImage,
+        highlights: [tier.nights, tier.split, "Visa & Transport included"],
+        price: r.price,
+        href: data.path,
+      })),
+    )
+    .map((c, i) => ({ ...c, image: data.cardImages?.[i] ?? c.image }));
+
+  const exploreCards = data.exploreImages
+    ? PACKAGE_CARDS.map((c, i) => ({ ...c, image: data.exploreImages![i] ?? c.image }))
+    : PACKAGE_CARDS;
+
   return (
     <PageShell active="/umrah-packages/" cta={false}>
       <JsonLd
@@ -122,19 +142,7 @@ export function PackageLandingPage({
             )}
           </div>
 
-          <PackageGrid
-            cards={data.tiers.flatMap<PackageCard>((tier) =>
-              tier.rooms.map((r) => ({
-                title: `${tier.star} · ${r.room}`,
-                image: data.heroImage,
-                highlights: [tier.nights, tier.split, "Visa & Transport included"],
-                price: r.price,
-                href: data.path,
-              })),
-            )}
-            initial={3}
-            step={3}
-          />
+          <PackageGrid cards={gridCards} initial={3} step={3} />
         </Container>
       </Section>
 
@@ -177,6 +185,7 @@ export function PackageLandingPage({
         headingBefore="Explore more "
         headingAccent="packages"
         description="Browse other Umrah packages — flights, visa, hotels near the Haram and transport, all arranged for you."
+        packages={exploreCards}
         viewAllHref={packagesHref}
         bg="ice"
       />
