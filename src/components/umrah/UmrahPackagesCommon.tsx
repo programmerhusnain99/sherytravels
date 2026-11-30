@@ -41,6 +41,7 @@ export function UmrahPackagesCommon({
         description="Enjoy the flexibility to customise your Umrah package with trusted support, quality hotels, and convenient flight options."
         image="/images/home/home-umrah-haram.webp"
         variant="umrah"
+        theme="pilgrimage"
       />
 
       <WhyChooseUs />

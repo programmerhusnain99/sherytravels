@@ -157,6 +157,7 @@ export function FleetsContent({
         description="Choose the vehicle that fits your group — pickup and drop-off, travel dates and passengers, arranged around your plans."
         image="/images/transportation/fleets-hero.webp"
         variant="ride"
+        theme="travel"
       />
 
       {/* Why choose us — navy, glass-card design (matches Umrah page) */}
