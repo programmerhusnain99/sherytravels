@@ -15,7 +15,8 @@ import { CustomPackageForm } from "@/components/inquiry/CustomPackageForm";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { PackageGrid } from "@/components/home/packages/PackageGrid";
 import { PackagesShowcase } from "@/components/home/packages/PackagesShowcase";
-import { HAJJ_PACKAGES } from "@/data/home/packageCards";
+import { HAJJ_PACKAGES, PACKAGE_CARDS } from "@/data/home/packageCards";
+import { HAJJ_IMAGES } from "@/lib/hajjImages";
 
 const WHY = [
   { Icon: Users, title: "Deep Understanding of U.S. Muslim Travelers", body: "From time zone differences to halal dietary needs and bilingual challenges, we match your lifestyle without compromising throughout the Hajj journey." },
@@ -47,6 +48,15 @@ const FAQ = [
 
 /** Shared Hajj Packages page body (legacy /hajj/usa-packages/ + new /hajj-packages/). */
 export function HajjPackagesContent({ breadcrumb }: { breadcrumb: { name: string; path: string }[] }) {
+  // One card per owner-provided image (loops over ALL); card copy cycles through
+  // the shared package blurbs, so adding an image adds a card.
+  const cards = HAJJ_IMAGES.cards.length
+    ? HAJJ_IMAGES.cards.map((image, i) => ({ ...HAJJ_PACKAGES[i % HAJJ_PACKAGES.length], image }))
+    : HAJJ_PACKAGES;
+  const exploreCards = HAJJ_IMAGES.explore.length
+    ? HAJJ_IMAGES.explore.map((image, i) => ({ ...PACKAGE_CARDS[i % PACKAGE_CARDS.length], image }))
+    : PACKAGE_CARDS;
+
   return (
     <PageShell active="/hajj-packages/" cta={false}>
       <JsonLd data={breadcrumbSchema(breadcrumb)} />
@@ -66,7 +76,7 @@ export function HajjPackagesContent({ breadcrumb }: { breadcrumb: { name: string
             <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 hidden h-[500px] w-[450px] -translate-x-1/2 rounded-t-[225px] rounded-b-[18px] border border-navy/10 dt:block" />
             <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 -z-0 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(219,183,37,0.12),transparent_70%)]" />
             <div className="hero-float relative h-[360px] w-[300px] overflow-hidden rounded-t-[150px] rounded-b-[16px] bg-lightblue shadow-[0_34px_62px_-26px_rgba(26,62,110,0.5)] dt:h-[480px] dt:w-[420px]">
-              <Image src="/images/hajj/usa-packages-hero.webp" alt="Hajj packages for U.S. pilgrims" fill sizes="(max-width:900px) 300px, 420px" priority className="object-cover" />
+              <Image src={HAJJ_IMAGES.hero} alt="Hajj packages for U.S. pilgrims" fill sizes="(max-width:900px) 300px, 420px" priority className="object-cover" />
             </div>
           </div>
         </Container>
@@ -87,7 +97,7 @@ export function HajjPackagesContent({ breadcrumb }: { breadcrumb: { name: string
           </div>
 
           <h3 className="mb-8 text-center font-serif text-[22px] font-bold text-navy dt:text-[26px]">Our USA Hajj Packages</h3>
-          <PackageGrid cards={HAJJ_PACKAGES} initial={3} step={3} />
+          <PackageGrid cards={cards} initial={3} step={3} />
         </Container>
       </Section>
 
@@ -129,6 +139,7 @@ export function HajjPackagesContent({ breadcrumb }: { breadcrumb: { name: string
         headingBefore="Explore more "
         headingAccent="packages"
         description="Browse other Umrah and Hajj packages — flights, visa, hotels near the Haram and transport, all arranged for you."
+        packages={exploreCards}
         bg="lightblue"
       />
 
@@ -138,7 +149,7 @@ export function HajjPackagesContent({ breadcrumb }: { breadcrumb: { name: string
         <div aria-hidden className="pointer-events-none absolute -left-24 -bottom-24 hidden h-[360px] w-[360px] rounded-full border border-gold/15 dt:block" />
         <Container className="relative grid items-center gap-11 dt:grid-cols-2 dt:gap-16">
           <div className="relative order-2 h-[340px] w-full overflow-hidden rounded-2xl bg-lightblue shadow-[0_44px_90px_-30px_rgba(0,0,0,0.6)] dt:order-1 dt:h-[500px]">
-            <Image src="/images/hajj/usa-everyone.webp" alt="Hajj packages for every U.S. Muslim" fill sizes="(max-width:900px) 100vw, 45vw" className="object-cover" />
+            <Image src={HAJJ_IMAGES.everyone} alt="Hajj packages for every U.S. Muslim" fill sizes="(max-width:900px) 100vw, 45vw" className="object-cover" />
             <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_58%,rgba(26,62,110,0.4)_100%)]" />
           </div>
           <div className="order-1 dt:order-2">
@@ -175,7 +186,7 @@ export function HajjPackagesContent({ breadcrumb }: { breadcrumb: { name: string
             </p>
           </div>
           <div className="relative h-[320px] w-full overflow-hidden rounded-2xl bg-lightblue shadow-[0_30px_60px_-26px_rgba(26,62,110,0.45)] dt:h-[420px]">
-            <Image src="/images/hajj/usa-transparent.webp" alt="24/7 support throughout your Hajj journey" fill sizes="(max-width:900px) 100vw, 45vw" className="object-cover" />
+            <Image src={HAJJ_IMAGES.transparent} alt="24/7 support throughout your Hajj journey" fill sizes="(max-width:900px) 100vw, 45vw" className="object-cover" />
           </div>
         </Container>
       </Section>
