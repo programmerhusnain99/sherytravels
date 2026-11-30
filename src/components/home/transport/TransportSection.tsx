@@ -7,7 +7,6 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { AccentHeading } from "@/components/ui/AccentHeading";
 import { Button } from "@/components/ui/Button";
 import { DropBounce } from "@/components/motion/DropBounce";
-import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 
 const FEATURES = [
   { Icon: Clock, label: "24/7 availability" },
@@ -20,21 +19,12 @@ const FEATURES = [
 // matching the SVG path's control points below (same 0–100 coordinate space),
 // so the dashed line always connects the circles. Ignored on mobile (vertical stack).
 const STOPS = [
-  { title: "Jeddah Airport", sub: "Airport pickup to your hotel or the Haram", src: "/images/home/home-transport-jeddah.webp", pos: "dt:left-[9%] dt:top-[15%]" },
-  { title: "Makkah", sub: "Transfers, ziyarat and inter-city routes", src: "/images/home/home-transport-makkah.webp", pos: "dt:left-[29%] dt:top-[50%]" },
-  { title: "Madinah", sub: "Hotel transfers and local ziyarat", src: "/images/home/home-transport-madinah.webp", pos: "dt:left-[49%] dt:top-[85%]" },
-];
-
-const FLEET = [
-  { alt: "Sedan / Camry", src: "/images/home/home-fleet-sedan.webp" },
-  { alt: "Hyundai H1 / Hiace", src: "/images/home/home-fleet-h1.webp" },
-  { alt: "GMC Yukon", src: "/images/home/home-fleet-yukon.webp" },
-  { alt: "Minibus / Coaster", src: "/images/home/home-fleet-coaster.webp" },
-  { alt: "Large Bus", src: "/images/home/home-fleet-bus.webp" },
+  { title: "Jeddah Airport", sub: "Airport pickup to your hotel or the Haram", src: "/images/home/transport/transport-1.jpg", pos: "dt:left-[9%] dt:top-[15%]" },
+  { title: "Makkah", sub: "Transfers, ziyarat and inter-city routes", src: "/images/home/transport/transport-3.jpg", pos: "dt:left-[29%] dt:top-[50%]" },
+  { title: "Madinah", sub: "Hotel transfers and local ziyarat", src: "/images/home/transport/transport-2.jpg", pos: "dt:left-[49%] dt:top-[85%]" },
 ];
 
 const ZIARAT = "/ziyarat/";
-const FLEETS = "/umrah-transport/vehicles/";
 
 /**
  * Section 5 — Transportation.
@@ -44,7 +34,7 @@ const FLEETS = "/umrah-transport/vehicles/";
  */
 export function TransportSection() {
   return (
-    <Section bg="navy" className="pt-10 dt:pt-14">
+    <Section bg="navy" className="pb-14 pt-10 dt:pb-20 dt:pt-14">
       <Container>
         <div className="grid gap-10 dt:grid-cols-[1fr_1.1fr] dt:items-center dt:gap-[72px]">
           {/* Copy */}
@@ -144,71 +134,6 @@ export function TransportSection() {
           </div>
         </div>
       </Container>
-
-      {/* Full-bleed fleet strip (sits on the navy ground) */}
-      <div className="mt-12 border-t border-white/10 dt:mt-14">
-        <Container className="py-7 dt:py-9">
-          {/* Mobile header row */}
-          <div className="mb-4 flex items-center justify-between dt:hidden">
-            <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-gold">
-              Our fleet
-            </span>
-            <Link
-              href={FLEETS}
-              className="flex items-center gap-1.5 border-b-2 border-gold pb-0.5 text-[13px] font-semibold text-gold"
-            >
-              View all
-              <ArrowRight size={15} aria-hidden />
-            </Link>
-          </div>
-
-          <div className="flex items-center gap-[22px] dt:gap-[34px]">
-            <span className="hidden flex-none whitespace-nowrap text-[13px] font-semibold uppercase tracking-[0.16em] text-gold dt:block">
-              Our fleet
-            </span>
-            <span aria-hidden className="hidden h-[52px] w-px flex-none bg-white/20 dt:block" />
-
-            <Stagger
-              as="ul"
-              gap={0.09}
-              delay={0.15}
-              amount={0.4}
-              className="flex flex-1 gap-[10px] overflow-x-auto snap-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden dt:gap-[22px] dt:overflow-visible"
-            >
-              {FLEET.map((v) => (
-                <StaggerItem
-                  as="li"
-                  key={v.src}
-                  direction="left"
-                  className="h-[90px] w-[140px] flex-none snap-start dt:h-20 dt:w-auto dt:flex-1"
-                >
-                  <Link
-                    href={FLEETS}
-                    className="relative block h-full w-full overflow-hidden rounded-xl bg-lightblue"
-                    aria-label={`${v.alt} — view all vehicles`}
-                  >
-                    <Image
-                      src={v.src}
-                      alt={v.alt}
-                      fill
-                      sizes="(max-width: 900px) 140px, 15vw"
-                      className="object-cover"
-                    />
-                  </Link>
-                </StaggerItem>
-              ))}
-            </Stagger>
-
-            <Link
-              href={FLEETS}
-              className="hidden flex-none items-center gap-2 whitespace-nowrap border-b-2 border-gold pb-[3px] text-[14px] font-semibold text-gold dt:flex"
-            >
-              View all
-              <ArrowRight size={16} aria-hidden />
-            </Link>
-          </div>
-        </Container>
-      </div>
     </Section>
   );
 }

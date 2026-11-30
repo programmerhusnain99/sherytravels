@@ -11,21 +11,21 @@ import type { PackageCard } from "@/data/home/packageCards";
 const UMRAH: PackageCard[] = [
   {
     title: "3-Star Umrah",
-    image: "/images/home/home-hotel-grand.webp",
+    image: "/images/home/explore-umrah/umrah-pkg-1.jpg",
     highlights: ["7 Nights · 4 Makkah / 3 Madinah", "Comfortable hotels near the Haram", "Visa & Transport included"],
     price: "$940",
     href: "/umrah-packages/3-star/",
   },
   {
     title: "4-Star Umrah",
-    image: "/images/home/home-hotel-kiswah.webp",
+    image: "/images/home/explore-umrah/umrah-pkg-2.jpg",
     highlights: ["10 Nights · 5 Makkah / 5 Madinah", "Closer, premium-comfort hotels", "Visa & Transport included"],
     price: "$1,140",
     href: "/umrah-packages/4-star/",
   },
   {
     title: "5-Star Umrah",
-    image: "/images/home/home-pkg-luxury.webp",
+    image: "/images/home/explore-umrah/umrah-pkg-3.jpg",
     highlights: ["6 Nights · 3 Makkah / 3 Madinah", "5★ Haram-view rooms", "Private transfers & guide"],
     price: "$1,670",
     href: "/umrah-packages/5-star/",
