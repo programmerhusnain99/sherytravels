@@ -5,9 +5,9 @@ import Image from "next/image";
 
 /** Three pilgrimage images that cross-fade one after another — plain image, no frame. */
 const SLIDES: { src: string; alt: string }[] = [
-  { src: "/images/home/hero-1.jpg", alt: "The Kaaba, Masjid al-Haram" },
+  { src: "/images/home/hero-1.png", alt: "The Kaaba, Masjid al-Haram" },
   { src: "/images/home/hero-2.png", alt: "Masjid an-Nabawi, Madinah" },
-  { src: "/images/home/hero-3.jpg", alt: "Jabal al-Nour, Makkah" },
+  { src: "/images/home/hero-3.png", alt: "Jabal al-Nour, Makkah" },
 ];
 
 export function HeroArch() {
