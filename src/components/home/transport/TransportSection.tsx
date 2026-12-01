@@ -19,9 +19,9 @@ const FEATURES = [
 // matching the SVG path's control points below (same 0–100 coordinate space),
 // so the dashed line always connects the circles. Ignored on mobile (vertical stack).
 const STOPS = [
-  { title: "Jeddah Airport", sub: "Airport pickup to your hotel or the Haram", src: "/images/home/transport/transport-1.jpg", pos: "dt:left-[9%] dt:top-[15%]" },
-  { title: "Makkah", sub: "Transfers, ziyarat and inter-city routes", src: "/images/home/transport/transport-3.jpg", pos: "dt:left-[29%] dt:top-[50%]" },
-  { title: "Madinah", sub: "Hotel transfers and local ziyarat", src: "/images/home/transport/transport-2.jpg", pos: "dt:left-[49%] dt:top-[85%]" },
+  { title: "Jeddah Airport", sub: "Airport pickup to your hotel or the Haram", src: "/images/home/transport/transport-1.png", pos: "dt:left-[9%] dt:top-[15%]" },
+  { title: "Makkah", sub: "Transfers, ziyarat and inter-city routes", src: "/images/home/transport/transport-3.png", pos: "dt:left-[29%] dt:top-[50%]" },
+  { title: "Madinah", sub: "Hotel transfers and local ziyarat", src: "/images/home/transport/transport-2.png", pos: "dt:left-[49%] dt:top-[85%]" },
 ];
 
 const ZIARAT = "/ziyarat/";

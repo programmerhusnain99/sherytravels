@@ -14,7 +14,7 @@ type Stat = { value: string; label: string };
  */
 const SLIDES: { src: string; alt: string; stats: [Stat, Stat, Stat] }[] = [
   {
-    src: "/images/home/hero-1.jpg",
+    src: "/images/home/hero-1.png",
     alt: "The Kaaba, Masjid al-Haram",
     stats: [
       { value: "10+", label: "Years of service" },
@@ -32,7 +32,7 @@ const SLIDES: { src: string; alt: string; stats: [Stat, Stat, Stat] }[] = [
     ],
   },
   {
-    src: "/images/home/hero-3.jpg",
+    src: "/images/home/hero-3.png",
     alt: "Jabal al-Nour, Makkah",
     stats: [
       { value: "15+", label: "Yearly departures" }, // TODO(client): confirm
