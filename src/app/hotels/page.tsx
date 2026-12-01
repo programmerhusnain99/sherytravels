@@ -322,6 +322,7 @@ export default function HotelsPage() {
         description="Pick the city, dates, star rating and distance from the Haram — we match you to the right residency for your stay."
         image="/images/home/home-hotels-tower.webp"
         variant="hotel"
+        theme="pilgrimage"
       />
 
       {/* Enquiry CTA (homepage design) */}

@@ -186,6 +186,7 @@ export function RoutesContent({
         description="Build a private transfer that fits your trip — pickup and drop-off, dates and passengers, all arranged around you."
         image="/images/transportation/transport-hero.webp"
         variant="ride"
+        theme="travel"
       />
 
       {/* Form */}

@@ -14,6 +14,15 @@ const FIELD_SETS = {
 
 export type CustomPackageVariant = keyof typeof FIELD_SETS;
 
+/** Banner backgrounds per context — separate desktop + mobile crops. */
+const CUSTOM_BG = {
+  home: { desktop: "/images/custom/home-desktop.png", mobile: "/images/custom/home-mobile.png" },
+  pilgrimage: { desktop: "/images/custom/pilgrimage-desktop.png", mobile: "/images/custom/pilgrimage-mobile.png" },
+  travel: { desktop: "/images/custom/travel-desktop.png", mobile: "/images/custom/travel-mobile.png" },
+} as const;
+
+export type CustomPackageTheme = keyof typeof CUSTOM_BG;
+
 /**
  * "Customise Your … Package" — full-bleed image banner with an overlapping
  * multi-field request card. Reused across pages; title, description, image and
@@ -26,15 +35,20 @@ export function CustomPackageForm({
   image,
   variant,
   accent,
+  theme,
 }: {
   title: string;
   description: string;
-  image: string;
+  /** Legacy single background (fallback when `theme` is not set). */
+  image?: string;
   variant: CustomPackageVariant;
   /** Optional word in the title rendered in gold. */
   accent?: string;
+  /** Context that selects the desktop + mobile banner background. */
+  theme?: CustomPackageTheme;
 }) {
   const fields = FIELD_SETS[variant];
+  const bg = theme ? CUSTOM_BG[theme] : { desktop: image ?? "", mobile: image ?? "" };
   const [sent, setSent] = useState(false);
   const [a, setA] = useState(3);
   const [b, setB] = useState(8);
@@ -78,7 +92,8 @@ export function CustomPackageForm({
         <div className="relative">
           {/* Banner */}
           <div className="relative overflow-hidden rounded-[26px] bg-navy">
-            <Image src={image} alt="" fill sizes="100vw" className="object-cover opacity-90" />
+            <Image src={bg.mobile} alt="" fill sizes="100vw" className="object-cover opacity-90 dt:hidden" />
+            <Image src={bg.desktop} alt="" fill sizes="100vw" className="hidden object-cover opacity-90 dt:block" />
             <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(26,62,110,0.94)_0%,rgba(26,62,110,0.68)_48%,rgba(26,62,110,0.9)_100%)]" />
             <div aria-hidden className="pointer-events-none absolute -right-20 -top-16 h-[280px] w-[280px] rounded-full bg-[radial-gradient(circle,rgba(219,183,37,0.16),transparent_70%)]" />
             <div className="relative z-10 flex flex-col gap-5 px-7 pt-12 pb-36 dt:flex-row dt:items-end dt:justify-between dt:px-12 dt:pt-16 dt:pb-44">

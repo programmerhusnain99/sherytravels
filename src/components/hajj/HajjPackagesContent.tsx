@@ -107,6 +107,7 @@ export function HajjPackagesContent({ breadcrumb }: { breadcrumb: { name: string
         description="Tailor every detail of your Hajj journey — hotels near the Haramain, room and meal preferences, transport and guided support."
         image="/images/home/home-hajj-hero.webp"
         variant="hajj"
+        theme="pilgrimage"
       />
 
       {/* Why rely — navy band */}

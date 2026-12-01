@@ -53,6 +53,7 @@ export default function HomePage() {
           description="Enjoy the flexibility to customise your Umrah package with trusted support, quality hotels, and convenient flight options."
           image="/images/home/home-hero-madinah.webp"
           variant="umrah"
+        theme="home"
         />
         <FirstChoice />
         <PerfectPackages />
