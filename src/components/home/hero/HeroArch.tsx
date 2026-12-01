@@ -23,7 +23,7 @@ const SLIDES: { src: string; alt: string; stats: [Stat, Stat, Stat] }[] = [
     ],
   },
   {
-    src: "/images/home/hero-2.jpg",
+    src: "/images/home/hero-2.png",
     alt: "Masjid an-Nabawi, Madinah",
     stats: [
       { value: "4.9★", label: "Average rating" }, // TODO(client): confirm
