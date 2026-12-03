@@ -50,9 +50,8 @@ export function UmrahSection() {
                 </Eyebrow>
                 <AccentHeading
                   as="h2"
-                  before="Our "
-                  accent="Umrah"
-                  after=" Services"
+                  before="Umrah Services From Across the "
+                  accent="UK"
                   className="mt-6 text-[32px] leading-[1.14] text-white dt:text-[50px]"
                 />
               </Reveal>
@@ -68,17 +67,16 @@ export function UmrahSection() {
                 leadClassName="text-[16.5px] font-light leading-[1.72] text-white/90 text-pretty dt:text-[17.5px]"
                 lead={
                   <>
-                    The Serenity of Umrah is undeniable. So, if you are planning your first ever
-                    Umrah with hard-earned money, you are at the right place. Shery Travels is here to
-                    assist Muslims who choose to travel with us, in all capacities making processes,
-                    making necessary bookings and planning itineraries on your behalf.
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                    incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+                    nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
                   </>
                 }
               >
                 <p className="mt-5 text-[16.5px] font-light leading-[1.72] text-white/90 text-pretty dt:text-[17.5px]">
-                  Whether you choose to travel solo, with family, or in a group, our team will help
-                  you choose from the best Umrah packages and ensure convenience throughout the
-                  process.
+                  Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
+                  fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
+                  culpa qui officia deserunt mollit anim id est laborum.
                 </p>
               </ReadMore>
 
