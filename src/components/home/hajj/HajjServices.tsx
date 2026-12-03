@@ -64,7 +64,7 @@ export function HajjServices() {
               matches the copy (instead of its full natural aspect ratio). */}
           <div className="relative mx-auto h-[280px] w-full max-w-[460px] dt:h-full dt:max-w-none">
             <Image
-              src="/images/home/hajj-services.jpg"
+              src="/images/home/hajj-services.png"
               alt="Pilgrims performing Hajj"
               fill
               sizes="(max-width: 900px) 100vw, 50vw"

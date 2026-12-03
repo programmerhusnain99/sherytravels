@@ -71,7 +71,7 @@ export function BeyondTravel() {
         {/* Image (desktop only) — plain image, no frame */}
         <div className="relative mx-auto hidden w-full max-w-[440px] dt:block">
           <div className="hero-float relative h-[460px] w-full">
-            <Image src="/images/home/why-shery-travels.jpg" alt="Pilgrims on their journey with Shery Travels" fill sizes="440px" className="object-contain" />
+            <Image src="/images/home/why-shery-travels.png" alt="Pilgrims on their journey with Shery Travels" fill sizes="440px" className="object-contain" />
           </div>
         </div>
       </Container>
