@@ -43,14 +43,9 @@ export function FormSection({
     <Section bg="navy" className="relative overflow-hidden dt:min-h-[680px]">
       {/* Background photo + navy gradient (vertical on mobile, left-to-right on desktop) */}
       <div className="absolute inset-0" aria-hidden>
-        <Image
-          src="/images/home/home-form-bg.webp"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(26,62,110,0.88)_0%,rgba(26,62,110,0.94)_50%,rgba(26,62,110,0.98)_100%)] dt:bg-[linear-gradient(90deg,rgba(26,62,110,0.96)_0%,rgba(26,62,110,0.88)_38%,rgba(26,62,110,0.4)_70%,rgba(26,62,110,0.15)_100%)]" />
+        <Image src="/images/form/form-mobile.png" alt="" fill sizes="100vw" className="object-cover dt:hidden" />
+        <Image src="/images/form/form-desktop.png" alt="" fill sizes="100vw" className="hidden object-cover dt:block" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(26,62,110,0.82)_0%,rgba(26,62,110,0.9)_50%,rgba(26,62,110,0.96)_100%)] dt:bg-[linear-gradient(90deg,rgba(26,62,110,0.94)_0%,rgba(26,62,110,0.82)_38%,rgba(26,62,110,0.4)_70%,rgba(26,62,110,0.12)_100%)]" />
       </div>
 
       <Container className="relative">
