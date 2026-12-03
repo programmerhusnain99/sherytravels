@@ -29,7 +29,7 @@ export function HajjExperiences() {
         <Reveal as="div" direction="right" className="relative mx-auto w-full max-w-[440px]">
           <div aria-hidden className="pointer-events-none absolute -left-5 -top-5 hidden h-28 w-28 rounded-full border border-gold/25 dt:block" />
           <div className="hero-float relative h-[360px] w-[290px] mx-auto overflow-hidden rounded-t-[160px] rounded-b-[18px] bg-lightblue shadow-[0_44px_90px_-30px_rgba(0,0,0,0.6)] dt:h-[460px] dt:w-full dt:rounded-t-[220px]">
-            <Image src="/images/home/hajj-experiences.jpg" alt="Pilgrims performing Hajj" fill sizes="(max-width:900px) 290px, 440px" className="object-cover" />
+            <Image src="/images/home/hajj-experiences.png" alt="Pilgrims performing Hajj" fill sizes="(max-width:900px) 290px, 440px" className="object-cover" />
             <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_50%,rgba(26,62,110,0.4)_100%)]" />
           </div>
           {/* Floating badge */}

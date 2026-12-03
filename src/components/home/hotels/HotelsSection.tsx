@@ -60,7 +60,7 @@ export function HotelsSection() {
             {/* Mobile tower banner */}
             <div className="relative -mx-5 mb-2 mt-6 h-[220px] dt:hidden">
               <Image
-                src="/images/home/choose-perfect-stay.jpg"
+                src="/images/home/choose-perfect-stay.png"
                 alt="Makkah Clock Tower"
                 fill
                 sizes="100vw"
@@ -79,7 +79,7 @@ export function HotelsSection() {
           <div className="relative hidden self-stretch dt:block">
             <div className="relative h-full min-h-[560px] w-full">
               <Image
-                src="/images/home/choose-perfect-stay.jpg"
+                src="/images/home/choose-perfect-stay.png"
                 alt="Makkah Clock Tower"
                 fill
                 sizes="420px"

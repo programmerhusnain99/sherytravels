@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 
 const TALL = [
-  { src: "/images/home/umrah-services-1.jpg", alt: "Pilgrim at the Haram" },
-  { src: "/images/home/umrah-services-2.jpg", alt: "Tawaf around the Kaaba" },
+  { src: "/images/home/umrah-services-1.png", alt: "Pilgrim at the Haram" },
+  { src: "/images/home/umrah-services-2.png", alt: "Tawaf around the Kaaba" },
 ];
 
 /**
@@ -49,7 +49,7 @@ export function UmrahArch() {
       {/* Small accent arch at the foot */}
       <div className="absolute bottom-0 left-0 h-[158px] w-[128px] overflow-hidden rounded-[64px_64px_10px_10px] border-4 border-white shadow-[0_18px_34px_-14px_rgba(0,0,0,0.55)] dt:bottom-[46px] dt:h-[250px] dt:w-[208px] dt:rounded-[104px_104px_12px_12px] dt:border-[5px]">
         <Image
-          src="/images/home/umrah-services-1.jpg"
+          src="/images/home/umrah-services-small.png"
           alt="Masjid an-Nabawi courtyard"
           fill
           sizes="(max-width: 900px) 128px, 208px"
