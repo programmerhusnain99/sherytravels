@@ -68,12 +68,10 @@ export function BeyondTravel() {
           </DropBounce>
         </div>
 
-        {/* Image (desktop only) */}
+        {/* Image (desktop only) — plain image, no frame */}
         <div className="relative mx-auto hidden w-full max-w-[440px] dt:block">
-          <div aria-hidden className="pointer-events-none absolute -right-5 -top-5 h-28 w-28 rounded-full border border-gold/25" />
-          <div className="hero-float relative h-[460px] w-full overflow-hidden rounded-t-[210px] rounded-b-[18px] bg-lightblue shadow-[0_44px_90px_-32px_rgba(0,0,0,0.6)]">
-            <Image src="/images/home/why-shery-travels.jpg" alt="Pilgrims on their journey with Shery Travels" fill sizes="440px" className="object-cover" />
-            <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(26,62,110,0.35)_100%)]" />
+          <div className="hero-float relative h-[460px] w-full">
+            <Image src="/images/home/why-shery-travels.jpg" alt="Pilgrims on their journey with Shery Travels" fill sizes="440px" className="object-contain" />
           </div>
         </div>
       </Container>
