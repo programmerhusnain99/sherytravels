@@ -27,23 +27,21 @@ export function HajjServices() {
               </Eyebrow>
               <AccentHeading
                 as="h2"
-                before="Our "
-                accent="Hajj"
-                after=" Services"
+                before="Umrah Services From Across the "
+                accent="UK"
                 className="mb-4 text-[32px] leading-[1.2] text-navy dt:text-[50px] dt:leading-[1.14]"
               />
             </Reveal>
             <div className="mx-auto max-w-[560px] dt:mx-0">
               <p className="text-[16px] font-light leading-[1.68] text-navy/90 text-pretty dt:text-[17px] dt:leading-[1.72]">
-                A once-in-a-lifetime journey is all about sacrifice, unity, and submission to the
-                Almighty. We are here to ensure you are able to fulfil this journey without any
-                hiccups in the easiest way possible. From Ihram guidance to Jamart and more, we are
-                with you every step of the way during each phase.
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
+                exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
               </p>
               <p className="mt-4 text-[16px] font-light leading-[1.68] text-navy/90 text-pretty dt:text-[17px] dt:leading-[1.72]">
-                Our close ties in the local area give us the advantage to offer reliable
-                transportation, clean and accessible accommodation, and smooth coordination for
-                families and individuals.
+                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
+                fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa
+                qui officia deserunt mollit anim id est laborum.
               </p>
             </div>
 
