@@ -27,17 +27,14 @@ export function SpiritualHighlights({
       <Container className="relative grid items-center gap-11 dt:grid-cols-2 dt:gap-16">
         {/* Image */}
         <div className="relative order-2 mx-auto w-full max-w-[460px] dt:order-1">
-          <div aria-hidden className="pointer-events-none absolute -left-5 -top-5 hidden h-28 w-28 rounded-full border border-gold/25 dt:block" />
-          <div aria-hidden className="pointer-events-none absolute -right-6 -bottom-6 hidden h-36 w-36 rounded-full bg-[radial-gradient(circle,rgba(219,183,37,0.14),transparent_70%)] dt:block" />
-          <div className="relative mx-auto h-[380px] w-[300px] overflow-hidden rounded-t-[150px] rounded-b-[18px] bg-lightblue shadow-[0_40px_80px_-32px_rgba(26,62,110,0.5)] dt:h-[480px] dt:w-full dt:rounded-t-[200px]">
+          <div className="relative mx-auto h-[380px] w-[300px] dt:h-[480px] dt:w-full">
             <Image
               src={image}
               alt="Pilgrims at the Haram"
               fill
               sizes="(max-width:900px) 300px, 440px"
-              className="object-cover"
+              className="object-contain"
             />
-            <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_60%,rgba(26,62,110,0.35)_100%)]" />
           </div>
           <div className="absolute inset-x-0 -bottom-4 flex justify-center dt:inset-x-auto dt:left-[-18px] dt:block">
             <div className="flex w-fit items-center gap-3 rounded-2xl border border-navy/10 bg-white px-5 py-3 shadow-[0_24px_50px_-18px_rgba(26,62,110,0.4)]">

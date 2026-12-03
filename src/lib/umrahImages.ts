@@ -24,9 +24,21 @@ function list(page: string, sub: "cards" | "explore"): string[] {
   }
 }
 
+/** Resolve a single named image (hero/highlight) whatever its extension. */
+function findBase(page: string, base: "hero" | "highlight"): string | undefined {
+  try {
+    const re = new RegExp(`^${base}\\.(jpe?g|png|webp|avif)$`, "i");
+    const f = fs.readdirSync(path.join(ROOT, page)).find((n) => re.test(n));
+    return f ? `/images/umrah/pages/${page}/${f}` : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export interface PageImages {
   hero: string;
-  highlight: string;
+  /** Spiritual-highlights image — may be absent for a page. */
+  highlight?: string;
   cards: string[];
   explore: string[];
 }
@@ -34,8 +46,8 @@ export interface PageImages {
 /** All imagery for one Umrah page folder, e.g. pageImages("3-star"). */
 export function pageImages(page: string): PageImages {
   return {
-    hero: `/images/umrah/pages/${page}/hero.png`,
-    highlight: `/images/umrah/pages/${page}/highlight.jpg`,
+    hero: findBase(page, "hero") ?? `/images/umrah/pages/${page}/hero.png`,
+    highlight: findBase(page, "highlight"),
     cards: list(page, "cards"),
     explore: list(page, "explore"),
   };
