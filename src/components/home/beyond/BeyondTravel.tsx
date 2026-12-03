@@ -71,7 +71,7 @@ export function BeyondTravel() {
         {/* Image — plain image, no frame. Above the content on mobile, right on desktop. */}
         <div className="order-1 relative mx-auto w-full max-w-[440px] dt:order-2">
           <div className="hero-float relative h-[320px] w-full dt:h-[460px]">
-            <Image src="/images/home/why-shery-travels.png" alt="Pilgrims on their journey with Shery Travels" fill sizes="440px" className="object-contain" />
+            <Image src="/images/home/hajj-experiences.png" alt="Pilgrims on their journey with Shery Travels" fill sizes="440px" className="object-contain" />
           </div>
         </div>
       </Container>

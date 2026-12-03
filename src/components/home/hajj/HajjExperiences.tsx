@@ -28,7 +28,7 @@ export function HajjExperiences() {
         {/* Image */}
         <Reveal as="div" direction="right" className="relative mx-auto w-full max-w-[440px]">
           <div className="hero-float relative mx-auto h-[360px] w-[290px] dt:h-[460px] dt:w-full">
-            <Image src="/images/home/hajj-experiences.png" alt="Pilgrims performing Hajj" fill sizes="(max-width:900px) 290px, 440px" className="object-contain" />
+            <Image src="/images/home/why-shery-travels.png" alt="Pilgrims performing Hajj" fill sizes="(max-width:900px) 290px, 440px" className="object-contain" />
           </div>
           {/* Floating badge */}
           <div className="absolute -bottom-4 inset-x-0 flex justify-center dt:inset-x-auto dt:left-[-20px] dt:block">
