@@ -23,11 +23,23 @@ function list(sub: "cards" | "explore"): string[] {
   }
 }
 
+/** Resolve a named section image (hero/everyone/transparent) whatever its extension. */
+function find(base: string): string {
+  try {
+    const re = new RegExp(`^${base}\\.(jpe?g|png|webp|avif)$`, "i");
+    const f = fs.readdirSync(ROOT).find((n) => re.test(n));
+    if (f) return `${BASE}/${f}`;
+  } catch {
+    /* ignore */
+  }
+  return `${BASE}/${base}.png`;
+}
+
 /** The single Hajj page's imagery: 3 fixed section images + two looped sets. */
 export const HAJJ_IMAGES = {
-  hero: `${BASE}/hero.jpg`,
-  everyone: `${BASE}/everyone.jpg`,
-  transparent: `${BASE}/transparent.png`,
+  hero: find("hero"),
+  everyone: find("everyone"),
+  transparent: find("transparent"),
   cards: list("cards"),
   explore: list("explore"),
 };
