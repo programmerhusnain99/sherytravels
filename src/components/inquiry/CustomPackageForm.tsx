@@ -94,6 +94,8 @@ export function CustomPackageForm({
           <div className="relative overflow-hidden rounded-[26px] bg-navy">
             <Image src={bg.mobile} alt="" fill sizes="100vw" className="object-cover dt:hidden" />
             <Image src={bg.desktop} alt="" fill sizes="100vw" className="hidden object-cover dt:block" />
+            {/* Light scrim — just enough to keep the white text readable. */}
+            <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(26,62,110,0.55)_0%,rgba(26,62,110,0.22)_50%,rgba(26,62,110,0.5)_100%)]" />
             <div className="relative z-10 flex flex-col gap-5 px-7 pt-12 pb-36 dt:flex-row dt:items-end dt:justify-between dt:px-12 dt:pt-16 dt:pb-44">
               <h2 className="max-w-[460px] font-serif text-[30px] font-bold leading-[1.12] text-white dt:text-[40px]">
                 {heading}
