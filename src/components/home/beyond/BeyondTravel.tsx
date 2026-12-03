@@ -24,9 +24,9 @@ export function BeyondTravel() {
     <Section bg="navy" className="relative overflow-hidden pb-10 pt-20 dt:pb-16 dt:pt-24">
       <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(219,183,37,0.14),transparent_70%)]" />
 
-      <Container className="relative dt:grid dt:grid-cols-[1.05fr_0.9fr] dt:items-center dt:gap-14">
-        {/* Content (left on desktop, centered on mobile) */}
-        <div>
+      <Container className="relative flex flex-col gap-10 dt:grid dt:grid-cols-[1.05fr_0.9fr] dt:items-center dt:gap-14">
+        {/* Content (left on desktop; below the image on mobile) */}
+        <div className="order-2 dt:order-1">
           <Reveal as="div" className="mx-auto max-w-[760px] text-center dt:mx-0 dt:text-left">
             <Eyebrow align="center" tone="white" className="mb-4 dt:justify-start">Why Shery Travels</Eyebrow>
             <AccentHeading
@@ -68,9 +68,9 @@ export function BeyondTravel() {
           </DropBounce>
         </div>
 
-        {/* Image (desktop only) — plain image, no frame */}
-        <div className="relative mx-auto hidden w-full max-w-[440px] dt:block">
-          <div className="hero-float relative h-[460px] w-full">
+        {/* Image — plain image, no frame. Above the content on mobile, right on desktop. */}
+        <div className="order-1 relative mx-auto w-full max-w-[440px] dt:order-2">
+          <div className="hero-float relative h-[320px] w-full dt:h-[460px]">
             <Image src="/images/home/why-shery-travels.png" alt="Pilgrims on their journey with Shery Travels" fill sizes="440px" className="object-contain" />
           </div>
         </div>
