@@ -22,6 +22,31 @@ const FAQS = [
     q: "Are there Hajj and Umrah packages available during Ramadan?",
     a: "Yes, we offer special packages for Hajj and Umrah, customized for the Holy Month of Ramadan.",
   },
+  // --- Placeholder FAQs (dummy content) ---
+  {
+    q: "Lorem ipsum dolor sit amet, consectetur adipiscing?",
+    a: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+  },
+  {
+    q: "Ut enim ad minim veniam, quis nostrud exercitation?",
+    a: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+  },
+  {
+    q: "Duis aute irure dolor in reprehenderit in voluptate?",
+    a: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+  },
+  {
+    q: "Excepteur sint occaecat cupidatat non proident?",
+    a: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+  },
+  {
+    q: "Sed ut perspiciatis unde omnis iste natus error?",
+    a: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.",
+  },
+  {
+    q: "Nemo enim ipsam voluptatem quia voluptas sit?",
+    a: "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos.",
+  },
 ];
 
 /**
@@ -49,8 +74,9 @@ export function FaqSection() {
           </p>
         </div>
 
-        {/* Accordion — single column on mobile, two columns on desktop */}
-        <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-x-[52px] dt:grid-cols-2">
+        {/* Accordion — fixed-height scroll area: ~4 rows visible, scroll for the rest. */}
+        <div className="mx-auto max-w-[760px]">
+          <div className="max-h-[340px] overflow-y-auto pr-3 [scrollbar-color:theme(colors.gold)_transparent] [scrollbar-width:thin]">
           {FAQS.map((item, i) => (
             <details
               key={item.q}
@@ -70,6 +96,7 @@ export function FaqSection() {
               </p>
             </details>
           ))}
+          </div>
         </div>
       </Container>
     </Section>
