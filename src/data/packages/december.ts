@@ -5,7 +5,7 @@ export const PAGE_DATA: PackageLandingData = {
   "title": "December Umrah Packages USA - Shery Travels",
   "description": "Experience a transformative December Umrah from the USA with personalized packages, comfortable accommodations, and 24/7 assistance. Book your slot today!",
   "crumb": "December",
-  "heroImage": "/images/umrah/pages/december/hero.jpg",
+  "heroImage": "/images/umrah/pages/december/hero.png",
   "imageKey": "december",
   "h1": "End The Year with Barakh of Umrah",
   "heroIntro": [

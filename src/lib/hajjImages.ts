@@ -27,7 +27,7 @@ function list(sub: "cards" | "explore"): string[] {
 export const HAJJ_IMAGES = {
   hero: `${BASE}/hero.jpg`,
   everyone: `${BASE}/everyone.jpg`,
-  transparent: `${BASE}/transparent.jpg`,
+  transparent: `${BASE}/transparent.png`,
   cards: list("cards"),
   explore: list("explore"),
 };

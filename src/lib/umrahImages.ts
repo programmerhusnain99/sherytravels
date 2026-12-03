@@ -34,7 +34,7 @@ export interface PageImages {
 /** All imagery for one Umrah page folder, e.g. pageImages("3-star"). */
 export function pageImages(page: string): PageImages {
   return {
-    hero: `/images/umrah/pages/${page}/hero.jpg`,
+    hero: `/images/umrah/pages/${page}/hero.png`,
     highlight: `/images/umrah/pages/${page}/highlight.jpg`,
     cards: list(page, "cards"),
     explore: list(page, "explore"),

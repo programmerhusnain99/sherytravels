@@ -5,7 +5,7 @@ export const PAGE_DATA: PackageLandingData = {
   "title": "Ramadan Umrah Packages by Shery Travels | U.S. Muslims",
   "description": "Join Shery Travels for unforgettable Ramadan Umrah packages designed for U.S. Muslims. Experience the holy journey with ease and devotion. Book now!",
   "crumb": "Ramadan",
-  "heroImage": "/images/umrah/pages/ramadan/hero.jpg",
+  "heroImage": "/images/umrah/pages/ramadan/hero.png",
   "imageKey": "ramadan",
   "h1": "Ramadan Umrah Packages - A Journey Filled with Blessings",
   "heroIntro": [
