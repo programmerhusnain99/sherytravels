@@ -17,8 +17,8 @@ type Tile = {
 };
 
 const TILES: Tile[] = [
-  { title: "Ziyarat in Makkah", href: "/ziyarat/", src: "/images/home/ziyarat/ziyarat-1.jpg" },
-  { title: "Ziyarat in Madinah", href: "/ziyarat/", src: "/images/home/ziyarat/ziyarat-2.jpg" },
+  { title: "Ziyarat in Makkah", href: "/ziyarat/", src: "/images/home/ziyarat/ziyarat-2.jpg" },
+  { title: "Ziyarat in Madinah", href: "/ziyarat/", src: "/images/home/ziyarat/ziyarat-1.jpg" },
   { title: "Jabal al-Noor & Cave of Hira", href: "/ziyarat/", src: "/images/home/ziyarat/ziyarat-3.jpg" },
   { title: "Quba Mosque", href: "/ziyarat/", src: "/images/home/ziyarat/ziyarat-4.jpg" },
   { title: "Masjid an-Nabawi", href: "/ziyarat/", src: "/images/home/ziyarat/ziyarat-5.jpg" },
