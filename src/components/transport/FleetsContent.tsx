@@ -137,6 +137,7 @@ export function FleetsContent({
                 <div className="relative h-[190px] w-full overflow-hidden">
                   <div aria-hidden className="pointer-events-none absolute inset-x-10 bottom-5 h-3 rounded-[50%] bg-navy/12 blur-lg" />
                   <Image src={v.src} alt={v.name} fill sizes="(max-width:900px) 100vw, 30vw" className="object-contain p-5 transition-transform duration-500 group-hover:scale-[1.04]" />
+                  <div aria-hidden className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-gold/0 via-gold/70 to-gold/0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                 </div>
                 <div className="border-t border-navy/[0.07] p-5">
                   <h3 className="mb-3 font-serif text-[18px] font-bold text-navy">{v.name}</h3>
