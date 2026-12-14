@@ -159,7 +159,14 @@ export function RoutesContent({
       </Section>
 
       {/* Fleet preview — links to the vehicles page */}
-      <FleetPreview bg="navy" />
+      <FleetPreview
+        bg="navy"
+        images={[
+          "/images/transportation/ride/ride-1.png",
+          "/images/transportation/ride/ride-2.png",
+          "/images/transportation/ride/ride-3.png",
+        ]}
+      />
 
       {/* Additional services */}
       <Section bg="ice" className="py-12 dt:py-16">

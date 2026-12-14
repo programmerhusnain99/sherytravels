@@ -21,12 +21,12 @@ const PREMIUM = [
 ];
 
 const FLEET = [
-  { name: "Sedan / Camry / Ford", persons: "4 Persons", luggage: "2 Luggage", src: "/images/transportation/fleet-sedan.webp" },
-  { name: "Hyundai HI / Toyota", persons: "7 Persons", luggage: "7 Luggage", src: "/images/transportation/fleet-h1.webp" },
-  { name: "GMC Yukon", persons: "7 Persons", luggage: "7 Luggage", src: "/images/transportation/fleet-yukon.webp" },
-  { name: "Toyota Hiace", persons: "10 Persons", luggage: "10 Luggage", src: "/images/transportation/fleet-hiace.webp" },
-  { name: "Toyota Coaster", persons: "15 Persons", luggage: "25 Luggage", src: "/images/transportation/fleet-coaster.webp" },
-  { name: "Bus 50 Seater", persons: "50 Persons", luggage: "50 Luggage", src: "/images/transportation/fleet-bus.webp" },
+  { name: "Sedan / Camry / Ford", persons: "4 Persons", luggage: "2 Luggage", src: "/images/transportation/vehicles/fleet-1.png" },
+  { name: "Hyundai HI / Toyota", persons: "7 Persons", luggage: "7 Luggage", src: "/images/transportation/vehicles/fleet-2.png" },
+  { name: "GMC Yukon", persons: "7 Persons", luggage: "7 Luggage", src: "/images/transportation/vehicles/fleet-3.png" },
+  { name: "Toyota Hiace", persons: "10 Persons", luggage: "10 Luggage", src: "/images/transportation/vehicles/fleet-4.png" },
+  { name: "Toyota Coaster", persons: "15 Persons", luggage: "25 Luggage", src: "/images/transportation/vehicles/fleet-5.png" },
+  { name: "Bus 50 Seater", persons: "50 Persons", luggage: "50 Luggage", src: "/images/transportation/vehicles/fleet-6.png" },
 ];
 
 const WHY = [
@@ -87,7 +87,7 @@ export function FleetsContent({
             <span aria-hidden className="pointer-events-none absolute -left-3 -top-3 z-10 h-16 w-16 rounded-tl-2xl border-l-2 border-t-2 border-gold/70" />
             <span aria-hidden className="pointer-events-none absolute -bottom-3 -right-3 z-10 h-16 w-16 rounded-br-2xl border-b-2 border-r-2 border-gold/70" />
             <div className="relative h-[340px] w-full overflow-hidden rounded-2xl bg-white/5 shadow-[0_34px_64px_-26px_rgba(0,0,0,0.6)] dt:h-[430px]">
-              <Image src="/images/transportation/fleets-premium.webp" alt="Luxury sedan and van for pilgrimage travel" fill sizes="(max-width:900px) 100vw, 45vw" className="object-cover" />
+              <Image src="/images/transportation/vehicles/premium.png" alt="Luxury sedan and van for pilgrimage travel" fill sizes="(max-width:900px) 100vw, 45vw" className="object-cover" />
               <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(26,62,110,0.6)_100%)]" />
             </div>
             <div className="absolute -bottom-5 left-5 flex items-center gap-3 rounded-xl border border-white/10 bg-navy/90 px-4 py-3 shadow-[0_18px_40px_-16px_rgba(0,0,0,0.7)] backdrop-blur">

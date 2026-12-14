@@ -20,11 +20,15 @@ const PREVIEW = [
 export function FleetPreview({
   bg = "white",
   vehiclesHref = "/umrah-transport/vehicles/",
+  images,
 }: {
   bg?: "white" | "ice" | "navy";
   vehiclesHref?: string;
+  /** Per-page override for the 3 preview photos (keeps the names/specs). */
+  images?: string[];
 }) {
   const dark = bg === "navy";
+  const cards = images?.length ? PREVIEW.map((v, i) => ({ ...v, src: images[i] ?? v.src })) : PREVIEW;
 
   return (
     <Section bg={bg} className="relative overflow-hidden py-12 dt:py-16">
@@ -44,7 +48,7 @@ export function FleetPreview({
         </div>
 
         <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-pl-5 px-5 pb-2 dt:mx-0 dt:grid dt:grid-cols-3 dt:gap-6 dt:overflow-visible dt:p-0">
-          {PREVIEW.map((v) => (
+          {cards.map((v) => (
             <article
               key={v.name}
               className={`group w-[80vw] max-w-[320px] flex-none snap-start overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1.5 dt:w-auto dt:max-w-none ${

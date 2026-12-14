@@ -107,7 +107,7 @@ export function ZiaratContent({
             <span aria-hidden className="pointer-events-none absolute -left-3 -top-3 z-10 h-16 w-16 rounded-tl-2xl border-l-2 border-t-2 border-gold/70" />
             <span aria-hidden className="pointer-events-none absolute -bottom-3 -right-3 z-10 h-16 w-16 rounded-br-2xl border-b-2 border-r-2 border-gold/70" />
             <div className="relative h-[360px] w-full overflow-hidden rounded-2xl bg-white/5 shadow-[0_34px_64px_-26px_rgba(0,0,0,0.6)] dt:h-[460px]">
-              <Image src="/images/ziarat/ziarat-makkah.webp" alt="Sacred Ziarat sites in Makkah" fill sizes="(max-width:900px) 100vw, 45vw" className="object-cover" />
+              <Image src="/images/transportation/ziyarat/makkah.png" alt="Sacred Ziarat sites in Makkah" fill sizes="(max-width:900px) 100vw, 45vw" className="object-cover" />
             </div>
           </div>
         </Container>
@@ -132,7 +132,7 @@ export function ZiaratContent({
             <span aria-hidden className="pointer-events-none absolute -left-3 -top-3 z-10 h-16 w-16 rounded-tl-2xl border-l-2 border-t-2 border-gold/70" />
             <span aria-hidden className="pointer-events-none absolute -bottom-3 -right-3 z-10 h-16 w-16 rounded-br-2xl border-b-2 border-r-2 border-gold/70" />
             <div className="relative h-[360px] w-full overflow-hidden rounded-2xl bg-white/5 shadow-[0_34px_64px_-26px_rgba(0,0,0,0.6)] dt:h-[460px]">
-              <Image src="/images/ziarat/ziarat-madinah.webp" alt="Blessed Ziarat sites in Madinah" fill sizes="(max-width:900px) 100vw, 45vw" className="object-cover" />
+              <Image src="/images/transportation/ziyarat/madinah.png" alt="Blessed Ziarat sites in Madinah" fill sizes="(max-width:900px) 100vw, 45vw" className="object-cover" />
             </div>
           </div>
           <div className="order-2">
@@ -224,7 +224,14 @@ export function ZiaratContent({
       </Section>
 
       {/* Fleet preview — links to the vehicles page */}
-      <FleetPreview bg="navy" />
+      <FleetPreview
+        bg="navy"
+        images={[
+          "/images/transportation/ride/ride-1.png",
+          "/images/transportation/ride/ride-2.png",
+          "/images/transportation/ride/ride-3.png",
+        ]}
+      />
 
       {/* Customise your ride */}
       <CustomPackageForm
