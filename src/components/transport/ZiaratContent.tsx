@@ -227,9 +227,9 @@ export function ZiaratContent({
       <FleetPreview
         bg="navy"
         images={[
-          "/images/transportation/ride/ride-1.png",
-          "/images/transportation/ride/ride-2.png",
-          "/images/transportation/ride/ride-3.png",
+          "/images/transportation/vehicles/fleet-1.png",
+          "/images/transportation/vehicles/fleet-3.png",
+          "/images/transportation/vehicles/fleet-5.png",
         ]}
       />
 
