@@ -31,7 +31,9 @@ export function FaqAccordion({ intro, items }: { intro?: string; items: Faq[] })
           )}
         </div>
 
-        <div className="mx-auto grid max-w-[1000px] grid-cols-1 gap-x-[52px] dt:grid-cols-2">
+        {/* Fixed-height scroll area: ~4 rows visible, scroll for the rest. */}
+        <div className="mx-auto max-w-[760px]">
+          <div className="max-h-[340px] overflow-y-auto pr-3 [scrollbar-color:theme(colors.gold)_transparent] [scrollbar-width:thin]">
           {items.map((item, i) => (
             <details
               key={item.q}
@@ -52,6 +54,7 @@ export function FaqAccordion({ intro, items }: { intro?: string; items: Faq[] })
               </p>
             </details>
           ))}
+          </div>
         </div>
       </Container>
     </section>
