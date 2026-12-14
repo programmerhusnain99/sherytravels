@@ -110,7 +110,7 @@ export function TransportationContent({
       {/* Reliable Mecca transportation — dark-blue band with an edge-bleed image that dissolves into the navy */}
       <Section bg="navy" className="relative overflow-hidden py-12 dt:py-0 dt:min-h-[540px]">
         <div aria-hidden className="absolute inset-y-0 left-0 hidden w-[46%] dt:block">
-          <Image src="/images/transportation/transport-hero.webp" alt="" fill sizes="46vw" className="object-cover" />
+          <Image src="/images/transportation/vehicles/premium.png" alt="" fill sizes="46vw" className="object-cover" />
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(26,62,110,0.3)_0%,rgba(26,62,110,0.55)_50%,rgba(26,62,110,0.9)_82%,#1a3e6e_100%)]" />
           <span className="absolute right-0 top-[18%] bottom-[18%] w-px bg-gradient-to-b from-gold/0 via-gold/40 to-gold/0" />
         </div>
@@ -118,7 +118,7 @@ export function TransportationContent({
         <Container className="relative flex items-center dt:min-h-[540px] dt:py-16">
           <div className="w-full dt:ml-[48%] dt:w-[52%]">
             <div className="relative mb-6 h-[200px] w-full overflow-hidden rounded-2xl dt:hidden">
-              <Image src="/images/transportation/transport-hero.webp" alt="Air-conditioned Umrah transfer" fill sizes="100vw" className="object-cover" />
+              <Image src="/images/transportation/vehicles/premium.png" alt="Air-conditioned Umrah transfer" fill sizes="100vw" className="object-cover" />
               <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(26,62,110,0.5)_100%)]" />
             </div>
             <Eyebrow align="left" tone="white" className="mb-4">Reliable transfers</Eyebrow>
