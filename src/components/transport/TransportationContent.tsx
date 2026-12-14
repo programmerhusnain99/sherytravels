@@ -144,7 +144,15 @@ export function TransportationContent({
       </Section>
 
       {/* Fleet preview — links to the vehicles page */}
-      <FleetPreview bg="white" vehiclesHref={fleetsHref} />
+      <FleetPreview
+        bg="white"
+        vehiclesHref={fleetsHref}
+        images={[
+          "/images/transportation/ride/ride-1.png",
+          "/images/transportation/ride/ride-2.png",
+          "/images/transportation/ride/ride-3.png",
+        ]}
+      />
 
       <CustomPackageForm
         title="Customise Your Ride"

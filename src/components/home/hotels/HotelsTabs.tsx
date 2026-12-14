@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
-import { MapPin, Star, ArrowRight } from "lucide-react";
+import { MapPin, Star } from "lucide-react";
 
 export type Hotel = {
   name: string;
@@ -154,12 +153,6 @@ function HotelCardDesktop({ hotel, highlighted }: { hotel: Hotel; highlighted: b
           <MapPin size={15} className="flex-none text-gold" />
           {hotel.nearest}
         </p>
-        <Link
-          href="/hotels/"
-          className="inline-flex w-fit items-center gap-1 text-[13px] font-medium text-navy underline underline-offset-[3px] hover:text-navy/70"
-        >
-          View All Details <ArrowRight size={15} />
-        </Link>
       </div>
       <div className="flex flex-none flex-col items-end justify-center gap-1 border-l border-navy/10 px-5 py-4 text-right">
         <span className="text-[11.5px] text-navy/50">{hotel.stars}-Star Hotel</span>
@@ -208,13 +201,7 @@ function HotelCardMobile({ hotel, highlighted }: { hotel: Hotel; highlighted: bo
           <MapPin size={16} className="flex-none text-gold" />
           {hotel.nearest}
         </p>
-        <div className="flex items-center justify-between">
-          <Link
-            href="/hotels/"
-            className="inline-flex items-center gap-1 text-[13px] font-medium text-navy underline underline-offset-[3px] hover:text-navy/70"
-          >
-            View Details <ArrowRight size={15} />
-          </Link>
+        <div className="flex items-center justify-end">
           <span className="text-[12px] font-semibold text-navy/50">Included in package</span>
         </div>
       </div>

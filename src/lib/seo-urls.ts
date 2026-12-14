@@ -21,7 +21,6 @@ export const SEO_URLS: SeoUrl[] = [
   { path: '/umrah-transport/vehicles/', lastModified: '2026-11-18', priority: 0.7 },
   { path: '/umrah-transport/routes/', lastModified: '2026-11-18', priority: 0.6 },
   { path: '/ziyarat/', lastModified: '2026-11-18', priority: 0.8 },
-  { path: '/hotels/', lastModified: '2026-11-18', priority: 0.8 },
   { path: '/about/', lastModified: '2026-11-18', priority: 0.7 },
   { path: '/contact/', lastModified: '2026-11-18', priority: 0.7 },
   { path: '/payments-refunds/', lastModified: '2026-11-18', priority: 0.4 },

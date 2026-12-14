@@ -158,19 +158,19 @@ export const LOCAL: { city: string; image: string; items: string[] }[] = [
 
 /** Circular image galleries for the sightseeing tours. */
 export const MAKKAH_GALLERY: { src: string; label: string }[] = [
-  { src: "/images/transportation/ziyarat/makkah-site-1.png", label: "Jabal al-Noor" },
-  { src: "/images/transportation/ziyarat/makkah-site-2.png", label: "Mount Arafat" },
-  { src: "/images/transportation/ziyarat/makkah-site-3.png", label: "Jabal Thawr" },
-  { src: "/images/transportation/ziyarat/makkah-site-4.png", label: "Mina" },
-  { src: "/images/transportation/ziyarat/makkah-site-5.png", label: "Masjid Aisha" },
+  { src: "/images/transportation/ziyarat/makkah-jabal-noor.png", label: "Jabal al-Noor" },
+  { src: "/images/transportation/ziyarat/makkah-arafat.png", label: "Mount Arafat" },
+  { src: "/images/transportation/ziyarat/makkah-jabal-thawr.png", label: "Jabal Thawr" },
+  { src: "/images/transportation/ziyarat/makkah-mina.png", label: "Mina" },
+  { src: "/images/transportation/ziyarat/makkah-masjid-aisha.png", label: "Masjid Aisha" },
 ];
 
 export const MADINAH_GALLERY: { src: string; label: string }[] = [
-  { src: "/images/transportation/ziyarat/madinah-site-1.png", label: "Mount Uhud" },
-  { src: "/images/transportation/ziyarat/madinah-site-2.png", label: "Masjid Quba" },
-  { src: "/images/transportation/ziyarat/madinah-site-3.png", label: "Masjid Qiblatain" },
-  { src: "/images/transportation/ziyarat/madinah-site-4.png", label: "Masjid an-Nabawi" },
-  { src: "/images/transportation/ziyarat/madinah-site-5.png", label: "Saba Masajid" },
+  { src: "/images/transportation/ziyarat/madinah-nabawi.png", label: "Masjid an-Nabawi" },
+  { src: "/images/transportation/ziyarat/madinah-quba.png", label: "Masjid Quba" },
+  { src: "/images/transportation/ziyarat/madinah-qiblatain.png", label: "Masjid Qiblatain" },
+  { src: "/images/transportation/ziyarat/madinah-uhud.png", label: "Mount Uhud" },
+  { src: "/images/transportation/ziyarat/madinah-saba-masajid.png", label: "Saba Masajid" },
 ];
 
 /** Ziyarat site lists. */

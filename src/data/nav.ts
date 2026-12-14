@@ -55,7 +55,6 @@ export const MENU: MenuItem[] = [
       { label: "Ziyarat", href: "/ziyarat/" },
     ],
   },
-  { label: "Hotels", href: "/hotels/" },
   { label: "Contact", href: "/contact/" },
 ];
 
@@ -110,7 +109,6 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "Vehicles", href: "/umrah-transport/vehicles/" },
       { label: "Routes", href: "/umrah-transport/routes/" },
       { label: "Ziyarat", href: "/ziyarat/" },
-      { label: "Hotels", href: "/hotels/" },
     ],
   },
   {

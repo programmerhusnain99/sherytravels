@@ -133,11 +133,12 @@ export function FleetsContent({
           </div>
           <div className="grid gap-5 dt:grid-cols-3 dt:gap-6">
             {FLEET.map((v) => (
-              <div key={v.name} className="card-hover overflow-hidden rounded-2xl border border-navy/10 bg-white">
-                <div className="relative h-[180px] w-full bg-lightblue">
-                  <Image src={v.src} alt={v.name} fill sizes="(max-width:900px) 100vw, 30vw" className="object-cover" />
+              <div key={v.name} className="card-hover group overflow-hidden rounded-2xl border border-navy/10 bg-white">
+                <div className="relative h-[190px] w-full overflow-hidden">
+                  <div aria-hidden className="pointer-events-none absolute inset-x-10 bottom-5 h-3 rounded-[50%] bg-navy/12 blur-lg" />
+                  <Image src={v.src} alt={v.name} fill sizes="(max-width:900px) 100vw, 30vw" className="object-contain p-5 transition-transform duration-500 group-hover:scale-[1.04]" />
                 </div>
-                <div className="p-5">
+                <div className="border-t border-navy/[0.07] p-5">
                   <h3 className="mb-3 font-serif text-[18px] font-bold text-navy">{v.name}</h3>
                   <div className="flex flex-wrap gap-x-4 gap-y-2 text-[13.5px] text-navy/75">
                     <span className="flex items-center gap-1.5"><Users size={16} className="text-gold" /> {v.persons}</span>

@@ -57,8 +57,9 @@ export function FleetPreview({
                   : "border border-navy/10 bg-white shadow-[0_26px_54px_-30px_rgba(26,62,110,0.4)] hover:border-gold/50"
               }`}
             >
-              <div className={`relative h-[185px] w-full overflow-hidden ${dark ? "bg-white/5" : "bg-lightblue"}`}>
-                <Image src={v.src} alt={v.name} fill sizes="(max-width:900px) 80vw, 30vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+              <div className="relative h-[190px] w-full overflow-hidden">
+                <div aria-hidden className={`pointer-events-none absolute inset-x-10 bottom-5 h-3 rounded-[50%] blur-lg ${dark ? "bg-black/25" : "bg-navy/12"}`} />
+                <Image src={v.src} alt={v.name} fill sizes="(max-width:900px) 80vw, 30vw" className="object-contain p-5 transition-transform duration-500 group-hover:scale-[1.04]" />
                 <div aria-hidden className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-gold/0 via-gold/70 to-gold/0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
               </div>
               <div className="p-5">
