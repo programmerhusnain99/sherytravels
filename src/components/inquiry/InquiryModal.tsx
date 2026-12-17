@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
-import { buttonClasses } from "@/components/ui/button";
+import { buttonClasses } from "@/components/ui/button-styles";
 import { inputClasses, labelClasses, fieldWrapClasses } from "@/components/form/formStyles";
 
 const COUNTRIES = [

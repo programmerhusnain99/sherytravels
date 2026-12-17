@@ -1,7 +1,7 @@
 "use client";
 
 import { useInquiry } from "./InquiryProvider";
-import { buttonClasses, type ButtonVariant, type ButtonSize } from "@/components/ui/button";
+import { buttonClasses, type ButtonVariant, type ButtonSize } from "@/components/ui/button-styles";
 
 /** Button that opens the site-wide inquiry modal (any `data-open-inquiry` trigger). */
 export function InquireButton({

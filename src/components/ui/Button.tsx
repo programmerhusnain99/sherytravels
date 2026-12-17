@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { buttonClasses, type ButtonVariant, type ButtonSize } from "./button";
+import { buttonClasses, type ButtonVariant, type ButtonSize } from "./button-styles";
 
 /**
  * Server button/link. Renders a Next <Link> when `href` is set, else a <button>.
