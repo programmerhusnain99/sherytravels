@@ -1,0 +1,27 @@
+
+name: Deploy Shery Travels Co Uk
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy to cPanel VPS
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Connect to VPS and deploy
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT }}
+          script: |
+            /home/sherytravels/bin/deploy-sherytravels.sh
