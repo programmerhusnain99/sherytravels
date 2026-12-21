@@ -12,21 +12,9 @@ permissions:
 jobs:
   deploy:
     name: Deploy to cPanel VPS
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
 
     steps:
-      - name: Show GitHub runner public IP
+      - name: Deploy Shery Travels
         run: |
-          IP=$(curl -4 -s https://api.ipify.org)
-          echo "GitHub runner IP: $IP"
-          echo "RUNNER_IP=$IP" >> "$GITHUB_ENV"
-
-      - name: Connect to VPS and deploy
-        uses: appleboy/ssh-action@v1.2.2
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          port: ${{ secrets.VPS_PORT }}
-          script: |
-            /home/sherytravels/bin/deploy-sherytravels.sh
+          /home/sherytravels/bin/deploy-sherytravels.sh
