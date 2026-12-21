@@ -1,5 +1,4 @@
-
-name: Deploy Shery Travels Co Uk
+name: Deploy Shery Travels
 
 on:
   push:
@@ -16,6 +15,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Show GitHub runner public IP
+        run: |
+          echo "GitHub Actions runner public IPv4:"
+          curl -4 https://api.ipify.org
+          echo ""
+
       - name: Connect to VPS and deploy
         uses: appleboy/ssh-action@v1.2.2
         with:
