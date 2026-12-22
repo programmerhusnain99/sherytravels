@@ -11,11 +11,11 @@ export function FirstChoice() {
     <section className="bg-lightblue py-12 dt:py-16">
       <Container>
         <Reveal as="div" className="mx-auto mb-10 max-w-[760px] text-center dt:mb-14">
-          <Eyebrow className="mb-4">Why pilgrims choose us</Eyebrow>
+          <Eyebrow className="mb-4">Why Pilgrims Choose Us</Eyebrow>
           <AccentHeading
             as="h2"
-            before="What makes Shery Travels the "
-            accent="first choice"
+            before="More Than Travel. A Journey Planned Around "
+            accent="You"
             className="text-[28px] leading-tight text-navy dt:text-[42px]"
           />
         </Reveal>

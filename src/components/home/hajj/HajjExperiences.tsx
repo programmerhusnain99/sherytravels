@@ -11,10 +11,10 @@ import { DropBounce } from "@/components/motion/DropBounce";
 type Audience = { icon: LucideIcon; title: string; body: string };
 
 const AUDIENCES: Audience[] = [
-  { icon: GraduationCap, title: "First-Time Pilgrims", body: "Guided rituals and step-by-step support from Ihram to Jamrat." },
-  { icon: Users, title: "Families & Groups", body: "Coordinated travel, communal stays and shared meals." },
-  { icon: Accessibility, title: "Older & Assisted", body: "Wheelchair access, medical support and hotels nearest the sites." },
-  { icon: User, title: "Solo Pilgrims", body: "Personal reflection with full logistical support throughout." },
+  { icon: GraduationCap, title: "First Hajj Journey", body: "Step-by-step instructions for Ihram, Tawaf, Sa'i, Mina and Arafat." },
+  { icon: Users, title: "Family Hajj Together", body: "Group travel — organised with zero hassle." },
+  { icon: Accessibility, title: "Senior Hajj Care", body: "Mobility assistance, accessible stays and extra travelling assistance." },
+  { icon: User, title: "Solo Hajj Support", body: "Exclusive accommodation and dedicated assistance, and independent travel." },
 ];
 
 /** "Hajj experiences for all pilgrims" — navy split: image + audience cards + CTA. */
@@ -45,14 +45,15 @@ export function HajjExperiences() {
             <Eyebrow align="center" tone="white" className="mb-4 dt:justify-start">Hajj for everyone</Eyebrow>
             <AccentHeading
               as="h2"
-              before="Hajj Experiences for "
-              accent="All"
-              after=" Pilgrims"
+              before="Your Local Gateway to a Blessed "
+              accent="Umrah"
               className="text-[28px] leading-[1.16] text-white dt:text-[40px]"
             />
             <p className="mx-auto mt-4 max-w-[560px] text-[15.5px] font-light leading-[1.7] text-white/80 dt:mx-0 dt:text-[16.5px]">
-              Whether it&apos;s your first pilgrimage or your tenth, travelling solo or with the whole
-              family — we shape every detail of Hajj around who you are and what you need.
+              You can get economy, VIP Nusuk-supported Hajj packages along with complete guidance.
+              Our trained staff handle all the stages of the Hajj process and provide active support
+              from registration and documentation to the grounds of Makkah and Madinah. We get you
+              prepared spiritually &amp; logistically.
             </p>
           </Reveal>
 
@@ -77,7 +78,7 @@ export function HajjExperiences() {
 
           <DropBounce delay={0.3} amount={0.4} className="mt-8 flex justify-center dt:justify-start">
             <Button href="/hajj-packages/" variant="gold" size="lg" className="w-full uppercase tracking-[0.06em] dt:w-auto">
-              View Hajj Packages
+              View All Hajj Packages
               <ArrowRight size={18} aria-hidden />
             </Button>
           </DropBounce>
