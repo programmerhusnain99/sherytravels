@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
 import { InquiryProvider } from "@/components/inquiry/InquiryProvider";
 import { PageSplash } from "@/components/layout/PageLoader";
+import { WhatsAppWidget } from "@/components/widgets/WhatsAppWidget";
 
 export const metadata: Metadata = {
   // Makes relative canonical/OG URLs resolve against the canonical origin.
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Site-wide structured data. Per-page Breadcrumb/Article schema is added per page. */}
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
         <InquiryProvider>{children}</InquiryProvider>
+        <WhatsAppWidget />
       </body>
     </html>
   );
