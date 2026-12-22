@@ -8,7 +8,7 @@ import { AccentHeading } from "@/components/ui/AccentHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { DropBounce } from "@/components/motion/DropBounce";
 import { Button } from "@/components/ui/Button";
-import { ReadMore } from "@/components/ui/ReadMore";
+import { ScrollText } from "@/components/ui/ScrollText";
 import { UmrahArch } from "./UmrahArch";
 
 const CHECKLIST: { Icon: LucideIcon; label: string }[] = [
@@ -62,25 +62,19 @@ export function UmrahSection() {
                 <UmrahArch />
               </div>
 
-              <ReadMore
-                id="rm-umrah"
-                className="mt-6 max-w-[520px]"
-                leadClassName="text-[16.5px] font-light leading-[1.72] text-white/90 text-pretty dt:text-[17.5px]"
-                lead={
-                  <>
-                    The Serenity of Umrah is undeniable. So, if you are planning your first ever
-                    Umrah with hard-earned money, you are at the right place. Shery Travels is here to
-                    assist Muslims who choose to travel with us, in all capacities making processes,
-                    making necessary bookings and planning itineraries on your behalf.
-                  </>
-                }
-              >
+              <ScrollText maxHeight="150px" className="mt-6 max-w-[520px]">
+                <p className="text-[16.5px] font-light leading-[1.72] text-white/90 text-pretty dt:text-[17.5px]">
+                  The Serenity of Umrah is undeniable. So, if you are planning your first ever
+                  Umrah with hard-earned money, you are at the right place. Shery Travels is here to
+                  assist Muslims who choose to travel with us, in all capacities making processes,
+                  making necessary bookings and planning itineraries on your behalf.
+                </p>
                 <p className="mt-5 text-[16.5px] font-light leading-[1.72] text-white/90 text-pretty dt:text-[17.5px]">
                   Whether you choose to travel solo, with family, or in a group, our team will help
                   you choose from the best Umrah packages and ensure convenience throughout the
                   process.
                 </p>
-              </ReadMore>
+              </ScrollText>
 
               {/* Checklist — desktop only */}
               <div className="mb-8 mt-8 hidden max-w-[520px] grid-cols-2 gap-x-7 gap-y-3.5 border-y border-white/20 py-6 dt:grid">
