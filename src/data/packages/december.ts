@@ -19,15 +19,15 @@ export const PAGE_DATA: PackageLandingData = {
       "rooms": [
         {
           "room": "Double Room",
-          "price": "$1,250"
+          "price": "£1,250"
         },
         {
           "room": "Triple Room",
-          "price": "$1,090"
+          "price": "£1,090"
         },
         {
           "room": "Quad Room",
-          "price": "$940"
+          "price": "£940"
         }
       ]
     },
@@ -38,15 +38,15 @@ export const PAGE_DATA: PackageLandingData = {
       "rooms": [
         {
           "room": "Double Room",
-          "price": "$1,395"
+          "price": "£1,395"
         },
         {
           "room": "Triple Room",
-          "price": "$1,250"
+          "price": "£1,250"
         },
         {
           "room": "Quad Room",
-          "price": "$1,140"
+          "price": "£1,140"
         }
       ]
     },
@@ -57,15 +57,15 @@ export const PAGE_DATA: PackageLandingData = {
       "rooms": [
         {
           "room": "Double Room",
-          "price": "$1,950"
+          "price": "£1,950"
         },
         {
           "room": "Triple Room",
-          "price": "$1,790"
+          "price": "£1,790"
         },
         {
           "room": "Quad Room",
-          "price": "$1,670"
+          "price": "£1,670"
         }
       ]
     }

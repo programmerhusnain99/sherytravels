@@ -57,9 +57,9 @@ export const TIERS: UmrahTier[] = [
     ],
     lead: "Everything you need for a smooth, affordable pilgrimage — handled end to end.",
     rooms: [
-      { room: "Double Room", price: "$1,250", image: ROOM_IMAGES.double },
-      { room: "Triple Room", price: "$1,090", image: ROOM_IMAGES.triple },
-      { room: "Quad Room", price: "$940", image: ROOM_IMAGES.quad },
+      { room: "Double Room", price: "£1,250", image: ROOM_IMAGES.double },
+      { room: "Triple Room", price: "£1,090", image: ROOM_IMAGES.triple },
+      { room: "Quad Room", price: "£940", image: ROOM_IMAGES.quad },
     ],
     metaTitle: "3-Star Umrah Packages - Shery Travels",
     metaDescription:
@@ -81,13 +81,13 @@ export const TIERS: UmrahTier[] = [
     ],
     lead: "Added comfort, more time in Makkah and Madinah, and every detail taken care of.",
     rooms: [
-      { room: "Double Room", price: "$1,395", image: ROOM_IMAGES.double },
-      { room: "Triple Room", price: "$1,250", image: ROOM_IMAGES.triple },
-      { room: "Quad Room", price: "$1,140", image: ROOM_IMAGES.quad },
+      { room: "Double Room", price: "£1,395", image: ROOM_IMAGES.double },
+      { room: "Triple Room", price: "£1,250", image: ROOM_IMAGES.triple },
+      { room: "Quad Room", price: "£1,140", image: ROOM_IMAGES.quad },
     ],
-    metaTitle: "4-Star Umrah Packages - Shery Travels",
+    metaTitle: "Lock in 4-Star Umrah Packages UK at Shery Travels",
     metaDescription:
-      "Premium 4-Star Umrah packages with well-located hotels, extra nights in Makkah and Madinah, visa, flights and transport — all arranged by Shery Travels.",
+      "Explore, compare and book 4-Star Umrah packages UK for 2027, starting from only £695. The 10-day offer is available for quad, triple and double rooms.",
   },
   {
     slug: "5-star",
@@ -105,13 +105,13 @@ export const TIERS: UmrahTier[] = [
     ],
     lead: "Premium hotels steps from the Haram, private transfers, and effortless, uninterrupted worship.",
     rooms: [
-      { room: "Double Room", price: "$1,950", image: ROOM_IMAGES.double },
-      { room: "Triple Room", price: "$1,790", image: ROOM_IMAGES.triple },
-      { room: "Quad Room", price: "$1,670", image: ROOM_IMAGES.quad },
+      { room: "Double Room", price: "£1,950", image: ROOM_IMAGES.double },
+      { room: "Triple Room", price: "£1,790", image: ROOM_IMAGES.triple },
+      { room: "Quad Room", price: "£1,670", image: ROOM_IMAGES.quad },
     ],
-    metaTitle: "5-Star Umrah Packages - Shery Travels",
+    metaTitle: "Enjoy a stay at Haram-view hotels with 5-Star Umrah Packages",
     metaDescription:
-      "Luxury 5-Star Umrah packages with premium hotels steps from the Haram, private transfers, visa, flights and guided ziyarat — all arranged by Shery Travels.",
+      "Save your money, time and energy with our 5-Star Umrah package starting from only £1095. Compare all deals and select the most suitable one.",
   },
 ];
 
