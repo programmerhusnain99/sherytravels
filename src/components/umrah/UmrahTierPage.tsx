@@ -6,11 +6,11 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { AccentHeading } from "@/components/ui/AccentHeading";
 import { HeroEnquiryForm } from "@/components/home/hero/HeroEnquiryForm";
-import { HERO_DESCRIPTION } from "@/components/sections/heroCopy";
 import { PackageGrid } from "@/components/home/packages/PackageGrid";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/seo";
 import { type UmrahTier } from "@/data/umrah/packages";
+import { UMRAH_CONTENT } from "@/data/umrah/content";
 import type { PackageCard } from "@/data/home/packageCards";
 import { pageImages } from "@/lib/umrahImages";
 import { UmrahPackagesCommon } from "./UmrahPackagesCommon";
@@ -21,6 +21,8 @@ const PACKAGES_PATH = "/umrah-packages/";
 export function UmrahTierPage({ tier }: { tier: UmrahTier }) {
   const path = `${PACKAGES_PATH}${tier.slug}/`;
   const img = pageImages(tier.slug);
+  const content = UMRAH_CONTENT[tier.slug];
+  const heroHead = content.heroHead ?? { before: tier.heroHeadBefore, accent: tier.heroHeadAccent };
   // One card per owner-provided image (loops over ALL of them). Room type and
   // price cycle through this tier's room list, so adding an image adds a card.
   const pool: PackageCard[] = img.cards.map((image, i) => {
@@ -48,16 +50,18 @@ export function UmrahTierPage({ tier }: { tier: UmrahTier }) {
       <Section bg="white" className="relative overflow-hidden bg-gradient-to-b from-ice to-white pt-10 pb-8 dt:pt-12 dt:pb-10">
         <div aria-hidden className="pointer-events-none absolute -left-32 top-10 hidden h-[460px] w-[460px] rounded-full border border-gold/15 dt:block" />
         <Container className="flex flex-col items-center gap-6 text-center">
-          <div className="order-1 max-w-[680px] text-center">
+          <div className="order-1 max-w-[720px] text-center">
             <div className="mb-4 flex items-center justify-center gap-1">
               {Array.from({ length: 5 }).map((_, s) => (
                 <Star key={s} size={18} className={s < tier.stars ? "fill-gold text-gold" : "fill-navy/10 text-navy/10"} />
               ))}
             </div>
-            <AccentHeading as="h1" before={tier.heroHeadBefore} accent={tier.heroHeadAccent} className="text-[29px] leading-[1.18] text-navy dt:text-[44px]" />
+            <AccentHeading as="h1" before={heroHead.before} accent={heroHead.accent} className="text-[29px] leading-[1.18] text-navy dt:text-[44px]" />
           </div>
           <div className="order-3 max-w-[680px] text-center">
-            <p className="text-[15.5px] font-light leading-[1.7] text-navy/80 dt:text-[16.5px]">{HERO_DESCRIPTION}</p>
+            {content.heroIntro.map((p, i) => (
+              <p key={i} className={`${i ? "mt-3 " : ""}text-[15.5px] font-light leading-[1.7] text-navy/80 dt:text-[16.5px]`}>{p}</p>
+            ))}
           </div>
           <div className="order-4 w-full"><HeroEnquiryForm /></div>
           <div className="relative order-2 flex justify-center">
@@ -74,28 +78,28 @@ export function UmrahTierPage({ tier }: { tier: UmrahTier }) {
         <div aria-hidden className="pointer-events-none absolute -left-24 bottom-0 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(47,128,237,0.08),transparent_70%)]" />
         <div aria-hidden className="pointer-events-none absolute left-1/2 top-10 hidden h-[560px] w-[560px] -translate-x-1/2 rounded-full border border-navy/[0.06] dt:block" />
         <Container className="relative">
-          <div className="mb-10 flex flex-col items-center gap-2 text-center dt:mb-12 dt:flex-row dt:items-end dt:justify-between dt:text-left">
-            <div>
-              <Eyebrow align="center" className="mb-4 dt:justify-start">{tier.star} packages</Eyebrow>
-              <AccentHeading as="h2" before={`Choose Your ${tier.star} Umrah `} accent="Package" className="text-[27px] leading-tight text-navy dt:text-[38px]" />
-            </div>
-            <p className="text-[14.5px] text-navy/70">{tier.nights} · {tier.split}</p>
+          <div className="mx-auto mb-10 max-w-[760px] text-center dt:mb-12">
+            <Eyebrow align="center" className="mb-4">{content.packages.eyebrow ?? `${tier.star} packages`}</Eyebrow>
+            <AccentHeading as="h2" before={content.packages.headingBefore} accent={content.packages.headingAccent} className="text-[27px] leading-tight text-navy dt:text-[38px]" />
+            {content.packages.description && (
+              <p className="mx-auto mt-4 text-[15.5px] font-light leading-[1.7] text-navy/80 dt:text-[16.5px]">{content.packages.description}</p>
+            )}
+            <p className="mt-3 text-[14.5px] text-navy/70">{tier.nights} · {tier.split}</p>
           </div>
           <PackageGrid cards={pool} initial={3} step={3} />
         </Container>
       </Section>
 
-      {/* Why choose us → Explore → Spiritual highlights → CTA → FAQ */}
+      {/* Customise → Why choose us → Explore → Spiritual highlights → CTA → FAQ */}
       <UmrahPackagesCommon
         highlightImage={img.highlight ?? img.hero}
         exploreImages={img.explore}
-        cta={{
-          eyebrow: "Plan your Umrah",
-          headingBefore: `Ready to Begin Your ${tier.star} Umrah `,
-          headingAccent: "Journey?",
-          description:
-            "Share your dates and group size and our team will put together a tailored plan — visa, flights, hotels and transport included.",
-        }}
+        custom={content.custom}
+        why={content.why}
+        explore={content.explore}
+        highlights={content.highlights}
+        faq={content.faq}
+        cta={content.cta}
       />
     </PageShell>
   );
