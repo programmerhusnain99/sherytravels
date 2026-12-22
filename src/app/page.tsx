@@ -40,10 +40,10 @@ export default function HomePage() {
           layout="split"
           loop
           bg="white"
-          eyebrow="Trending now"
-          headingBefore="Popular "
-          headingAccent="Packages"
-          description="Our most-booked Hajj & Umrah packages — flights, visa, hotels near the Haram and transport, all arranged for you."
+          eyebrow="Premium Package Deals"
+          headingBefore="Grab Our Top Umrah Deals Before Peak Season Fills "
+          headingAccent="Up"
+          description="Peak season Umrah dates are booked early as they are in high demand. Under Shery Travels, discover the best Umrah packages that are supported by the industry's best credentials such as IATA accreditation, Nusuk authorisation, endorsement by the Ministry of Hajj & Umrah, and an MoU partnership with the Saudi Tourism Authority. These connections are indicative of our responsibilities for professional travel arrangements and pilgrim care."
         />
         <UmrahSection />
         <ExploreUmrahPackages />
@@ -56,12 +56,21 @@ export default function HomePage() {
         theme="home"
         />
         <FirstChoice />
-        <PerfectPackages />
+        <PerfectPackages
+          headingBefore="Guided Ziyarat Tours — Walk Through the Living History of "
+          headingAccent="Islam"
+          description="Get the opportunity to visit the most amazing destinations from Makkah to Madinah, whether they are sacred streets of Makkah and Madinah, misty rose valleys of Taif, the historic battlefields of Badr & Uhud, the ancient Nabataean heritage of AlUla, the coastal glamour of Jeddah, the heritage-rich Yanbu, the mountain escapes of Abha, the historic charm of Khaybar, the royal capital of Riyadh, or the Arabian Gulf heritage of Dammam. Choose any package and get the most strategic, beneficial partnership from us."
+        />
         <TransportSection />
         <HajjServices />
         <HajjExperiences />
         <HotelsSection />
-        <FormSection />
+        <FormSection
+          eyebrow="Plans to Execution — One Click Away"
+          headingBefore="Effortless Umrah & Hajj Planning at One Certified "
+          headingAccent="Place"
+          description="Spending hours comparing flights, checking hotel distances, arranging transport, and coordinating drivers can make pilgrimage planning overwhelming. Save time and focus on what matters most. Simply share your preferred travel dates, departure city, and room requirements. Within 24 hours, our travel team will provide carefully curated, all-inclusive Umrah package options tailored to your needs."
+        />
         <FaqSection />
         <TrustStrip />
       </main>

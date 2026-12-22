@@ -34,10 +34,18 @@ const SCRIM =
  * Content is rendered in JSX (server-prerendered in the HTML) for SEO.
  */
 export function PerfectPackages({
+  headingBefore = "Walk Through Sacred ",
+  headingAccent = "Ziyarat",
   description,
   viewAllHref,
   py = "pb-12 pt-12 dt:pb-16 dt:pt-20",
-}: { description?: string; viewAllHref?: string; py?: string } = {}) {
+}: {
+  headingBefore?: string;
+  headingAccent?: string;
+  description?: string;
+  viewAllHref?: string;
+  py?: string;
+} = {}) {
   const deck = useRef<HTMLDivElement>(null);
 
   const scrollByCards = (dir: 1 | -1) => {
@@ -54,8 +62,8 @@ export function PerfectPackages({
         <Reveal as="div">
           <AccentHeading
             as="h2"
-            before="Walk Through Sacred "
-            accent="Ziyarat"
+            before={headingBefore}
+            accent={headingAccent}
             className="text-[29px] leading-[1.22] dt:text-[40px] dt:leading-[1.16]"
           />
           <p className="mt-3 max-w-[720px] text-[15.5px] font-light leading-[1.65] text-navy/85 dt:text-[16.5px] dt:leading-[1.68]">

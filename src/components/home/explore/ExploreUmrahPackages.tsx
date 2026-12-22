@@ -38,16 +38,20 @@ export function ExploreUmrahPackages() {
     <Section bg="white" className="py-10 dt:py-14">
       <Container>
         <Reveal as="div" className="mx-auto mb-10 max-w-[760px] text-center">
-          <Eyebrow align="center" className="mb-4">The serenity of Umrah</Eyebrow>
+          <Eyebrow align="center" className="mb-4">Umrah Built Around You</Eyebrow>
           <AccentHeading
             as="h2"
-            before="Explore Our Umrah "
-            accent="Packages"
+            before="Family, Couple & Group Umrah — Done Your "
+            accent="Way"
             className="text-[28px] leading-[1.16] text-navy dt:text-[42px]"
           />
-          <p className="mx-auto mt-4 max-w-[600px] text-[15.5px] font-light leading-[1.68] text-navy/80 dt:text-[16.5px]">
-            Choose the comfort level that suits you — every package includes flights, visa, hotels
-            near the Haram and transport, fully arranged for you.
+          <p className="mx-auto mt-4 max-w-[640px] text-[15.5px] font-light leading-[1.68] text-navy/80 dt:text-[16.5px]">
+            At Shery Travels, flexibility is our policy, catering to the requirements of our
+            customers, regardless of whether they are travelling with family, friends, or as a
+            couple, to make your Umrah trip special. Select from short-term (one week) to long-term
+            (two weeks) packages and enjoy our clear-cut Umrah packages with no hidden charges.
+            Getting ready to go on vacation during Ramadan or school breaks? Contact our best Umrah
+            travel agents and enjoy the best Umrah deals and customized advice.
           </p>
         </Reveal>
 

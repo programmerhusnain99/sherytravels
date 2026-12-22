@@ -9,9 +9,9 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { DropBounce } from "@/components/motion/DropBounce";
 
 const STATS = [
-  { Icon: Award, value: "10+", label: "Years guiding pilgrims" },
-  { Icon: Users, value: "1,000+", label: "Pilgrims served" },
-  { Icon: Headset, value: "24/7", label: "On-ground support" },
+  { Icon: Award, value: "20,000+", label: "Smooth Journeys" },
+  { Icon: Users, value: "50,000+", label: "Happy Pilgrims" },
+  { Icon: Headset, value: "5000+", label: "Elders Served" },
 ];
 
 /**
@@ -28,16 +28,19 @@ export function BeyondTravel() {
         {/* Content (left on desktop; below the image on mobile) */}
         <div className="order-2 dt:order-1">
           <Reveal as="div" className="mx-auto max-w-[760px] text-center dt:mx-0 dt:text-left">
-            <Eyebrow align="center" tone="white" className="mb-4 dt:justify-start">Why Shery Travels</Eyebrow>
+            <Eyebrow align="center" tone="white" className="mb-4 dt:justify-start">Ready for Umrah?</Eyebrow>
             <AccentHeading
               as="h2"
-              before="A Pilgrimage Handled, End to "
-              accent="End"
+              before="From Your UK Doorstep to the Haram — Every Detail "
+              accent="Sorted"
               className="text-[28px] leading-[1.16] text-white dt:text-[40px]"
             />
             <p className="mx-auto mt-4 max-w-[600px] text-[15.5px] font-light leading-[1.7] text-white/80 dt:mx-0 dt:text-[16.5px]">
-              Visas, hotels near the Haram, guided ziyarat and comfortable transport — every detail
-              arranged for you, so you can focus entirely on your worship.
+              Your way to the House of Allah starts before you reach the Haram. It begins with
+              diligent planning and a company you can rely on to handle the details. Understanding
+              this need, our Umrah travel agents UK work around the clock to make your holy journey
+              unforgettable. Our budget-friendly Umrah packages let you experience the peaceful
+              focus on Ibadah.
             </p>
           </Reveal>
 

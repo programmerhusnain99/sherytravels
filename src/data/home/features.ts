@@ -14,25 +14,25 @@ export const FEATURES: Feature[] = [
   {
     num: "01",
     icon: "premium",
-    title: "Decades of Experience",
-    body: "We are with you step by step on this emotional and sacred journey, as we’ve helped thousands of pilgrims before.",
+    title: "Pilgrim-Centered Approach",
+    body: "Understanding your needs, priorities, and expectations is our top priority, and it shows in our dedication & commitment.",
   },
   {
     num: "02",
     icon: "handshake",
-    title: "Professional Guidance",
-    body: "We make the traveling process, and the actual pilgrimage experience easy for you by handling everything ourselves.",
+    title: "Budget-Friendly Packages",
+    body: "From solo to family and group packages, providing the flexible options that suit your budget and preferences — what Shery Travels is made for.",
   },
   {
     num: "03",
     icon: "shuttle",
-    title: "Reliable Transportation",
-    body: "Travel in air-conditioned vehicles, with experienced drivers and flexible pick-up options, so you do not have to worry.",
+    title: "Guaranteed Comfort",
+    body: "Providing comfort & peace of mind to our dear British Muslims through well-coordinated airport transfers, intercity transportation, and premium hotel bookings.",
   },
   {
     num: "04",
     icon: "tune",
-    title: "Customized Services",
-    body: "We cater to all travelers’ needs, whether affordable or luxurious. Your pilgrimage will be comfortable and smooth.",
+    title: "24/7 Complete Guidance",
+    body: "With us, pilgrims feel well supported throughout their journey until they reach back home to the UK. Our operators are only one call away.",
   },
 ];

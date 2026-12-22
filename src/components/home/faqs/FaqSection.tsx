@@ -4,48 +4,43 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { AccentHeading } from "@/components/ui/AccentHeading";
 
-// Content verbatim from the live site's homepage FAQ.
+// Homepage FAQ — verbatim client copy.
 const FAQS = [
   {
-    q: "What payment methods do you accept?",
-    a: "We accept payment via multiple mediums, including credit and debit cards, bank transfers, and online payment options, to make it easier for you.",
+    q: "What is the average cost of Umrah package UK at Shery Travels?",
+    a: "Umrah package prices vary depending on travel dates, hotel ratings, flight options, and length of stay. At Shery Travels, it starts from £549.",
   },
   {
-    q: "Can I customize my travel package?",
-    a: "Absolutely. We offer customizable packages for Hajj and Umrah to suit your specific needs and preferences.",
+    q: "What is included in an Umrah package from the UK?",
+    a: "Most packages cover return flights, hotel stays, assistance with visas, and ground transportation. Inclusions are subject to change with each package.",
   },
   {
-    q: "Do you assist during the pilgrimage?",
-    a: "Yes, our team offers on-ground support to ensure your journey is smooth and worry-free.",
+    q: "What is the best time to make the pilgrimage to Makkah from the UK?",
+    a: "It is advised to book early, particularly during Ramadan, school vacations, and high-demand periods, as it is possible to book up quickly.",
   },
   {
-    q: "Are there Hajj and Umrah packages available during Ramadan?",
-    a: "Yes, we offer special packages for Hajj and Umrah, customized for the Holy Month of Ramadan.",
-  },
-  // --- Placeholder FAQs (dummy content) ---
-  {
-    q: "Lorem ipsum dolor sit amet, consectetur adipiscing?",
-    a: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    q: "Is there a visa available for British citizens to do Umrah?",
+    a: "British nationals require an appropriate visa or entry permission to enter Saudi Arabia. Requirements are based on the type of visa and the current laws.",
   },
   {
-    q: "Ut enim ad minim veniam, quis nostrud exercitation?",
-    a: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    q: "Is it possible to book a family Umrah package?",
+    a: "Yes. Some family Umrah packages offer appropriate accommodations, flights and transportation to facilitate traveling with children.",
   },
   {
-    q: "Duis aute irure dolor in reprehenderit in voluptate?",
-    a: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+    q: "What is the average span of time of an Umrah package?",
+    a: "Mostly, Umrah packages come in 7 days, 10 days, 14 days, or 21 days depending upon your travel plan and budget.",
   },
   {
-    q: "Excepteur sint occaecat cupidatat non proident?",
-    a: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+    q: "May I stay in hotels close to Haram in Makkah and Madinah?",
+    a: "Yes. Accommodation near Masjid al-Haram in Makkah and Madinah is available upon request, depending on the hotel package you choose.",
   },
   {
-    q: "Sed ut perspiciatis unde omnis iste natus error?",
-    a: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.",
+    q: "What is the difference between Hajj and Umrah packages?",
+    a: "Hajj is a \"must\" for eligible Muslims and is undertaken on certain Islamic dates. It is possible to do Umrah during most of the year.",
   },
   {
-    q: "Nemo enim ipsam voluptatem quia voluptas sit?",
-    a: "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos.",
+    q: "Is it possible to avail an Umrah package on installments?",
+    a: "You can contact the team at Shery Travels to see what payment options are available.",
   },
 ];
 
