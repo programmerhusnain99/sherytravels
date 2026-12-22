@@ -15,7 +15,7 @@ import { Send } from "lucide-react";
 
 // Destination WhatsApp number — digits only, including the country code, no "+".
 // TODO: replace this placeholder with the real business number.
-const WHATSAPP_NUMBER = "443434";
+const WHATSAPP_NUMBER = "441215297739";
 
 export function WhatsAppWidget() {
   const [open, setOpen] = useState(false);
