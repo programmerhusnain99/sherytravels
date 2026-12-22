@@ -21,9 +21,9 @@ import { TrustStrip } from "@/components/home/trust/TrustStrip";
 
 export const metadata = pageMetadata({
   path: "/",
-  title: "Shery Travels: Your Trusted Partner for Hajj & Umrah Pilgrimages",
+  title: "Avail inclusive deals at best Umrah travel agency UK",
   description:
-    "Start your spiritual journey with Shery Travels. Enjoy personalized packages, smooth travel, and 24/7 support for Umrah and Hajj. Start your pilgrimage today!",
+    "Shery Travels is the best Umrah travel agency UK that assists pilgrims with flights, visas, hotels, and transfers. Pilgrims enjoy a worry-free itinerary starting from £549.",
   ogType: "website",
 });
 
