@@ -161,9 +161,9 @@ export default function PrivacyPolicyPage() {
                 Email: <a href={`mailto:${CONTACT_EMAIL}`} className="text-navy underline underline-offset-2 hover:text-gold">{CONTACT_EMAIL}</a>
               </p>
               <p>
-                Phone: <a href="tel:+16674391263" className="text-navy underline underline-offset-2 hover:text-gold">+1 667-439-1263</a>
+                Phone: <a href="tel:+441215297739" className="text-navy underline underline-offset-2 hover:text-gold">+44 121 529 7739</a>
               </p>
-              <p>Address: 419 East Cherry Hill Road Reisterstown MD, 21136, USA</p>
+              <p>Address: 226 Warwick Road, Sparkhill, Birmingham, B11 2NB, United Kingdom</p>
             </div>
           </section>
         </Container>

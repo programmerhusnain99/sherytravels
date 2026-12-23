@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Container } from "@/components/ui/Container";
-import { Icon, type IconName } from "@/components/ui/Icon";
+import { Icon } from "@/components/ui/Icon";
 import { Button } from "@/components/ui/Button";
 import { InquireButton } from "@/components/inquiry/InquireButton";
 import {
@@ -11,14 +11,6 @@ import {
   CONTACT_EMAIL,
   TAGLINE,
 } from "@/data/nav";
-
-const SOCIAL_ICON: Record<string, IconName> = {
-  Facebook: "facebook",
-  Instagram: "instagram",
-  YouTube: "youtube",
-  TikTok: "tiktok",
-  LinkedIn: "linkedin",
-};
 
 export function Footer() {
   return (
@@ -77,7 +69,7 @@ export function Footer() {
                     rel="noopener noreferrer"
                     className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-gold hover:text-navy"
                   >
-                    <Icon name={SOCIAL_ICON[s.label]} size={18} />
+                    <Icon name={s.icon} size={18} />
                   </a>
                 ))}
               </div>
