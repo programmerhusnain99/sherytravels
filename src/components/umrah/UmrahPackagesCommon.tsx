@@ -45,6 +45,7 @@ export function UmrahPackagesCommon({
   explore,
   highlights,
   faq,
+  exploreClamp,
 }: {
   cta?: FormSectionProps;
   /** Arch image for the Spiritual Highlights section. */
@@ -56,6 +57,8 @@ export function UmrahPackagesCommon({
   explore?: ExploreContent;
   highlights?: HighlightsContent;
   faq?: FaqContent;
+  /** When set, the "Explore more" description shows this many lines then scrolls. */
+  exploreClamp?: { lines: number; linesDt?: number };
 }) {
   // One explore card per provided image (loops over ALL of them); card copy
   // cycles through the shared package blurbs.
@@ -92,6 +95,7 @@ export function UmrahPackagesCommon({
           "Browse other Umrah packages — flights, visa, hotels near the Haram and transport, all arranged for you."
         }
         packages={exploreCards}
+        clampDescription={exploreClamp}
         viewAllHref="/umrah-packages/"
         bg="lightblue"
         py="py-9 dt:py-12"

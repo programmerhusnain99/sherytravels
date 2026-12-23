@@ -67,11 +67,13 @@ export default function UmrahPackagesPage() {
         <div aria-hidden className="pointer-events-none absolute -left-24 bottom-0 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(47,128,237,0.08),transparent_70%)]" />
         <div aria-hidden className="pointer-events-none absolute left-1/2 top-10 hidden h-[560px] w-[560px] -translate-x-1/2 rounded-full border border-navy/[0.06] dt:block" />
         <Container className="relative">
-          <div className="mx-auto mb-12 max-w-[760px] text-center">
+          <div className="mx-auto mb-12 max-w-[760px] text-center dt:max-w-[980px]">
             <Eyebrow className="mb-4">{content.packages.eyebrow ?? "Our packages"}</Eyebrow>
             <AccentHeading as="h2" before={content.packages.headingBefore} accent={content.packages.headingAccent} className="text-[27px] leading-tight text-navy dt:text-[38px]" />
             {content.packages.description && (
-              <p className="mt-4 text-[15.5px] font-light leading-[1.7] text-navy/80 dt:text-[16.5px]">{content.packages.description}</p>
+              <ClampScroll lines={4} linesDt={3} className="mx-auto mt-4 max-w-[640px] text-[15.5px] leading-[1.7] text-navy/80 dt:max-w-[900px] dt:text-[16.5px]">
+                <p className="font-light text-pretty">{content.packages.description}</p>
+              </ClampScroll>
             )}
           </div>
 
@@ -121,6 +123,7 @@ export default function UmrahPackagesPage() {
         highlights={content.highlights}
         faq={content.faq}
         cta={content.cta}
+        exploreClamp={{ lines: 3 }}
       />
     </PageShell>
   );

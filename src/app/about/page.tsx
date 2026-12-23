@@ -120,9 +120,11 @@ export default function AboutPage() {
           <div className="order-1 text-center dt:order-2 dt:text-left">
             <Eyebrow align="center" tone="white" className="mb-4 dt:justify-start">Our Identity</Eyebrow>
             <AccentHeading as="h2" before="Meet the Team Behind Your " accent="Journey" className="text-[28px] leading-[1.18] text-white dt:text-[40px]" />
-            <p className="mx-auto mt-5 max-w-[540px] text-[15.5px] font-light leading-[1.7] text-white/80 dt:mx-0 dt:text-[16.5px]">
-              Shery Travels came into existence on the idea of providing extraordinary travel experiences where pilgrims can spend worry-free time in Makkah &amp; Madinah. We offer clear, transparent and trustworthy services in visa processing, documentation, booking of comfortable hotels with Haram views, and convenient vehicles with English-speaking drivers. Faith-first guidance, end-to-end arrangements, exclusive deals &amp; discounts, and active 24/7 customer support are what our team does not compromise on.
-            </p>
+            <ClampScroll lines={4} className="mx-auto mt-5 max-w-[540px] text-[15.5px] leading-[1.7] text-white/80 dt:mx-0 dt:text-[16.5px]">
+              <p className="font-light text-pretty">
+                Shery Travels came into existence on the idea of providing extraordinary travel experiences where pilgrims can spend worry-free time in Makkah &amp; Madinah. We offer clear, transparent and trustworthy services in visa processing, documentation, booking of comfortable hotels with Haram views, and convenient vehicles with English-speaking drivers. Faith-first guidance, end-to-end arrangements, exclusive deals &amp; discounts, and active 24/7 customer support are what our team does not compromise on.
+              </p>
+            </ClampScroll>
             <ul className="mx-auto mt-6 flex max-w-[520px] flex-col gap-2.5 text-left dt:mx-0 sm:flex-row sm:flex-wrap sm:gap-x-6">
               {["Faith-first guidance", "End-to-end arrangements", "Exclusive deals & discounts", "24/7 customer support"].map((t) => (
                 <li key={t} className="flex items-center gap-2.5 text-[14.5px] font-medium text-white/90">
