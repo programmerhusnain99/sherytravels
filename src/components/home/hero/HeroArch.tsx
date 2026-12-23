@@ -9,36 +9,33 @@ type Stat = { value: string; label: string };
  * Three pilgrimage images that cross-fade one after another. The image floats
  * gently up and down, and each slide carries its own set of three stat badges
  * that change together with the image. No frame/arch — just the plain image.
- *
- * NOTE: the stats for slides 2 and 3 are PLACEHOLDERS — replace with the client's
- * real figures before launch (claims like ratings / success rates must be true).
  */
 const SLIDES: { src: string; alt: string; stats: [Stat, Stat, Stat] }[] = [
   {
     src: "/images/home/hero-1.png",
     alt: "The Kaaba, Masjid al-Haram",
     stats: [
-      { value: "10+", label: "Years of service" },
-      { value: "1,000+", label: "Pilgrims guided" },
-      { value: "24/7", label: "On-ground support" },
+      { value: "10+", label: "Years of Service" },
+      { value: "1000+", label: "Yearly Departures" },
+      { value: "24/7", label: "Round-the-Clock" },
     ],
   },
   {
     src: "/images/home/hero-2.png",
     alt: "Masjid an-Nabawi, Madinah",
     stats: [
-      { value: "4.9★", label: "Average rating" }, // TODO(client): confirm
-      { value: "500+", label: "Families served" }, // TODO(client): confirm
-      { value: "2", label: "Offices · US & KSA" }, // TODO(client): confirm
+      { value: "4.9★", label: "Average Rating" },
+      { value: "20k+", label: "Pilgrims Served" },
+      { value: "50k+", label: "Journeys Fulfilled" },
     ],
   },
   {
     src: "/images/home/hero-3.png",
     alt: "Jabal al-Nour, Makkah",
     stats: [
-      { value: "15+", label: "Yearly departures" }, // TODO(client): confirm
-      { value: "5★", label: "Haram-close hotels" }, // TODO(client): confirm
-      { value: "100%", label: "Visa assistance" }, // TODO(client): confirm
+      { value: "5★", label: "Unmatched Comfort" },
+      { value: "100%", label: "All-Inclusive Stays" },
+      { value: "All-In-One", label: "Umrah Deals" },
     ],
   },
 ];

@@ -12,13 +12,31 @@ const ACCENTS = [
   { from: "#8a5cf6", to: "#6a3fd4" }, // violet
 ];
 
+export interface Highlight {
+  title: string;
+  body: string;
+}
+
 /**
  * "Spiritual Highlights of Our Umrah Packages" — white, two-column editorial
- * layout: an arch image beside a compact numbered highlight list.
+ * layout: an arch image beside a compact numbered highlight list. Heading and
+ * items default to the shared copy but can be overridden per page.
  */
 export function SpiritualHighlights({
   image = "/images/home/home-umrah-haram.webp",
-}: { image?: string } = {}) {
+  eyebrow = "Spiritual highlights",
+  headingBefore = "Spiritual Highlights of Our Umrah ",
+  headingAccent = "Packages",
+  description = "Every package is built around meaningful worship — guided sites, closeness to the Haram, and support at every step.",
+  items = HIGHLIGHTS,
+}: {
+  image?: string;
+  eyebrow?: string;
+  headingBefore?: string;
+  headingAccent?: string;
+  description?: string;
+  items?: Highlight[];
+} = {}) {
   return (
     <Section bg="white" className="relative overflow-hidden bg-gradient-to-b from-white via-ice/40 to-white py-10 dt:py-14">
       <div aria-hidden className="pointer-events-none absolute -left-24 top-10 h-[320px] w-[320px] rounded-full bg-[radial-gradient(circle,rgba(47,128,237,0.1),transparent_70%)] blur-2xl" />
@@ -38,7 +56,7 @@ export function SpiritualHighlights({
           </div>
           <div className="absolute inset-x-0 -bottom-4 flex justify-center dt:inset-x-auto dt:left-[-18px] dt:block">
             <div className="flex w-fit items-center gap-3 rounded-2xl border border-navy/10 bg-white px-5 py-3 shadow-[0_24px_50px_-18px_rgba(26,62,110,0.4)]">
-              <span className="font-serif text-[28px] font-bold leading-none text-gold">4</span>
+              <span className="font-serif text-[28px] font-bold leading-none text-gold">{items.length}</span>
               <span className="text-left text-[12px] font-light leading-tight text-navy/70">ways we deepen<br />your worship</span>
             </div>
           </div>
@@ -46,14 +64,16 @@ export function SpiritualHighlights({
 
         {/* Highlight list */}
         <div className="order-1 text-center dt:order-2 dt:text-left">
-          <Eyebrow align="center" className="mb-4 dt:justify-start">Spiritual highlights</Eyebrow>
-          <AccentHeading as="h2" before="Spiritual Highlights of Our Umrah " accent="Packages" className="text-[26px] leading-tight text-navy dt:text-[36px]" />
-          <p className="mx-auto mt-4 max-w-[480px] text-[15px] font-light leading-relaxed text-navy/75 dt:mx-0">
-            Every package is built around meaningful worship — guided sites, closeness to the Haram, and support at every step.
-          </p>
+          <Eyebrow align="center" className="mb-4 dt:justify-start">{eyebrow}</Eyebrow>
+          <AccentHeading as="h2" before={headingBefore} accent={headingAccent} className="text-[26px] leading-tight text-navy dt:text-[36px]" />
+          {description && (
+            <p className="mx-auto mt-4 max-w-[480px] text-[15px] font-light leading-relaxed text-navy/75 dt:mx-0">
+              {description}
+            </p>
+          )}
 
           <div className="mt-8 flex flex-col gap-5 text-left">
-            {HIGHLIGHTS.map((h, i) => {
+            {items.map((h, i) => {
               const c = ACCENTS[i % ACCENTS.length];
               return (
                 <div key={h.title} className="flex gap-4">

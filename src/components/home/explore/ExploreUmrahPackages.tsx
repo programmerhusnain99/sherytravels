@@ -6,6 +6,7 @@ import { AccentHeading } from "@/components/ui/AccentHeading";
 import { Button } from "@/components/ui/Button";
 import { PackageRow } from "@/components/home/packages/PackageRow";
 import { Reveal } from "@/components/motion/Reveal";
+import { ClampScroll } from "@/components/ui/ClampScroll";
 import type { PackageCard } from "@/data/home/packageCards";
 
 const UMRAH: PackageCard[] = [
@@ -35,23 +36,35 @@ const UMRAH: PackageCard[] = [
 /** Homepage: Umrah package tiers as 3 big cards (static), with a View-all button. */
 export function ExploreUmrahPackages() {
   return (
-    <Section bg="white" className="py-10 dt:py-14">
+    <Section bg="white" className="py-8 dt:py-12">
       <Container>
-        <Reveal as="div" className="mx-auto mb-10 max-w-[760px] text-center">
-          <Eyebrow align="center" className="mb-4">The serenity of Umrah</Eyebrow>
+        <Reveal as="div" className="mx-auto mb-10 max-w-[760px] text-center dt:max-w-[980px]">
+          <Eyebrow align="center" className="mb-4">Umrah Built Around You</Eyebrow>
           <AccentHeading
             as="h2"
-            before="Explore Our Umrah "
-            accent="Packages"
+            before="Family, Couple & Group Umrah — Done Your "
+            accent="Way"
             className="text-[28px] leading-[1.16] text-navy dt:text-[42px]"
           />
-          <p className="mx-auto mt-4 max-w-[600px] text-[15.5px] font-light leading-[1.68] text-navy/80 dt:text-[16.5px]">
-            Choose the comfort level that suits you — every package includes flights, visa, hotels
-            near the Haram and transport, fully arranged for you.
-          </p>
+          <ClampScroll
+            lines={4}
+            linesDt={999}
+            className="mx-auto mt-4 max-w-[640px] text-[15.5px] leading-[1.68] text-navy/80 dt:max-w-[900px] dt:text-[16.5px]"
+          >
+            <p className="font-light text-pretty">
+              At Shery Travels, flexibility is our policy, catering to the requirements of our
+              customers, regardless of whether they are travelling with family, friends, or as a
+              couple, to make your Umrah trip special. Select from short-term (one week) to long-term
+              (two weeks) packages and enjoy our clear-cut Umrah packages with no hidden charges.
+              Getting ready to go on vacation during Ramadan or school breaks? Contact our best Umrah
+              travel agents and enjoy the best Umrah deals and customized advice.
+            </p>
+          </ClampScroll>
         </Reveal>
 
-        <PackageRow cards={UMRAH} />
+        <div className="mx-auto dt:max-w-[1040px]">
+          <PackageRow cards={UMRAH} />
+        </div>
 
         <div className="mt-10 flex justify-center">
           <Button href="/umrah-packages/" variant="gold" size="lg" className="rounded-lg uppercase tracking-[0.06em]">

@@ -45,14 +45,15 @@ export function HotelsSection() {
                 </Eyebrow>
                 <AccentHeading
                   as="h2"
-                  before="Choose Your "
-                  accent="Perfect"
-                  after=" Stay"
-                  className="mt-3 text-[32px] leading-[1.1] dt:text-[48px]"
+                  before="Your Sacred Journey Begins with One "
+                  accent="Step"
+                  className="mt-3 text-[28px] leading-[1.1] dt:text-[40px]"
                 />
-                <p className="mx-auto mt-3 max-w-[550px] text-[15px] leading-relaxed text-navy/60 dt:mx-0 dt:text-[17px]">
-                  Shery Travels partners with 3, 4 and 5-star hotels in Makkah and
-                  Madinah, carefully selected for comfort, quality and convenience.
+                <p className="mx-auto mt-3 max-w-[560px] text-[15px] leading-relaxed text-navy/60 dt:mx-0 dt:text-[17px]">
+                  May your prayers be answered this year &amp; you be called to Allah&apos;s House —
+                  Makkah. Make this tour most memorable with the convenient travel partner, Shery
+                  Travels. Let this begin with our suitable deals; pick hotels of your own choice,
+                  reliable vehicles, quality food at reasonable prices.
                 </p>
               </Reveal>
             </div>

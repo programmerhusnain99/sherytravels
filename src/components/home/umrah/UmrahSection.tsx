@@ -8,7 +8,7 @@ import { AccentHeading } from "@/components/ui/AccentHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { DropBounce } from "@/components/motion/DropBounce";
 import { Button } from "@/components/ui/Button";
-import { ReadMore } from "@/components/ui/ReadMore";
+import { ClampScroll } from "@/components/ui/ClampScroll";
 import { UmrahArch } from "./UmrahArch";
 
 const CHECKLIST: { Icon: LucideIcon; label: string }[] = [
@@ -50,37 +50,39 @@ export function UmrahSection() {
                 </Eyebrow>
                 <AccentHeading
                   as="h2"
-                  before="Our "
-                  accent="Umrah"
-                  after=" Services"
-                  className="mt-6 text-[32px] leading-[1.14] text-white dt:text-[50px]"
+                  before="On-Point "
+                  accent="Umrah Services"
+                  after=": Every Detail Handled, Every Step Supported."
+                  className="mt-6 text-[30px] leading-[1.14] text-white dt:text-[44px]"
                 />
               </Reveal>
 
               {/* Arch cluster — appears directly under the heading on mobile */}
-              <div className="order-first mt-8 dt:hidden">
+              <div className="order-first mt-8 mb-6 dt:hidden">
                 <UmrahArch />
               </div>
 
-              <ReadMore
-                id="rm-umrah"
-                className="mt-6 max-w-[520px]"
-                leadClassName="text-[16.5px] font-light leading-[1.72] text-white/90 text-pretty dt:text-[17.5px]"
-                lead={
-                  <>
-                    The Serenity of Umrah is undeniable. So, if you are planning your first ever
-                    Umrah with hard-earned money, you are at the right place. Shery Travels is here to
-                    assist Muslims who choose to travel with us, in all capacities making processes,
-                    making necessary bookings and planning itineraries on your behalf.
-                  </>
-                }
-              >
-                <p className="mt-5 text-[16.5px] font-light leading-[1.72] text-white/90 text-pretty dt:text-[17.5px]">
-                  Whether you choose to travel solo, with family, or in a group, our team will help
-                  you choose from the best Umrah packages and ensure convenience throughout the
-                  process.
+              <ClampScroll lines={4} className="mt-6 max-w-[520px] text-[16.5px] leading-[1.72] text-white/90 dt:text-[17.5px]">
+                <p className="font-light text-pretty">
+                  Every Umrah journey deserves more than just a booking: it has to be peaceful &amp;
+                  focused. Planning visas, flights, hotels, transport, and Ziyarat arrangements can
+                  feel overwhelming for new or even experienced pilgrims. Our Umrah travel agents UK
+                  never let you be distracted from the spiritual connection you are waiting for.
                 </p>
-              </ReadMore>
+                <p className="mt-5 font-light text-pretty">
+                  Under the roof of Shery Travels, every detail is handled with care and concern. We
+                  support everything from your UK Umrah visa application and document checks straight
+                  to the Haram. As a best Umrah agency, our prime duty is to let you enjoy comfortable
+                  flights, air-conditioned intercity transport, &amp; carefully chosen hotels in
+                  Makkah and Madinah.
+                </p>
+                <p className="mt-5 font-light text-pretty">
+                  Pilgrims supported by us also visit the holy cities with guided Ziyarat tours, &amp;
+                  always feel partnered with active email, calls &amp; WhatsApp support. Those who are
+                  planning Umrah with their soulmates, close friends, or relatives can easily explore
+                  and select Umrah deals according to their budget.
+                </p>
+              </ClampScroll>
 
               {/* Checklist — desktop only */}
               <div className="mb-8 mt-8 hidden max-w-[520px] grid-cols-2 gap-x-7 gap-y-3.5 border-y border-white/20 py-6 dt:grid">

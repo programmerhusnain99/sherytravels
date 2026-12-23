@@ -18,5 +18,5 @@ export const metadata = pageMetadata({
 });
 
 export default function DecemberUmrahPackagePage() {
-  return <PackageLandingPage data={data} breadcrumb={TRAIL} packagesHref="/umrah-packages/" />;
+  return <PackageLandingPage data={data} breadcrumb={TRAIL} />;
 }

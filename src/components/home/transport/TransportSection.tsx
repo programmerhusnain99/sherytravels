@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Clock, Wallet, ShieldCheck, Snowflake } from "lucide-react";
+import { ArrowRight, ShieldCheck, Car, Snowflake, Phone } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -9,10 +9,10 @@ import { Button } from "@/components/ui/Button";
 import { DropBounce } from "@/components/motion/DropBounce";
 
 const FEATURES = [
-  { Icon: Clock, label: "24/7 availability" },
-  { Icon: Wallet, label: "Transparent pricing" },
-  { Icon: ShieldCheck, label: "Licensed drivers" },
-  { Icon: Snowflake, label: "Air-conditioned fleet" },
+  { Icon: ShieldCheck, label: "Licensed Drivers" },
+  { Icon: Car, label: "Comfortable Vehicles" },
+  { Icon: Snowflake, label: "Air-Conditioned Fleets" },
+  { Icon: Phone, label: "Availability on Your One Call" },
 ];
 
 // `pos` places each circle's CENTRE at a percentage point of the desktop stage,
@@ -40,18 +40,19 @@ export function TransportSection() {
           {/* Copy */}
           <div>
             <Eyebrow align="left" tone="white">
-              Transportation
+              Trusted ally
             </Eyebrow>
             <AccentHeading
               as="h2"
-              before="Smooth travel across the "
-              accent="Holy Cities"
-              className="mt-4 text-[30px] leading-[1.22] dt:text-[42px] dt:leading-[1.16]"
+              before="Custom Umrah Bookings With Most Reliable "
+              accent="Collaborator"
+              className="mt-4 text-[28px] leading-[1.22] dt:text-[40px] dt:leading-[1.16]"
             />
-            <p className="mt-4 max-w-[500px] text-[16px] font-light leading-[1.7] text-white/80 dt:text-[17px] dt:leading-[1.72]">
-              Air-conditioned vehicles, experienced drivers, and 24/7 availability — from Jeddah
-              Airport to the Haram and between Makkah and Madinah. Private cars, shared buses, or
-              full coaches.
+            <p className="mt-4 max-w-[520px] text-[16px] font-light leading-[1.7] text-white/80 dt:text-[17px] dt:leading-[1.72]">
+              Your way, your choices: plan your way around Umrah with our flexible packages. For
+              those who desire VIP hotel bookings and a personalised experience. We arrange
+              everything to your preference, from preferred hotels to travel dates. All you need is
+              to contact our team &amp; express your &ldquo;wants&rdquo;.
             </p>
 
             <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-3 dt:mt-8">
@@ -65,12 +66,12 @@ export function TransportSection() {
 
             <DropBounce className="mt-8 w-fit">
               <Button
-                href="/umrah-transport/"
+                href="/contact/"
                 variant="gold"
                 size="lg"
                 className="uppercase tracking-[0.06em]"
               >
-                Explore Transportation
+                Contact Us
                 <ArrowRight size={18} aria-hidden />
               </Button>
             </DropBounce>

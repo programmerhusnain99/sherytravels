@@ -9,24 +9,26 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { AccentHeading } from "@/components/ui/AccentHeading";
 import { HeroEnquiryForm } from "@/components/home/hero/HeroEnquiryForm";
-import { HERO_DESCRIPTION } from "@/components/sections/heroCopy";
 import { PackageRow } from "@/components/home/packages/PackageRow";
 import { UmrahPackagesCommon } from "@/components/umrah/UmrahPackagesCommon";
+import { ClampScroll } from "@/components/ui/ClampScroll";
 import { TIERS } from "@/data/umrah/packages";
+import { UMRAH_CONTENT } from "@/data/umrah/content";
 import { pageImages } from "@/lib/umrahImages";
 
 const PATH = "/umrah-packages/";
 
 export const metadata = pageMetadata({
   path: PATH,
-  title: "Umrah Packages - 3, 4 & 5 Star Options - Shery Travels",
+  title: "Avail best Umrah Packages From UK at affordable prices",
   description:
-    "Explore Shery Travels Umrah packages — 3, 4 and 5-star options with hotels near the Haram, visa processing, flights, transport and guided ziyarat, all arranged for you.",
+    "Find budget-friendly Umrah packages from UK that offer customisation, comfort and convenience under one roof — Shery Travels.",
   ogType: "article",
 });
 
 export default function UmrahPackagesPage() {
   const img = pageImages("index");
+  const content = UMRAH_CONTENT.index;
   return (
     <PageShell active="/umrah-packages/" cta={false}>
       <JsonLd
@@ -40,11 +42,15 @@ export default function UmrahPackagesPage() {
       <Section bg="white" className="relative overflow-hidden bg-gradient-to-b from-ice to-white pt-10 pb-8 dt:pt-12 dt:pb-10">
         <div aria-hidden className="pointer-events-none absolute -left-32 top-10 hidden h-[460px] w-[460px] rounded-full border border-gold/15 dt:block" />
         <Container className="flex flex-col items-center gap-6 text-center">
-          <div className="order-1 max-w-[680px] text-center">
-            <AccentHeading as="h1" before="Easy, Spiritual & Reliable Umrah " accent="Packages" className="text-[30px] leading-[1.18] text-navy dt:text-[46px]" />
+          <div className="order-1 max-w-[760px] text-center">
+            <AccentHeading as="h1" before={content.heroHead!.before} accent={content.heroHead!.accent} className="text-[28px] leading-[1.18] text-navy dt:text-[42px]" />
           </div>
-          <div className="order-3 max-w-[680px] text-center">
-            <p className="text-[15.5px] font-light leading-[1.7] text-navy/80 dt:text-[16.5px]">{HERO_DESCRIPTION}</p>
+          <div className="order-3 max-w-[680px] text-center dt:max-w-[960px]">
+            <ClampScroll lines={3} className="text-[15.5px] leading-[1.7] text-navy/80 dt:text-[16.5px]">
+              {content.heroIntro.map((p, i) => (
+                <p key={i} className={`${i ? "mt-3 " : ""}font-light text-pretty`}>{p}</p>
+              ))}
+            </ClampScroll>
           </div>
           <div className="order-4 w-full"><HeroEnquiryForm /></div>
           <div className="relative order-2 flex justify-center">
@@ -61,12 +67,14 @@ export default function UmrahPackagesPage() {
         <div aria-hidden className="pointer-events-none absolute -left-24 bottom-0 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(47,128,237,0.08),transparent_70%)]" />
         <div aria-hidden className="pointer-events-none absolute left-1/2 top-10 hidden h-[560px] w-[560px] -translate-x-1/2 rounded-full border border-navy/[0.06] dt:block" />
         <Container className="relative">
-          <div className="mx-auto mb-12 max-w-[760px] text-center">
-            <Eyebrow className="mb-4">Our packages</Eyebrow>
-            <AccentHeading as="h2" before="Choose Your Umrah " accent="Package" className="text-[27px] leading-tight text-navy dt:text-[38px]" />
-            <p className="mt-4 text-[15.5px] font-light leading-[1.7] text-navy/80 dt:text-[16.5px]">
-              Three comfort levels, each fully arranged. Explore the room options below, or open a tier for full details.
-            </p>
+          <div className="mx-auto mb-12 max-w-[760px] text-center dt:max-w-[980px]">
+            <Eyebrow className="mb-4">{content.packages.eyebrow ?? "Our packages"}</Eyebrow>
+            <AccentHeading as="h2" before={content.packages.headingBefore} accent={content.packages.headingAccent} className="text-[27px] leading-tight text-navy dt:text-[38px]" />
+            {content.packages.description && (
+              <ClampScroll lines={4} linesDt={3} className="mx-auto mt-4 max-w-[640px] text-[15.5px] leading-[1.7] text-navy/80 dt:max-w-[900px] dt:text-[16.5px]">
+                <p className="font-light text-pretty">{content.packages.description}</p>
+              </ClampScroll>
+            )}
           </div>
 
           <div className="space-y-14">
@@ -109,13 +117,13 @@ export default function UmrahPackagesPage() {
       <UmrahPackagesCommon
         highlightImage={img.highlight ?? img.hero}
         exploreImages={img.explore}
-        cta={{
-          eyebrow: "Plan your Umrah",
-          headingBefore: "Ready to Begin Your Umrah ",
-          headingAccent: "Journey?",
-          description:
-            "Share your dates, group size and preferred tier, and a travel expert will reply within 24 hours with the best Umrah package for you.",
-        }}
+        custom={content.custom}
+        why={content.why}
+        explore={content.explore}
+        highlights={content.highlights}
+        faq={content.faq}
+        cta={content.cta}
+        exploreClamp={{ lines: 3 }}
       />
     </PageShell>
   );

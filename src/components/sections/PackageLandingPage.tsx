@@ -4,17 +4,14 @@ import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { AccentHeading } from "@/components/ui/AccentHeading";
-import { InquireButton } from "@/components/inquiry/InquireButton";
 import { HeroEnquiryForm } from "@/components/home/hero/HeroEnquiryForm";
 import { HERO_DESCRIPTION } from "@/components/sections/heroCopy";
-import { ContactForm } from "@/components/inquiry/ContactForm";
-import { FaqAccordion } from "@/components/sections/FaqAccordion";
-import { CustomPackageForm } from "@/components/inquiry/CustomPackageForm";
 import { PackageGrid } from "@/components/home/packages/PackageGrid";
-import { PackagesShowcase } from "@/components/home/packages/PackagesShowcase";
+import { UmrahPackagesCommon } from "@/components/umrah/UmrahPackagesCommon";
+import { ClampScroll } from "@/components/ui/ClampScroll";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/seo";
-import { PACKAGE_CARDS, type PackageCard } from "@/data/home/packageCards";
+import { type PackageCard } from "@/data/home/packageCards";
 import { pageImages } from "@/lib/umrahImages";
 
 export interface PackageTier {
@@ -58,30 +55,29 @@ function splitHeading(text: string): { before: string; accent: string } {
   return { before: words.length ? words.join(" ") + " " : "", accent };
 }
 
-/**
- * Shared template for all /umrah/usa-packages/<slug>/ landing pages (cities,
- * package types, seasonal, months). Fed by one data object per page.
- */
 const DEFAULT_TRAIL = [
   { name: "Home", path: "/" },
   { name: "Umrah Packages", path: "/umrah-packages/" },
 ];
 
+/**
+ * Shared template for seasonal Umrah landing pages (Ramadan, December).
+ * Section order is identical to the tier pages (3/4/5-star): a hero and the
+ * package cards, then the shared lower half via <UmrahPackagesCommon>
+ * (Custom package → Why choose us → Explore more → Spiritual highlights →
+ * enquiry form → FAQ). Seasonal-specific fields (highlights, plan, faq) stay
+ * on the data object for future use.
+ */
 export function PackageLandingPage({
   data,
   breadcrumb,
-  packagesHref,
 }: {
   data: PackageLandingData;
-  /** Breadcrumb trail BEFORE the final page crumb. Defaults to the USA-packages trail. */
+  /** Breadcrumb trail BEFORE the final page crumb. Defaults to the Umrah-packages trail. */
   breadcrumb?: { name: string; path: string }[];
-  /** "View all packages" target for the suggestions carousel. Defaults to /umrah/usa-packages/. */
-  packagesHref?: string;
 }) {
   const h1 = splitHeading(data.h1);
   const pkg = data.packagesHeading ? splitHeading(data.packagesHeading) : null;
-  const hilite = splitHeading(data.highlightHeading);
-  const plan = splitHeading(data.planHeading);
 
   const img = pageImages(data.imageKey);
 
@@ -100,19 +96,13 @@ export function PackageLandingPage({
             href: data.path,
           };
         })
-      : data.tiers.flatMap((tier) =>
-          tier.rooms.map((r) => ({
-            title: `${tier.star} · ${r.room}`,
-            image: img.hero,
-            highlights: [tier.nights, tier.split, "Visa & Transport included"],
-            price: r.price,
-            href: data.path,
-          })),
-        );
-
-  const exploreCards = img.explore.length
-    ? img.explore.map((image, i) => ({ ...PACKAGE_CARDS[i % PACKAGE_CARDS.length], image }))
-    : PACKAGE_CARDS;
+      : roomList.map(({ tier, r }) => ({
+          title: `${tier.star} · ${r.room}`,
+          image: img.hero,
+          highlights: [tier.nights, tier.split, "Visa & Transport included"],
+          price: r.price,
+          href: data.path,
+        }));
 
   return (
     <PageShell active="/umrah-packages/" cta={false}>
@@ -130,8 +120,10 @@ export function PackageLandingPage({
           <div className="order-1 max-w-[680px] text-center">
             <AccentHeading as="h1" before={h1.before} accent={h1.accent} className="text-[29px] leading-[1.18] text-navy dt:text-[44px]" />
           </div>
-          <div className="order-3 max-w-[680px] text-center">
-            <p className="text-[15.5px] font-light leading-[1.7] text-navy/80 dt:text-[16.5px]">{HERO_DESCRIPTION}</p>
+          <div className="order-3 max-w-[680px] text-center dt:max-w-[960px]">
+            <ClampScroll lines={3} className="text-[15.5px] leading-[1.7] text-navy/80 dt:text-[16.5px]">
+              <p className="font-light text-pretty">{HERO_DESCRIPTION}</p>
+            </ClampScroll>
           </div>
           <div className="order-4 w-full"><HeroEnquiryForm /></div>
           <div className="relative order-2 flex justify-center">
@@ -158,79 +150,19 @@ export function PackageLandingPage({
         </Container>
       </Section>
 
-      <CustomPackageForm
-        title="Customise Your Umrah Package"
-        accent="Umrah"
-        description="Enjoy the flexibility to customise your Umrah package with trusted support, quality hotels, and convenient flight options."
-        image="/images/home/home-umrah-madinah.webp"
-        variant="umrah"
-        theme="pilgrimage"
+      {/* Custom package → Why choose us → Explore more → Spiritual highlights → enquiry form → FAQ
+          (identical to the tier pages). */}
+      <UmrahPackagesCommon
+        highlightImage={img.highlight ?? img.hero}
+        exploreImages={img.explore}
+        cta={{
+          eyebrow: "Plan your Umrah",
+          headingBefore: `Ready to Begin Your ${data.crumb} Umrah `,
+          headingAccent: "Journey?",
+          description:
+            "Share your dates and group size and our team will put together a tailored plan — visa, flights, hotels and transport included.",
+        }}
       />
-
-      {/* Highlights — navy band */}
-      <Section bg="navy" className="relative overflow-hidden py-10 dt:py-14">
-        <div aria-hidden className="pointer-events-none absolute -right-28 -top-28 h-[360px] w-[360px] rounded-full border border-gold/15" />
-        <Container>
-          <div className="mx-auto mb-10 max-w-[820px] text-center">
-            <Eyebrow tone="white" className="mb-4">Why choose us</Eyebrow>
-            <AccentHeading as="h2" before={hilite.before} accent={hilite.accent} className="text-[26px] leading-tight text-white dt:text-[36px]" />
-            {data.highlightIntro.map((p, i) => (
-              <p key={i} className="mt-4 text-[15.5px] font-light leading-relaxed text-white/80">{p}</p>
-            ))}
-          </div>
-          <div className="grid gap-5 dt:grid-cols-2 dt:gap-7">
-            {data.highlights.map((h, i) => (
-              <div key={h.title} className="card-hover relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] p-7">
-                <span className="pointer-events-none absolute -right-2 -top-3 font-serif text-[64px] font-bold leading-none text-gold/25" aria-hidden>
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="relative mb-2 font-serif text-[19px] font-bold text-white">{h.title}</h3>
-                <p className="relative text-[14.5px] font-light leading-relaxed text-white/75">{h.body}</p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      {/* Suggestions — explore more packages (right after Why choose us) */}
-      <PackagesShowcase
-        eyebrow="Keep exploring"
-        headingBefore="Explore more "
-        headingAccent="packages"
-        description="Browse other Umrah packages — flights, visa, hotels near the Haram and transport, all arranged for you."
-        packages={exploreCards}
-        viewAllHref={packagesHref}
-        bg="ice"
-      />
-
-      {/* Plan */}
-      <Section bg="white" className="py-10 dt:py-14">
-        <Container className="mx-auto max-w-[840px] text-center">
-          <Eyebrow className="mb-4">Plan your trip</Eyebrow>
-          <AccentHeading as="h2" before={plan.before} accent={plan.accent} className="text-[25px] leading-tight text-navy dt:text-[34px]" />
-          {data.planParagraphs.map((p, i) => (
-            <p key={i} className={`${i === 0 ? "mt-5" : "mt-3"} text-[15.5px] font-light leading-[1.7] text-navy/80`}>{p}</p>
-          ))}
-          <div className="mt-7"><InquireButton variant="gold" size="lg" className="rounded-lg">Inquire Now</InquireButton></div>
-        </Container>
-      </Section>
-
-      {/* FAQ */}
-      <FaqAccordion items={data.faq} />
-
-      {/* Inquiry */}
-      <Section bg="white" className="py-10 dt:py-14">
-        <Container className="grid items-start gap-10 dt:grid-cols-2 dt:gap-16">
-          <div>
-            <Eyebrow align="left" className="mb-4">Get in touch with us</Eyebrow>
-            <AccentHeading as="h2" before="Plan your Umrah from " accent={data.crumb} className="text-[28px] leading-tight text-navy dt:text-[38px]" />
-            <p className="mt-5 max-w-[460px] text-[16px] font-light leading-[1.7] text-navy/80">
-              Tell us your dates and group size — a travel expert replies within 24 hours.
-            </p>
-          </div>
-          <ContactForm />
-        </Container>
-      </Section>
     </PageShell>
   );
 }

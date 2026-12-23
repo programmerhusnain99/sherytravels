@@ -2,13 +2,26 @@ import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { AccentHeading } from "@/components/ui/AccentHeading";
-import { WHY } from "@/data/umrah/packages";
+import { WHY, type IconCard } from "@/data/umrah/packages";
 
 /**
  * "Why Choose Us for Your Umrah Journey" — dark-blue section with compact glass
  * cards, gold gradient icon tiles and a growing gold underline on hover.
+ * Heading and cards default to the shared copy but can be overridden per page.
  */
-export function WhyChooseUs() {
+export function WhyChooseUs({
+  eyebrow = "Why choose us",
+  headingBefore = "Why Choose Us for Your Umrah ",
+  headingAccent = "Journey",
+  description = "A dedicated team, trusted partners and years of experience — so every part of your pilgrimage is in safe, caring hands.",
+  cards = WHY,
+}: {
+  eyebrow?: string;
+  headingBefore?: string;
+  headingAccent?: string;
+  description?: string;
+  cards?: IconCard[];
+} = {}) {
   return (
     <Section bg="navy" className="relative overflow-hidden py-12 dt:py-16">
       {/* Ambient gold glow + decorative arches */}
@@ -17,16 +30,18 @@ export function WhyChooseUs() {
       <div aria-hidden className="pointer-events-none absolute -left-28 -bottom-28 hidden h-[380px] w-[380px] rounded-full border border-white/[0.06] dt:block" />
 
       <Container className="relative">
-        <div className="mx-auto mb-9 max-w-[760px] text-center dt:mb-12">
-          <Eyebrow align="center" tone="white" className="mb-4">Why choose us</Eyebrow>
-          <AccentHeading as="h2" before="Why Choose Us for Your Umrah " accent="Journey" className="text-[27px] leading-tight text-white dt:text-[38px]" />
-          <p className="mx-auto mt-4 max-w-[580px] text-[15px] font-light leading-relaxed text-white/70 dt:text-[16px]">
-            A dedicated team, trusted partners and years of experience — so every part of your pilgrimage is in safe, caring hands.
-          </p>
+        <div className="mx-auto mb-9 max-w-[820px] text-center dt:mb-12">
+          <Eyebrow align="center" tone="white" className="mb-4">{eyebrow}</Eyebrow>
+          <AccentHeading as="h2" before={headingBefore} accent={headingAccent} className="text-[27px] leading-tight text-white dt:text-[38px]" />
+          {description && (
+            <p className="mx-auto mt-4 max-w-[640px] text-[15px] font-light leading-relaxed text-white/70 dt:text-[16px]">
+              {description}
+            </p>
+          )}
         </div>
 
         <div className="grid grid-cols-2 gap-3.5 dt:grid-cols-4 dt:gap-4">
-          {WHY.map(({ Icon, title, body }) => (
+          {cards.map(({ Icon, title, body }) => (
             <div
               key={title}
               className="group relative overflow-hidden rounded-xl border border-white/10 bg-gradient-to-b from-white/[0.08] to-white/[0.02] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-gold/50"

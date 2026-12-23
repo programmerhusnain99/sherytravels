@@ -6,6 +6,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { AccentHeading } from "@/components/ui/AccentHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
+import { ClampScroll } from "@/components/ui/ClampScroll";
 
 /** "Our Hajj Services" — copy + Inquire CTA on the left, arch artwork on the right. */
 export function HajjServices() {
@@ -27,22 +28,26 @@ export function HajjServices() {
               </Eyebrow>
               <AccentHeading
                 as="h2"
-                before="Umrah Services From Across the "
+                before="All Inclusive Umrah Packages From Across "
                 accent="UK"
-                className="mb-4 text-[32px] leading-[1.2] text-navy dt:text-[50px] dt:leading-[1.14]"
+                className="mb-4 text-[30px] leading-[1.2] text-navy dt:text-[44px] dt:leading-[1.14]"
               />
             </Reveal>
             <div className="mx-auto max-w-[560px] dt:mx-0">
-              <p className="text-[16px] font-light leading-[1.68] text-navy/90 text-pretty dt:text-[17px] dt:leading-[1.72]">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
-                exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-              </p>
-              <p className="mt-4 text-[16px] font-light leading-[1.68] text-navy/90 text-pretty dt:text-[17px] dt:leading-[1.72]">
-                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-                fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa
-                qui officia deserunt mollit anim id est laborum.
-              </p>
+              <ClampScroll lines={4} className="text-[16px] leading-[1.68] text-navy/90 dt:text-[17px] dt:leading-[1.72]">
+                <p className="font-light text-pretty">
+                  Now Umrah bookings made more easy and accessible across UK with the help of Shery
+                  Travels. Regardless of your location, you can avail our services without compromising
+                  quality or safety &amp; budget. Whether you live in London, Manchester, Birmingham,
+                  or Glasgow, with one call &amp; our services are at your doorstep.
+                </p>
+                <p className="mt-4 font-light text-pretty">
+                  Stay worry-free even after arriving in the state of Ihram, during the Miqat (often on
+                  the plane), performing Tawaf (seven circuits around the Kaaba), Sa&apos;i (walking
+                  between Safa and Marwah), and during Ziyarat. Our pilgrims enjoy air-conditioned
+                  vehicles, trained drivers, &amp; expert guidance on your terms.
+                </p>
+              </ClampScroll>
             </div>
 
             <div className="mt-8 flex justify-center dt:justify-start">
@@ -53,7 +58,7 @@ export function HajjServices() {
                 className="w-full tracking-[0.06em] uppercase sm:w-auto"
               >
                 <MessageCircle size={18} aria-hidden />
-                <span>Inquire Now</span>
+                <span>Talk to Our Team</span>
               </Button>
             </div>
           </div>
