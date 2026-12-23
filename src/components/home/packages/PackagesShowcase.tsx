@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { AccentHeading } from "@/components/ui/AccentHeading";
 import { Button } from "@/components/ui/Button";
+import { ClampScroll } from "@/components/ui/ClampScroll";
 import { PACKAGE_CARDS, type PackageCard as TPackageCard } from "@/data/home/packageCards";
 import { PackageCard } from "./PackageCard";
 
@@ -30,6 +31,8 @@ type Props = {
   revealStep?: number;
   /** Vertical padding utilities for the section. */
   py?: string;
+  /** When set, the description shows this many lines then scrolls (hidden bar). */
+  clampDescription?: { lines: number; linesDt?: number };
 };
 
 /**
@@ -51,6 +54,7 @@ export function PackagesShowcase({
   revealInitial = 3,
   revealStep,
   py = "py-12 dt:py-16",
+  clampDescription,
 }: Props = {}) {
   const track = useRef<HTMLDivElement>(null);
   const paused = useRef(false);
@@ -188,9 +192,15 @@ export function PackagesShowcase({
                 accent={headingAccent}
                 className="text-[28px] leading-[1.16] text-navy dt:text-[40px]"
               />
-              <p className="mx-auto mt-3 max-w-[460px] text-[15px] font-light leading-[1.65] text-navy/80 dt:mx-0">
-                {description}
-              </p>
+              {clampDescription ? (
+                <ClampScroll lines={clampDescription.lines} linesDt={clampDescription.linesDt} className="mx-auto mt-3 max-w-[460px] text-[15px] leading-[1.65] text-navy/80 dt:mx-0">
+                  <p className="font-light text-pretty">{description}</p>
+                </ClampScroll>
+              ) : (
+                <p className="mx-auto mt-3 max-w-[460px] text-[15px] font-light leading-[1.65] text-navy/80 dt:mx-0">
+                  {description}
+                </p>
+              )}
               {/* small empty space, then controls */}
               <div className="mt-8 flex flex-col items-center gap-4 dt:items-start">
                 {viewAll}
@@ -219,9 +229,15 @@ export function PackagesShowcase({
             accent={headingAccent}
             className="text-[28px] leading-[1.18] text-navy dt:text-[42px]"
           />
-          <p className="mt-3 max-w-[560px] text-[15.5px] font-light leading-[1.65] text-navy/80">
-            {description}
-          </p>
+          {clampDescription ? (
+            <ClampScroll lines={clampDescription.lines} linesDt={clampDescription.linesDt} className="mt-3 max-w-[560px] text-[15.5px] leading-[1.65] text-navy/80">
+              <p className="font-light text-pretty">{description}</p>
+            </ClampScroll>
+          ) : (
+            <p className="mt-3 max-w-[560px] text-[15.5px] font-light leading-[1.65] text-navy/80">
+              {description}
+            </p>
+          )}
         </div>
 
         <div className="flex flex-none flex-col items-start gap-4 dt:items-end">

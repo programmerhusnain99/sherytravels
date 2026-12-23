@@ -1,5 +1,6 @@
 import { Container } from "@/components/ui/Container";
 import { AccentHeading } from "@/components/ui/AccentHeading";
+import { ClampScroll } from "@/components/ui/ClampScroll";
 import { HeroArch } from "./HeroArch";
 import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 /** Home-only hero copy — other pages keep the shared HERO_DESCRIPTION. */
@@ -30,9 +31,12 @@ export function Hero() {
           </StaggerItem>
 
           <StaggerItem className="order-3 mt-7 w-full dt:mt-9">
-            <p className="mx-auto max-w-[680px] text-[15.5px] font-light leading-[1.7] text-navy/80 dt:text-[16.5px]">
-              {HOME_HERO_DESCRIPTION}
-            </p>
+            <ClampScroll
+              lines={3}
+              className="mx-auto max-w-[680px] text-center text-[15.5px] leading-[1.7] text-navy/80 dt:max-w-[960px] dt:text-[16.5px]"
+            >
+              <p className="font-light text-pretty">{HOME_HERO_DESCRIPTION}</p>
+            </ClampScroll>
           </StaggerItem>
         </Stagger>
       </Container>

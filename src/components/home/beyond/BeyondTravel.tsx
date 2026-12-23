@@ -7,6 +7,7 @@ import { AccentHeading } from "@/components/ui/AccentHeading";
 import { Button } from "@/components/ui/Button";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { DropBounce } from "@/components/motion/DropBounce";
+import { ClampScroll } from "@/components/ui/ClampScroll";
 
 const STATS = [
   { Icon: Award, value: "20,000+", label: "Smooth Journeys" },
@@ -35,13 +36,19 @@ export function BeyondTravel() {
               accent="Sorted"
               className="text-[28px] leading-[1.16] text-white dt:text-[40px]"
             />
-            <p className="mx-auto mt-4 max-w-[600px] text-[15.5px] font-light leading-[1.7] text-white/80 dt:mx-0 dt:text-[16.5px]">
-              Your way to the House of Allah starts before you reach the Haram. It begins with
-              diligent planning and a company you can rely on to handle the details. Understanding
-              this need, our Umrah travel agents UK work around the clock to make your holy journey
-              unforgettable. Our budget-friendly Umrah packages let you experience the peaceful
-              focus on Ibadah.
-            </p>
+            <ClampScroll
+              lines={4}
+              linesDt={999}
+              className="mx-auto mt-4 max-w-[600px] text-[15.5px] leading-[1.7] text-white/80 dt:mx-0 dt:text-[16.5px]"
+            >
+              <p className="font-light text-pretty">
+                Your way to the House of Allah starts before you reach the Haram. It begins with
+                diligent planning and a company you can rely on to handle the details. Understanding
+                this need, our Umrah travel agents UK work around the clock to make your holy journey
+                unforgettable. Our budget-friendly Umrah packages let you experience the peaceful
+                focus on Ibadah.
+              </p>
+            </ClampScroll>
           </Reveal>
 
           <Stagger as="div" gap={0.12} delay={0.1} className="mx-auto mt-9 grid max-w-[640px] gap-4 sm:grid-cols-3 dt:mx-0">

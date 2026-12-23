@@ -11,6 +11,7 @@ import { AccentHeading } from "@/components/ui/AccentHeading";
 import { HeroEnquiryForm } from "@/components/home/hero/HeroEnquiryForm";
 import { PackageRow } from "@/components/home/packages/PackageRow";
 import { UmrahPackagesCommon } from "@/components/umrah/UmrahPackagesCommon";
+import { ClampScroll } from "@/components/ui/ClampScroll";
 import { TIERS } from "@/data/umrah/packages";
 import { UMRAH_CONTENT } from "@/data/umrah/content";
 import { pageImages } from "@/lib/umrahImages";
@@ -44,10 +45,12 @@ export default function UmrahPackagesPage() {
           <div className="order-1 max-w-[760px] text-center">
             <AccentHeading as="h1" before={content.heroHead!.before} accent={content.heroHead!.accent} className="text-[28px] leading-[1.18] text-navy dt:text-[42px]" />
           </div>
-          <div className="order-3 max-w-[680px] text-center">
-            {content.heroIntro.map((p, i) => (
-              <p key={i} className={`${i ? "mt-3 " : ""}text-[15.5px] font-light leading-[1.7] text-navy/80 dt:text-[16.5px]`}>{p}</p>
-            ))}
+          <div className="order-3 max-w-[680px] text-center dt:max-w-[960px]">
+            <ClampScroll lines={3} className="text-[15.5px] leading-[1.7] text-navy/80 dt:text-[16.5px]">
+              {content.heroIntro.map((p, i) => (
+                <p key={i} className={`${i ? "mt-3 " : ""}font-light text-pretty`}>{p}</p>
+              ))}
+            </ClampScroll>
           </div>
           <div className="order-4 w-full"><HeroEnquiryForm /></div>
           <div className="relative order-2 flex justify-center">

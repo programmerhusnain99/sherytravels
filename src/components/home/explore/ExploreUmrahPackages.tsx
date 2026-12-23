@@ -6,6 +6,7 @@ import { AccentHeading } from "@/components/ui/AccentHeading";
 import { Button } from "@/components/ui/Button";
 import { PackageRow } from "@/components/home/packages/PackageRow";
 import { Reveal } from "@/components/motion/Reveal";
+import { ClampScroll } from "@/components/ui/ClampScroll";
 import type { PackageCard } from "@/data/home/packageCards";
 
 const UMRAH: PackageCard[] = [
@@ -37,7 +38,7 @@ export function ExploreUmrahPackages() {
   return (
     <Section bg="white" className="py-10 dt:py-14">
       <Container>
-        <Reveal as="div" className="mx-auto mb-10 max-w-[760px] text-center">
+        <Reveal as="div" className="mx-auto mb-10 max-w-[760px] text-center dt:max-w-[980px]">
           <Eyebrow align="center" className="mb-4">Umrah Built Around You</Eyebrow>
           <AccentHeading
             as="h2"
@@ -45,14 +46,20 @@ export function ExploreUmrahPackages() {
             accent="Way"
             className="text-[28px] leading-[1.16] text-navy dt:text-[42px]"
           />
-          <p className="mx-auto mt-4 max-w-[640px] text-[15.5px] font-light leading-[1.68] text-navy/80 dt:text-[16.5px]">
-            At Shery Travels, flexibility is our policy, catering to the requirements of our
-            customers, regardless of whether they are travelling with family, friends, or as a
-            couple, to make your Umrah trip special. Select from short-term (one week) to long-term
-            (two weeks) packages and enjoy our clear-cut Umrah packages with no hidden charges.
-            Getting ready to go on vacation during Ramadan or school breaks? Contact our best Umrah
-            travel agents and enjoy the best Umrah deals and customized advice.
-          </p>
+          <ClampScroll
+            lines={4}
+            linesDt={999}
+            className="mx-auto mt-4 max-w-[640px] text-[15.5px] leading-[1.68] text-navy/80 dt:max-w-[900px] dt:text-[16.5px]"
+          >
+            <p className="font-light text-pretty">
+              At Shery Travels, flexibility is our policy, catering to the requirements of our
+              customers, regardless of whether they are travelling with family, friends, or as a
+              couple, to make your Umrah trip special. Select from short-term (one week) to long-term
+              (two weeks) packages and enjoy our clear-cut Umrah packages with no hidden charges.
+              Getting ready to go on vacation during Ramadan or school breaks? Contact our best Umrah
+              travel agents and enjoy the best Umrah deals and customized advice.
+            </p>
+          </ClampScroll>
         </Reveal>
 
         <PackageRow cards={UMRAH} />

@@ -25,7 +25,7 @@ export function ScrollText({
   return (
     <div
       style={{ maxHeight }}
-      className={`overflow-y-auto pr-3 [scrollbar-color:theme(colors.gold)_transparent] [scrollbar-width:thin] ${className}`}
+      className={`no-scrollbar overflow-y-auto ${className}`}
     >
       {children}
     </div>

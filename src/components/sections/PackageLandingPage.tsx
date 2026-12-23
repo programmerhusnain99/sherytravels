@@ -8,6 +8,7 @@ import { HeroEnquiryForm } from "@/components/home/hero/HeroEnquiryForm";
 import { HERO_DESCRIPTION } from "@/components/sections/heroCopy";
 import { PackageGrid } from "@/components/home/packages/PackageGrid";
 import { UmrahPackagesCommon } from "@/components/umrah/UmrahPackagesCommon";
+import { ClampScroll } from "@/components/ui/ClampScroll";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/seo";
 import { type PackageCard } from "@/data/home/packageCards";
@@ -119,8 +120,10 @@ export function PackageLandingPage({
           <div className="order-1 max-w-[680px] text-center">
             <AccentHeading as="h1" before={h1.before} accent={h1.accent} className="text-[29px] leading-[1.18] text-navy dt:text-[44px]" />
           </div>
-          <div className="order-3 max-w-[680px] text-center">
-            <p className="text-[15.5px] font-light leading-[1.7] text-navy/80 dt:text-[16.5px]">{HERO_DESCRIPTION}</p>
+          <div className="order-3 max-w-[680px] text-center dt:max-w-[960px]">
+            <ClampScroll lines={3} className="text-[15.5px] leading-[1.7] text-navy/80 dt:text-[16.5px]">
+              <p className="font-light text-pretty">{HERO_DESCRIPTION}</p>
+            </ClampScroll>
           </div>
           <div className="order-4 w-full"><HeroEnquiryForm /></div>
           <div className="relative order-2 flex justify-center">

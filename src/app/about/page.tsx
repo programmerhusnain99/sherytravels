@@ -7,6 +7,7 @@ import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { AccentHeading } from "@/components/ui/AccentHeading";
+import { ClampScroll } from "@/components/ui/ClampScroll";
 import { FormSection } from "@/components/home/form/FormSection";
 import { HeroEnquiryForm } from "@/components/home/hero/HeroEnquiryForm";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
@@ -93,7 +94,9 @@ export default function AboutPage() {
               <Image src="/images/about/about-1.png" alt="Shery Travels — about us" fill sizes="(max-width:900px) 290px, 380px" priority className="object-contain" />
             </div>
           </div>
-          <p className="mx-auto mt-7 max-w-[620px] text-[15.5px] font-light leading-[1.7] text-navy/80 dt:text-[16.5px]">{ABOUT_HERO_DESCRIPTION}</p>
+          <ClampScroll lines={3} className="mx-auto mt-7 max-w-[620px] text-center text-[15.5px] leading-[1.7] text-navy/80 dt:max-w-[920px] dt:text-[16.5px]">
+            <p className="font-light text-pretty">{ABOUT_HERO_DESCRIPTION}</p>
+          </ClampScroll>
           <div className="mt-9 w-full"><HeroEnquiryForm /></div>
         </Container>
       </Section>
