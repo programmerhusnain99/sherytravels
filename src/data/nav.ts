@@ -66,17 +66,17 @@ export const UTILITY_NAV: NavLink[] = [
 ];
 
 export interface Phone {
-  country: string; // short label shown in gold, e.g. "USA"
-  display: string; // human-readable, e.g. "+1-667-439-1263"
-  tel: string; // tel: value, digits only with +, e.g. "+16674391263"
+  country: string; // short label shown in gold, e.g. "UK"
+  display: string; // human-readable, e.g. "+44 121 529 7739"
+  tel: string; // tel: value, digits only with +, e.g. "+441215297739"
 }
 
 export const PHONES: Phone[] = [
-  { country: "USA", display: "+1-667-439-1263", tel: "+16674391263" },
-  { country: "KSA", display: "+966-58-384-2090", tel: "+966583842090" },
+  { country: "UK", display: "+44 121 529 7739", tel: "+441215297739" },
+  { country: "KSA", display: "+966 58 384 2090", tel: "+966583842090" },
 ];
 
-export const CONTACT_EMAIL = "info@sherytravels.com";
+export const CONTACT_EMAIL = "info@sherytravels.co.uk";
 
 /** Short brand tagline used in the footer. */
 export const TAGLINE =
@@ -132,13 +132,14 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
 
 export interface SocialLink {
   label: string;
-  href: string; // TODO(client): replace "#" with real profile URLs
+  href: string;
 }
 
 export const SOCIALS: SocialLink[] = [
-  { label: "Facebook", href: "#" },
-  { label: "Instagram", href: "#" },
-  { label: "YouTube", href: "#" },
-  { label: "TikTok", href: "#" },
-  { label: "LinkedIn", href: "#" },
+  { label: "Facebook", href: "https://www.facebook.com/sherytravels" },
+  { label: "Instagram", href: "https://www.instagram.com/sherytravels" },
+  { label: "YouTube", href: "https://www.youtube.com/@sherytravels" },
+  { label: "TikTok", href: "https://www.tiktok.com/@sherytravels" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/sherytravels" },
+  { label: "X", href: "https://x.com/SheryTravels" },
 ];

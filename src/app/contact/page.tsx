@@ -19,7 +19,7 @@ export const metadata = pageMetadata({
   path: PATH,
   title: "Contact Us - Shery Travels",
   description:
-    "Contact our US or Saudi Arabia office to experience a seamless Umrah or Hajj journey with our custom packages and to secure your slots today!",
+    "Contact our UK or Saudi Arabia office to experience a seamless Umrah or Hajj journey with our custom packages and to secure your slots today!",
   ogType: "article",
 });
 

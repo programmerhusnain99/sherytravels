@@ -15,9 +15,9 @@ const STATS = [
 ];
 
 const CONTACTS = [
-  { icon: Phone, label: "+1-667-439-1263", href: "tel:+16674391263" },
-  { icon: Phone, label: "+966-58-384-2090", href: "tel:+966583842090" },
-  { icon: Mail, label: "info@sherytravels.com", href: "mailto:info@sherytravels.com" },
+  { icon: Phone, label: "+44 121 529 7739", href: "tel:+441215297739" },
+  { icon: Phone, label: "+966 58 384 2090", href: "tel:+966583842090" },
+  { icon: Mail, label: "info@sherytravels.co.uk", href: "mailto:info@sherytravels.co.uk" },
 ];
 
 export interface FormSectionProps {

@@ -6,13 +6,13 @@ import { buttonClasses } from "@/components/ui/button-styles";
 import { inputClasses, labelClasses, fieldWrapClasses } from "@/components/form/formStyles";
 
 const COUNTRIES = [
-  { flag: "🇺🇸", code: "+1" },
-  { flag: "🇸🇦", code: "+966" },
   { flag: "🇬🇧", code: "+44" },
-  { flag: "🇨🇦", code: "+1" },
+  { flag: "🇸🇦", code: "+966" },
   { flag: "🇵🇰", code: "+92" },
   { flag: "🇮🇳", code: "+91" },
   { flag: "🇧🇩", code: "+880" },
+  { flag: "🇺🇸", code: "+1" },
+  { flag: "🇨🇦", code: "+1" },
 ];
 
 export function InquiryModal({
@@ -128,12 +128,12 @@ export function InquiryModal({
               <div className={fieldWrapClasses}>
                 <label htmlFor="iq-phone" className={labelClasses}>Phone Number</label>
                 <div className="flex gap-2">
-                  <select aria-label="Country code" className={`${inputClasses} w-[92px] flex-none appearance-none px-2 text-center`} defaultValue="+1">
+                  <select aria-label="Country code" className={`${inputClasses} w-[92px] flex-none appearance-none px-2 text-center`} defaultValue="+44">
                     {COUNTRIES.map((c, i) => (
                       <option key={`${c.code}-${i}`} value={c.code}>{c.flag} {c.code}</option>
                     ))}
                   </select>
-                  <input id="iq-phone" name="phone" type="tel" required className={inputClasses} placeholder="667 000 0000" />
+                  <input id="iq-phone" name="phone" type="tel" required className={inputClasses} placeholder="121 000 0000" />
                 </div>
               </div>
 

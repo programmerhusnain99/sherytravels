@@ -18,6 +18,7 @@ const SOCIAL_ICON: Record<string, IconName> = {
   YouTube: "youtube",
   TikTok: "tiktok",
   LinkedIn: "linkedin",
+  X: "x",
 };
 
 export function Footer() {

@@ -55,7 +55,7 @@ export function HeroEnquiryForm() {
 
             <label className={fieldWrapClasses}>
               <span className={labelClasses}>Phone number</span>
-              <input type="tel" className={inputClasses} placeholder="+1 667 000 0000" />
+              <input type="tel" className={inputClasses} placeholder="+44 121 000 0000" />
             </label>
 
             <button type="submit" className={buttonClasses({ variant: "gold", size: "md", className: "w-full dt:w-auto dt:py-3.5" })}>
