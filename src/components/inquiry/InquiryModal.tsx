@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { buttonClasses } from "@/components/ui/button-styles";
+import { Honeypot } from "@/components/form/Honeypot";
+import { submitEnquiry } from "@/lib/enquiry";
 import { inputClasses, labelClasses, fieldWrapClasses } from "@/components/form/formStyles";
 
 const COUNTRIES = [
@@ -24,7 +26,7 @@ export function InquiryModal({
 }) {
   const [mounted, setMounted] = useState(false);
   const [shown, setShown] = useState(false);
-  const [status, setStatus] = useState<"idle" | "success">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const closeRef = useRef<HTMLButtonElement>(null);
 
   // Enter/exit animation + mount lifecycle.
@@ -114,12 +116,15 @@ export function InquiryModal({
             </div>
           ) : (
             <form
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault();
-                setStatus("success");
+                setStatus("sending");
+                const ok = await submitEnquiry(e.currentTarget, "Inquiry modal");
+                setStatus(ok ? "success" : "error");
               }}
               className="flex flex-col gap-4"
             >
+              <Honeypot />
               <div className={fieldWrapClasses}>
                 <label htmlFor="iq-name" className={labelClasses}>Your Name</label>
                 <input id="iq-name" name="name" required className={inputClasses} placeholder="Full name" />
@@ -128,7 +133,7 @@ export function InquiryModal({
               <div className={fieldWrapClasses}>
                 <label htmlFor="iq-phone" className={labelClasses}>Phone Number</label>
                 <div className="flex gap-2">
-                  <select aria-label="Country code" className={`${inputClasses} w-[92px] flex-none appearance-none px-2 text-center`} defaultValue="+1">
+                  <select name="code" aria-label="Country code" className={`${inputClasses} w-[92px] flex-none appearance-none px-2 text-center`} defaultValue="+1">
                     {COUNTRIES.map((c, i) => (
                       <option key={`${c.code}-${i}`} value={c.code}>{c.flag} {c.code}</option>
                     ))}
@@ -153,8 +158,17 @@ export function InquiryModal({
                 <textarea id="iq-message" name="message" rows={3} className={`${inputClasses} resize-none`} placeholder="Tell us about your plans" />
               </div>
 
-              <button type="submit" className={buttonClasses({ variant: "gold", size: "lg", className: "w-full mt-1" })}>
-                Send Inquiry
+              {status === "error" && (
+                <p className="text-[13px] font-medium text-red-600">
+                  Sorry, something went wrong. Please try again, or message us on WhatsApp.
+                </p>
+              )}
+              <button
+                type="submit"
+                disabled={status === "sending"}
+                className={buttonClasses({ variant: "gold", size: "lg", className: "w-full mt-1 disabled:opacity-60" })}
+              >
+                {status === "sending" ? "Sending…" : "Send Inquiry"}
               </button>
             </form>
           )}

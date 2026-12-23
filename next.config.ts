@@ -20,6 +20,10 @@ const nextConfig: NextConfig = {
 
   cacheComponents: true,
   partialPrefetching: true,
+
+  // nodemailer is a server-only dependency (used by the /api/enquiry route).
+  // Keep it external so Next doesn't try to bundle its dynamic requires.
+  serverExternalPackages: ["nodemailer"],
   turbopack: {
     rules: {
       "*.css": {

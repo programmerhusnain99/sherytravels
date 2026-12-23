@@ -3,11 +3,13 @@
 import { useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { buttonClasses } from "@/components/ui/button-styles";
+import { Honeypot } from "@/components/form/Honeypot";
+import { submitEnquiry } from "@/lib/enquiry";
 import { inputClasses, selectClasses, labelClasses, fieldWrapClasses } from "@/components/form/formStyles";
 
 /** Hero enquiry card. Desktop: 5-field row. Mobile: Journey + Phone only. */
 export function HeroEnquiryForm() {
-  const [status, setStatus] = useState<"idle" | "success">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
   return (
     <div className="rounded-2xl border border-navy/10 bg-white p-5 shadow-[0_30px_64px_-26px_rgba(26,62,110,0.4)] dt:p-7">
@@ -28,15 +30,18 @@ export function HeroEnquiryForm() {
             <div className="text-[13px] text-navy/80">A travel expert replies within 24 hours</div>
           </div>
           <form
-            onSubmit={(e) => {
+            onSubmit={async (e) => {
               e.preventDefault();
-              setStatus("success");
+              setStatus("sending");
+              const ok = await submitEnquiry(e.currentTarget, "Homepage hero form");
+              setStatus(ok ? "success" : "error");
             }}
             className="flex flex-col gap-3 dt:grid dt:grid-cols-[1.05fr_1fr_0.8fr_1.15fr_auto] dt:items-end dt:gap-3.5"
           >
+            <Honeypot />
             <label className={fieldWrapClasses}>
               <span className={labelClasses}>Journey</span>
-              <select className={selectClasses} defaultValue="Umrah Package" aria-label="Journey">
+              <select name="journey" className={selectClasses} defaultValue="Umrah Package" aria-label="Journey">
                 <option>Umrah Package</option>
                 <option>Hajj Package</option>
                 <option>Transport only</option>
@@ -45,23 +50,32 @@ export function HeroEnquiryForm() {
 
             <label className={fieldWrapClasses}>
               <span className={labelClasses}>Departure date</span>
-              <input type="text" className={inputClasses} placeholder="Select date" />
+              <input name="departure" type="text" className={inputClasses} placeholder="Select date" />
             </label>
 
             <label className={fieldWrapClasses}>
               <span className={labelClasses}>Travellers</span>
-              <input type="text" className={inputClasses} placeholder="2 adults" />
+              <input name="travellers" type="text" className={inputClasses} placeholder="2 adults" />
             </label>
 
             <label className={fieldWrapClasses}>
               <span className={labelClasses}>Phone number</span>
-              <input type="tel" className={inputClasses} placeholder="+1 667 000 0000" />
+              <input name="phone" type="tel" required className={inputClasses} placeholder="+1 667 000 0000" />
             </label>
 
-            <button type="submit" className={buttonClasses({ variant: "gold", size: "md", className: "w-full dt:w-auto dt:py-3.5" })}>
-              Send Enquiry
+            <button
+              type="submit"
+              disabled={status === "sending"}
+              className={buttonClasses({ variant: "gold", size: "md", className: "w-full dt:w-auto dt:py-3.5 disabled:opacity-60" })}
+            >
+              {status === "sending" ? "Sending…" : "Send Enquiry"}
             </button>
           </form>
+          {status === "error" && (
+            <p className="mt-3 text-[13px] font-medium text-red-600">
+              Sorry, something went wrong. Please try again, or message us on WhatsApp.
+            </p>
+          )}
         </>
       )}
     </div>

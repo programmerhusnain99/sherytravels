@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { buttonClasses } from "@/components/ui/button-styles";
+import { Honeypot } from "@/components/form/Honeypot";
+import { submitEnquiry } from "@/lib/enquiry";
 import { inputClasses, selectClasses, labelClasses, fieldWrapClasses } from "@/components/form/formStyles";
 
 /**
@@ -10,7 +12,7 @@ import { inputClasses, selectClasses, labelClasses, fieldWrapClasses } from "@/c
  * About and Contact pages — mirrors the 3 inquiry types from the live site.
  */
 export function ContactForm({ compact = false }: { compact?: boolean }) {
-  const [status, setStatus] = useState<"idle" | "success">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
   if (status === "success") {
     return (
@@ -28,12 +30,15 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
 
   return (
     <form
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
-        setStatus("success");
+        setStatus("sending");
+        const ok = await submitEnquiry(e.currentTarget, "Contact page form");
+        setStatus(ok ? "success" : "error");
       }}
       className={`flex flex-col gap-4 rounded-2xl border border-navy/10 bg-white p-6 shadow-[0_30px_64px_-26px_rgba(26,62,110,0.3)] dt:p-8 ${compact ? "" : ""}`}
     >
+      <Honeypot />
       <div className={fieldWrapClasses}>
         <label htmlFor="cf-type" className={labelClasses}>Inquiry type</label>
         <select id="cf-type" name="type" className={selectClasses} defaultValue="General Inquiry">
@@ -64,8 +69,17 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
         <textarea id="cf-message" name="message" rows={compact ? 3 : 4} className={`${inputClasses} resize-none`} placeholder="How can we help with your pilgrimage?" />
       </div>
 
-      <button type="submit" className={buttonClasses({ variant: "gold", size: "lg", className: "mt-1 w-full" })}>
-        Send Inquiry
+      {status === "error" && (
+        <p className="text-[13px] font-medium text-red-600">
+          Sorry, something went wrong. Please try again, or message us on WhatsApp.
+        </p>
+      )}
+      <button
+        type="submit"
+        disabled={status === "sending"}
+        className={buttonClasses({ variant: "gold", size: "lg", className: "mt-1 w-full disabled:opacity-60" })}
+      >
+        {status === "sending" ? "Sending…" : "Send Inquiry"}
       </button>
     </form>
   );

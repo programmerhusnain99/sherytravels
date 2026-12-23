@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { buttonClasses } from "@/components/ui/button-styles";
+import { Honeypot } from "@/components/form/Honeypot";
+import { submitEnquiry } from "@/lib/enquiry";
 import {
   inputClasses,
   selectClasses,
@@ -34,7 +36,7 @@ const EMPTY = {
  * pattern. Mobile: solid white, stacked fields. Desktop: frosted card, 2-col rows.
  */
 export function FormEnquiry() {
-  const [status, setStatus] = useState<"idle" | "success">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [values, setValues] = useState(EMPTY);
 
   const set = (key: keyof typeof EMPTY) => (
@@ -61,12 +63,15 @@ export function FormEnquiry() {
           <p className="mt-1.5 text-[14px] text-navy/75">We&apos;ll get back within 24 hours</p>
 
           <form
-            onSubmit={(e) => {
+            onSubmit={async (e) => {
               e.preventDefault();
-              setStatus("success");
+              setStatus("sending");
+              const ok = await submitEnquiry(e.currentTarget, "Homepage enquiry form");
+              setStatus(ok ? "success" : "error");
             }}
             className="mt-6 flex flex-col gap-4"
           >
+            <Honeypot />
             {/* Row 1 — Name / Phone */}
             <div className="grid grid-cols-1 gap-4 dt:grid-cols-2">
               <label className={fieldWrapClasses}>
@@ -152,15 +157,21 @@ export function FormEnquiry() {
               />
             </label>
 
+            {status === "error" && (
+              <p className="text-[13px] font-medium text-red-600">
+                Sorry, something went wrong. Please try again, or message us on WhatsApp.
+              </p>
+            )}
             <button
               type="submit"
+              disabled={status === "sending"}
               className={buttonClasses({
                 variant: "gold",
                 size: "lg",
-                className: "mt-1 w-full uppercase tracking-[0.06em]",
+                className: "mt-1 w-full uppercase tracking-[0.06em] disabled:opacity-60",
               })}
             >
-              Send Inquiry
+              {status === "sending" ? "Sending…" : "Send Inquiry"}
             </button>
           </form>
         </>
