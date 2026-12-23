@@ -7,6 +7,7 @@ import { AccentHeading } from "@/components/ui/AccentHeading";
 import { Button } from "@/components/ui/Button";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { DropBounce } from "@/components/motion/DropBounce";
+import { ClampScroll } from "@/components/ui/ClampScroll";
 
 type Audience = { icon: LucideIcon; title: string; body: string };
 
@@ -20,14 +21,14 @@ const AUDIENCES: Audience[] = [
 /** "Hajj experiences for all pilgrims" — navy split: image + audience cards + CTA. */
 export function HajjExperiences() {
   return (
-    <Section bg="navy" className="relative overflow-hidden py-12 dt:py-16">
+    <Section bg="navy" className="relative overflow-hidden py-10 dt:py-14">
       <div aria-hidden className="pointer-events-none absolute -left-32 top-1/4 h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(219,183,37,0.14),transparent_70%)]" />
       <div aria-hidden className="pointer-events-none absolute -right-28 -bottom-24 hidden h-[420px] w-[420px] rounded-full border border-gold/15 dt:block" />
 
-      <Container className="relative grid items-center gap-12 dt:grid-cols-[0.92fr_1.08fr] dt:gap-16">
+      <Container className="relative grid items-center gap-8 dt:grid-cols-[0.92fr_1.08fr] dt:gap-14">
         {/* Image */}
         <Reveal as="div" direction="right" className="relative mx-auto w-full max-w-[440px]">
-          <div className="hero-float relative mx-auto h-[360px] w-[290px] dt:h-[460px] dt:w-full">
+          <div className="hero-float relative mx-auto h-[300px] w-[250px] dt:h-[460px] dt:w-full">
             <Image src="/images/home/why-shery-travels.png" alt="Pilgrims performing Hajj" fill sizes="(max-width:900px) 290px, 440px" className="object-contain" />
           </div>
           {/* Floating badge */}
@@ -49,21 +50,23 @@ export function HajjExperiences() {
               accent="Umrah"
               className="text-[28px] leading-[1.16] text-white dt:text-[40px]"
             />
-            <p className="mx-auto mt-4 max-w-[560px] text-[15.5px] font-light leading-[1.7] text-white/80 dt:mx-0 dt:text-[16.5px]">
-              You can get economy, VIP Nusuk-supported Hajj packages along with complete guidance.
-              Our trained staff handle all the stages of the Hajj process and provide active support
-              from registration and documentation to the grounds of Makkah and Madinah. We get you
-              prepared spiritually &amp; logistically.
-            </p>
+            <ClampScroll lines={3} className="mx-auto mt-4 max-w-[560px] text-[15.5px] leading-[1.7] text-white/80 dt:mx-0 dt:text-[16.5px]">
+              <p className="font-light text-pretty">
+                You can get economy, VIP Nusuk-supported Hajj packages along with complete guidance.
+                Our trained staff handle all the stages of the Hajj process and provide active support
+                from registration and documentation to the grounds of Makkah and Madinah. We get you
+                prepared spiritually &amp; logistically.
+              </p>
+            </ClampScroll>
           </Reveal>
 
-          <Stagger as="div" gap={0.1} delay={0.1} className="mt-8 grid gap-4 sm:grid-cols-2">
+          <Stagger as="div" gap={0.1} delay={0.1} className="mt-6 grid gap-3 sm:grid-cols-2">
             {AUDIENCES.map(({ icon: Icon, title, body }) => (
               <StaggerItem
                 as="div"
                 key={title}
                 direction="up"
-                className="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.06] p-5 text-left transition-colors hover:border-gold/40"
+                className="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.06] p-4 text-left transition-colors hover:border-gold/40"
               >
                 <span className="grid h-12 w-12 flex-none place-items-center rounded-xl border border-gold/50 text-gold">
                   <Icon size={22} aria-hidden />
@@ -76,7 +79,7 @@ export function HajjExperiences() {
             ))}
           </Stagger>
 
-          <DropBounce delay={0.3} amount={0.4} className="mt-8 flex justify-center dt:justify-start">
+          <DropBounce delay={0.3} amount={0.4} className="mt-6 flex justify-center dt:justify-start">
             <Button href="/hajj-packages/" variant="gold" size="lg" className="w-full uppercase tracking-[0.06em] dt:w-auto">
               View All Hajj Packages
               <ArrowRight size={18} aria-hidden />

@@ -36,7 +36,7 @@ const UMRAH: PackageCard[] = [
 /** Homepage: Umrah package tiers as 3 big cards (static), with a View-all button. */
 export function ExploreUmrahPackages() {
   return (
-    <Section bg="white" className="py-10 dt:py-14">
+    <Section bg="white" className="py-8 dt:py-12">
       <Container>
         <Reveal as="div" className="mx-auto mb-10 max-w-[760px] text-center dt:max-w-[980px]">
           <Eyebrow align="center" className="mb-4">Umrah Built Around You</Eyebrow>
@@ -62,7 +62,9 @@ export function ExploreUmrahPackages() {
           </ClampScroll>
         </Reveal>
 
-        <PackageRow cards={UMRAH} />
+        <div className="mx-auto dt:max-w-[1040px]">
+          <PackageRow cards={UMRAH} />
+        </div>
 
         <div className="mt-10 flex justify-center">
           <Button href="/umrah-packages/" variant="gold" size="lg" className="rounded-lg uppercase tracking-[0.06em]">
