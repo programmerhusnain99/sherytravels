@@ -1,8 +1,8 @@
 /**
  * Site-wide navigation, contact, and footer data.
  * All internal links use the locked canonical paths (lowercase, trailing slash).
- * TODO(client): fill real social URLs + confirm tagline/email before launch.
  */
+import type { IconName } from "@/components/ui/Icon";
 
 export interface NavLink {
   label: string;
@@ -133,13 +133,14 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
 export interface SocialLink {
   label: string;
   href: string;
+  icon: IconName;
 }
 
 export const SOCIALS: SocialLink[] = [
-  { label: "Facebook", href: "https://www.facebook.com/sherytravels" },
-  { label: "Instagram", href: "https://www.instagram.com/sherytravels" },
-  { label: "YouTube", href: "https://www.youtube.com/@sherytravels" },
-  { label: "TikTok", href: "https://www.tiktok.com/@sherytravels" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/sherytravels" },
-  { label: "X", href: "https://x.com/SheryTravels" },
+  { label: "Facebook", href: "https://www.facebook.com/sherytravels", icon: "facebook" },
+  { label: "Instagram", href: "https://www.instagram.com/sherytravels", icon: "instagram" },
+  { label: "YouTube", href: "https://www.youtube.com/@sherytravels", icon: "youtube" },
+  { label: "TikTok", href: "https://www.tiktok.com/@sherytravels", icon: "tiktok" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/sherytravels", icon: "linkedin" },
+  { label: "X", href: "https://x.com/SheryTravels", icon: "x" },
 ];
