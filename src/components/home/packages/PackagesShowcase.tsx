@@ -144,9 +144,9 @@ export function PackagesShowcase({
         layout === "split" ? "-mr-5 dt:-mr-14" : "px-5 dt:px-10"
       }`}
     >
-      {shown.map((pkg) => (
+      {shown.map((pkg, i) => (
         <div
-          key={pkg.title + pkg.href}
+          key={pkg.title + pkg.href + i}
           data-card
           className="w-[84vw] max-w-[390px] flex-none snap-start sm:w-[56vw] dt:w-[388px]"
         >
