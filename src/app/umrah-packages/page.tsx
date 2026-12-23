@@ -11,6 +11,7 @@ import { AccentHeading } from "@/components/ui/AccentHeading";
 import { HeroEnquiryForm } from "@/components/home/hero/HeroEnquiryForm";
 import { PackageRow } from "@/components/home/packages/PackageRow";
 import { UmrahPackagesCommon } from "@/components/umrah/UmrahPackagesCommon";
+import { ClampScroll } from "@/components/ui/ClampScroll";
 import { TIERS } from "@/data/umrah/packages";
 import { UMRAH_CONTENT } from "@/data/umrah/content";
 import { pageImages } from "@/lib/umrahImages";
@@ -44,10 +45,12 @@ export default function UmrahPackagesPage() {
           <div className="order-1 max-w-[760px] text-center">
             <AccentHeading as="h1" before={content.heroHead!.before} accent={content.heroHead!.accent} className="text-[28px] leading-[1.18] text-navy dt:text-[42px]" />
           </div>
-          <div className="order-3 max-w-[680px] text-center">
-            {content.heroIntro.map((p, i) => (
-              <p key={i} className={`${i ? "mt-3 " : ""}text-[15.5px] font-light leading-[1.7] text-navy/80 dt:text-[16.5px]`}>{p}</p>
-            ))}
+          <div className="order-3 max-w-[680px] text-center dt:max-w-[960px]">
+            <ClampScroll lines={3} className="text-[15.5px] leading-[1.7] text-navy/80 dt:text-[16.5px]">
+              {content.heroIntro.map((p, i) => (
+                <p key={i} className={`${i ? "mt-3 " : ""}font-light text-pretty`}>{p}</p>
+              ))}
+            </ClampScroll>
           </div>
           <div className="order-4 w-full"><HeroEnquiryForm /></div>
           <div className="relative order-2 flex justify-center">
@@ -64,11 +67,13 @@ export default function UmrahPackagesPage() {
         <div aria-hidden className="pointer-events-none absolute -left-24 bottom-0 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(47,128,237,0.08),transparent_70%)]" />
         <div aria-hidden className="pointer-events-none absolute left-1/2 top-10 hidden h-[560px] w-[560px] -translate-x-1/2 rounded-full border border-navy/[0.06] dt:block" />
         <Container className="relative">
-          <div className="mx-auto mb-12 max-w-[760px] text-center">
+          <div className="mx-auto mb-12 max-w-[760px] text-center dt:max-w-[980px]">
             <Eyebrow className="mb-4">{content.packages.eyebrow ?? "Our packages"}</Eyebrow>
             <AccentHeading as="h2" before={content.packages.headingBefore} accent={content.packages.headingAccent} className="text-[27px] leading-tight text-navy dt:text-[38px]" />
             {content.packages.description && (
-              <p className="mt-4 text-[15.5px] font-light leading-[1.7] text-navy/80 dt:text-[16.5px]">{content.packages.description}</p>
+              <ClampScroll lines={4} linesDt={3} className="mx-auto mt-4 max-w-[640px] text-[15.5px] leading-[1.7] text-navy/80 dt:max-w-[900px] dt:text-[16.5px]">
+                <p className="font-light text-pretty">{content.packages.description}</p>
+              </ClampScroll>
             )}
           </div>
 
@@ -118,6 +123,7 @@ export default function UmrahPackagesPage() {
         highlights={content.highlights}
         faq={content.faq}
         cta={content.cta}
+        exploreClamp={{ lines: 3 }}
       />
     </PageShell>
   );

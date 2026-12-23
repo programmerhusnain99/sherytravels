@@ -5,6 +5,7 @@ import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { AccentHeading } from "@/components/ui/AccentHeading";
+import { ClampScroll } from "@/components/ui/ClampScroll";
 import { HeroEnquiryForm } from "@/components/home/hero/HeroEnquiryForm";
 import { PackageGrid } from "@/components/home/packages/PackageGrid";
 import { JsonLd } from "@/components/JsonLd";
@@ -58,10 +59,12 @@ export function UmrahTierPage({ tier }: { tier: UmrahTier }) {
             </div>
             <AccentHeading as="h1" before={heroHead.before} accent={heroHead.accent} className="text-[29px] leading-[1.18] text-navy dt:text-[44px]" />
           </div>
-          <div className="order-3 max-w-[680px] text-center">
-            {content.heroIntro.map((p, i) => (
-              <p key={i} className={`${i ? "mt-3 " : ""}text-[15.5px] font-light leading-[1.7] text-navy/80 dt:text-[16.5px]`}>{p}</p>
-            ))}
+          <div className="order-3 max-w-[680px] text-center dt:max-w-[960px]">
+            <ClampScroll lines={3} className="text-[15.5px] leading-[1.7] text-navy/80 dt:text-[16.5px]">
+              {content.heroIntro.map((p, i) => (
+                <p key={i} className={`${i ? "mt-3 " : ""}font-light text-pretty`}>{p}</p>
+              ))}
+            </ClampScroll>
           </div>
           <div className="order-4 w-full"><HeroEnquiryForm /></div>
           <div className="relative order-2 flex justify-center">

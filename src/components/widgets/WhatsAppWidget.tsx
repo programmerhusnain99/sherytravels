@@ -43,6 +43,9 @@ export function WhatsAppWidget() {
     const text = msg.trim();
     const url = `https://wa.me/${WHATSAPP_NUMBER}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
     window.open(url, "_blank", "noopener,noreferrer");
+    // Clear the field and close the bar once the hand-off to WhatsApp is done.
+    setMsg("");
+    setOpen(false);
   };
 
   return (
@@ -65,13 +68,16 @@ export function WhatsAppWidget() {
           open ? "w-[min(86vw,360px)] opacity-100" : "pointer-events-none w-14 opacity-0"
         }`}
       >
-        <Image
-          src="/images/common/common-logo-lockup.webp"
-          alt="Shery Travels"
-          width={84}
-          height={23}
-          className="h-[22px] w-auto flex-none"
-        />
+        {/* Brand mark only — crop the lockup so the wordmark is hidden. */}
+        <span className="flex h-9 w-[30px] flex-none items-center overflow-hidden">
+          <Image
+            src="/images/common/common-logo-lockup.webp"
+            alt="Shery Travels"
+            width={162}
+            height={44}
+            className="h-11 w-auto max-w-none"
+          />
+        </span>
         <input
           ref={inputRef}
           type="text"
