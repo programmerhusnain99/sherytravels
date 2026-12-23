@@ -90,7 +90,7 @@ export function FormEnquiry() {
                   value={values.phone}
                   onChange={set("phone")}
                   className={inputClasses}
-                  placeholder="+1 667 000 0000"
+                  placeholder="+44 121 000 0000"
                 />
               </label>
             </div>

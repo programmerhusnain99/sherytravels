@@ -8,7 +8,8 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { AccentHeading } from "@/components/ui/AccentHeading";
 import { ContactForm } from "@/components/inquiry/ContactForm";
-import { PHONES, CONTACT_EMAIL } from "@/data/nav";
+import { Icon } from "@/components/ui/Icon";
+import { PHONES, CONTACT_EMAIL, SOCIALS } from "@/data/nav";
 import { SITE } from "@/lib/site";
 
 const PATH = "/contact/";
@@ -19,7 +20,7 @@ export const metadata = pageMetadata({
   path: PATH,
   title: "Contact Us - Shery Travels",
   description:
-    "Contact our US or Saudi Arabia office to experience a seamless Umrah or Hajj journey with our custom packages and to secure your slots today!",
+    "Contact our UK or Saudi Arabia office to experience a seamless Umrah or Hajj journey with our custom packages and to secure your slots today!",
   ogType: "article",
 });
 
@@ -96,6 +97,37 @@ export default function ContactPage() {
             <a href={`mailto:${CONTACT_EMAIL}`} className="text-[15px] text-navy/80 hover:text-navy">
               {CONTACT_EMAIL}
             </a>
+          </div>
+        </Container>
+      </Section>
+
+      {/* Follow us — labeled social pills (Option B) */}
+      <Section bg="white" className="py-10 dt:py-12">
+        <Container className="flex flex-col items-center text-center">
+          <Eyebrow className="mb-3">Follow us</Eyebrow>
+          <AccentHeading
+            as="h2"
+            before="Join our "
+            accent="community"
+            className="text-[26px] leading-tight text-navy dt:text-[34px]"
+          />
+          <p className="mx-auto mt-3 max-w-[460px] text-[15px] font-light leading-relaxed text-navy/70">
+            Follow Shery Travels for Umrah &amp; Hajj offers, travel tips and updates from the Haramain.
+          </p>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            {SOCIALS.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.label}
+                className="inline-flex items-center gap-2.5 rounded-full bg-navy py-2.5 pl-3.5 pr-5 text-[14px] font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-navy/90"
+              >
+                <Icon name={s.icon} size={18} className="text-gold" />
+                {s.label}
+              </a>
+            ))}
           </div>
         </Container>
       </Section>

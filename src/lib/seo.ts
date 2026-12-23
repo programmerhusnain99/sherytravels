@@ -71,7 +71,7 @@ export function organizationSchema() {
       addressCountry: SITE.address.country,
     },
     contactPoint: [
-      { "@type": "ContactPoint", telephone: "+1-667-439-1263", contactType: "customer service", areaServed: "US" },
+      { "@type": "ContactPoint", telephone: "+44-121-529-7739", contactType: "customer service", areaServed: "GB" },
       { "@type": "ContactPoint", telephone: "+966-58-384-2090", contactType: "customer service", areaServed: "SA" },
     ],
     ...(SITE.sameAs.length ? { sameAs: SITE.sameAs } : {}),
