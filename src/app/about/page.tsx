@@ -90,7 +90,7 @@ export default function AboutPage() {
             className="max-w-[760px] text-[30px] leading-[1.16] text-navy dt:text-[44px]"
           />
           <div className="relative mt-6 flex justify-center dt:mt-7">
-            <div className="hero-float relative h-[330px] w-[290px] dt:h-[420px] dt:w-[380px]">
+            <div className="hero-float relative h-[400px] w-[340px] dt:h-[500px] dt:w-[540px]">
               <Image src="/images/content-hero.png" alt="Masjid al-Haram, Makkah" fill sizes="(max-width:900px) 290px, 380px" priority className="object-contain" />
             </div>
           </div>

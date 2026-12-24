@@ -49,7 +49,7 @@ export function RoutesContent({
           </div>
           <div className="relative order-2 flex justify-center">
             <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 -z-0 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(219,183,37,0.12),transparent_70%)]" />
-            <div className="hero-float relative h-[360px] w-[300px] dt:h-[480px] dt:w-[420px]">
+            <div className="hero-float relative h-[400px] w-[340px] dt:h-[500px] dt:w-[540px]">
               <Image src="/images/transport-hero.png" alt="Transport routes across the holy cities" fill sizes="(max-width:900px) 300px, 420px" priority className="object-contain" />
             </div>
           </div>
