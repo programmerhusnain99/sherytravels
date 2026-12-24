@@ -6,6 +6,7 @@ import { Icon } from "@/components/ui/Icon";
 import { buttonClasses } from "@/components/ui/button-styles";
 import { Honeypot } from "@/components/form/Honeypot";
 import { PhoneField } from "@/components/form/PhoneField";
+import { CaptchaField } from "@/components/form/CaptchaField";
 import { submitEnquiry } from "@/lib/enquiry";
 import { inputClasses, selectClasses, labelClasses, fieldWrapClasses } from "@/components/form/formStyles";
 
@@ -78,6 +79,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
         <textarea id="cf-message" name="message" rows={compact ? 3 : 4} className={`${inputClasses} resize-none`} placeholder="How can we help with your pilgrimage?" />
       </div>
 
+      <CaptchaField />
       {status === "error" && (
         <p className="text-[13px] font-medium text-red-600">
           Sorry, something went wrong. Please try again, or message us on WhatsApp.

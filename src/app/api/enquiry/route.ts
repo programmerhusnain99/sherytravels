@@ -78,6 +78,30 @@ export async function POST(req: NextRequest): Promise<Response> {
     return Response.json({ ok: true });
   }
 
+  // Cloudflare Turnstile — verified only when the secret is configured, so the
+  // forms keep working until the keys are set up on the server.
+  const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+  if (turnstileSecret) {
+    const token = typeof data.token === "string" ? data.token : "";
+    if (!token) {
+      return Response.json({ ok: false, error: "Please complete the captcha." }, { status: 400 });
+    }
+    try {
+      const verify = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ secret: turnstileSecret, response: token }),
+      });
+      const result = (await verify.json()) as { success?: boolean };
+      if (!result.success) {
+        return Response.json({ ok: false, error: "Captcha verification failed." }, { status: 400 });
+      }
+    } catch (err) {
+      console.error("[enquiry] turnstile verify failed:", err);
+      return Response.json({ ok: false, error: "Captcha check unavailable." }, { status: 502 });
+    }
+  }
+
   const source = typeof data._source === "string" && data._source ? data._source : "Website form";
   const rawFields =
     data.fields && typeof data.fields === "object" ? (data.fields as Record<string, unknown>) : {};

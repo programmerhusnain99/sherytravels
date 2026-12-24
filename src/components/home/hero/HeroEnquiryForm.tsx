@@ -6,6 +6,7 @@ import { Icon } from "@/components/ui/Icon";
 import { buttonClasses } from "@/components/ui/button-styles";
 import { Honeypot } from "@/components/form/Honeypot";
 import { PhoneField } from "@/components/form/PhoneField";
+import { CaptchaField } from "@/components/form/CaptchaField";
 import { submitEnquiry } from "@/lib/enquiry";
 import { inputClasses, selectClasses, labelClasses, fieldWrapClasses } from "@/components/form/formStyles";
 
@@ -46,40 +47,45 @@ export function HeroEnquiryForm() {
               const ok = await submitEnquiry(e.currentTarget, "Homepage hero form");
               setStatus(ok ? "success" : "error");
             }}
-            className="flex flex-col gap-3 dt:grid dt:grid-cols-[1.05fr_1fr_0.8fr_1.15fr_auto] dt:items-end dt:gap-3.5"
+            className="flex flex-col gap-3.5"
           >
             <Honeypot />
-            <label className={fieldWrapClasses}>
-              <span className={labelClasses}>Journey</span>
-              <select name="journey" className={selectClasses} defaultValue="Umrah Package" aria-label="Journey">
-                <option>Umrah Package</option>
-                <option>Hajj Package</option>
-                <option>Transport only</option>
-              </select>
-            </label>
+            <div className="grid grid-cols-1 gap-3 dt:grid-cols-4 dt:gap-3.5">
+              <label className={fieldWrapClasses}>
+                <span className={labelClasses}>Journey</span>
+                <select name="journey" className={selectClasses} defaultValue="Umrah Package" aria-label="Journey">
+                  <option>Umrah Package</option>
+                  <option>Hajj Package</option>
+                  <option>Transport only</option>
+                </select>
+              </label>
 
-            <label className={fieldWrapClasses}>
-              <span className={labelClasses}>Departure date</span>
-              <input name="departure" type="text" className={inputClasses} placeholder="Select date" />
-            </label>
+              <label className={fieldWrapClasses}>
+                <span className={labelClasses}>Departure date</span>
+                <input name="departure" type="text" className={inputClasses} placeholder="Select date" />
+              </label>
 
-            <label className={fieldWrapClasses}>
-              <span className={labelClasses}>Travellers</span>
-              <input name="travellers" type="text" className={inputClasses} placeholder="2 adults" />
-            </label>
+              <label className={fieldWrapClasses}>
+                <span className={labelClasses}>Travellers</span>
+                <input name="travellers" type="text" className={inputClasses} placeholder="2 adults" />
+              </label>
 
-            <label className={fieldWrapClasses}>
-              <span className={labelClasses}>Phone number</span>
-              <PhoneField required />
-            </label>
+              <label className={fieldWrapClasses}>
+                <span className={labelClasses}>Phone number</span>
+                <PhoneField required />
+              </label>
+            </div>
 
-            <button
-              type="submit"
-              disabled={status === "sending"}
-              className={buttonClasses({ variant: "gold", size: "md", className: "w-full dt:w-auto dt:py-3.5 disabled:opacity-60" })}
-            >
-              {status === "sending" ? "Sending…" : "Send Enquiry"}
-            </button>
+            <div className="flex flex-col gap-3 dt:flex-row dt:items-center dt:justify-between dt:gap-4">
+              <CaptchaField />
+              <button
+                type="submit"
+                disabled={status === "sending"}
+                className={buttonClasses({ variant: "gold", size: "md", className: "w-full dt:w-auto dt:py-3.5 disabled:opacity-60" })}
+              >
+                {status === "sending" ? "Sending…" : "Send Enquiry"}
+              </button>
+            </div>
           </form>
           {status === "error" && (
             <p className="mt-3 text-[13px] font-medium text-red-600">
