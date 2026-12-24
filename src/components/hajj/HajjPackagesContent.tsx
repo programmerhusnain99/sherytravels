@@ -74,7 +74,7 @@ export function HajjPackagesContent({ breadcrumb }: { breadcrumb: { name: string
           <div className="order-4 w-full"><HeroEnquiryForm /></div>
           <div className="relative order-2 flex justify-center">
             <div className="hero-float relative h-[360px] w-[300px] dt:h-[480px] dt:w-[420px]">
-              <Image src={HAJJ_IMAGES.hero} alt="Hajj packages for U.S. pilgrims" fill sizes="(max-width:900px) 300px, 420px" priority className="object-contain" />
+              <Image src="/images/content-hero.png" alt="Hajj packages — Masjid al-Haram, Makkah" fill sizes="(max-width:900px) 300px, 420px" priority className="object-contain" />
             </div>
           </div>
         </Container>
