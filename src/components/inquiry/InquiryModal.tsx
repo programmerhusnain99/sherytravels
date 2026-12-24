@@ -8,6 +8,7 @@ import { Honeypot } from "@/components/form/Honeypot";
 import { submitEnquiry } from "@/lib/enquiry";
 import { inputClasses, labelClasses, fieldWrapClasses } from "@/components/form/formStyles";
 import { PhoneField } from "@/components/form/PhoneField";
+import { CaptchaField } from "@/components/form/CaptchaField";
 
 export function InquiryModal({
   isOpen,
@@ -150,6 +151,7 @@ export function InquiryModal({
                 <textarea id="iq-message" name="message" rows={3} className={`${inputClasses} resize-none`} placeholder="Tell us about your plans" />
               </div>
 
+              <CaptchaField />
               {status === "error" && (
                 <p className="text-[13px] font-medium text-red-600">
                   Sorry, something went wrong. Please try again, or message us on WhatsApp.

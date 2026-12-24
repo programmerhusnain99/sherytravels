@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@marsidev/react-turnstile": "^1.7.0",
     "flag-icons": "^7.9.0",
     "lucide-react": "^0.544.0",
     "motion": "^14.13.0",

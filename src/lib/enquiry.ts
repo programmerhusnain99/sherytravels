@@ -9,10 +9,15 @@ export async function submitEnquiry(form: HTMLFormElement, source: string): Prom
   const fd = new FormData(form);
   const fields: Record<string, string> = {};
   let hp = "";
+  let token = "";
   for (const [key, value] of fd.entries()) {
     if (typeof value !== "string") continue;
     if (key === "_hp") {
       hp = value;
+      continue;
+    }
+    if (key === "_token") {
+      token = value;
       continue;
     }
     if (value.trim() !== "") fields[key] = value;
@@ -23,7 +28,7 @@ export async function submitEnquiry(form: HTMLFormElement, source: string): Prom
     const res = await fetch("/api/enquiry/", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ _source: source, _hp: hp, fields }),
+      body: JSON.stringify({ _source: source, _hp: hp, token, fields }),
     });
     const body = (await res.json().catch(() => null)) as { ok?: boolean } | null;
     return res.ok && body?.ok === true;
