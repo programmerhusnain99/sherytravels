@@ -2,8 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ChevronDown, Send, Check } from "lucide-react";
+import { ChevronDown, Send, Check, RotateCw } from "lucide-react";
 import { UMRAH_FIELDS, HAJJ_FIELDS, RIDE_FIELDS, HOTEL_FIELDS } from "@/data/customPackage";
+import { Honeypot } from "@/components/form/Honeypot";
+import { PhoneField } from "@/components/form/PhoneField";
+import { submitEnquiry } from "@/lib/enquiry";
+
+/** Turn a field's placeholder into a safe form-field name (for the email). */
+const fieldName = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
 
 const FIELD_SETS = {
   umrah: UMRAH_FIELDS,
@@ -54,6 +60,8 @@ export function CustomPackageForm({
   const [b, setB] = useState(8);
   const [answer, setAnswer] = useState("");
   const [error, setError] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [netError, setNetError] = useState(false);
 
   useEffect(() => {
     setA(2 + Math.floor(Math.random() * 7));
@@ -73,14 +81,20 @@ export function CustomPackageForm({
       })()
     : title;
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const form = e.currentTarget as HTMLFormElement;
     if (Number(answer) !== a + b) {
       setError(true);
       return;
     }
     setError(false);
-    setSent(true);
+    setNetError(false);
+    setSending(true);
+    const ok = await submitEnquiry(form, `Custom package request — ${variant}`);
+    setSending(false);
+    if (ok) setSent(true);
+    else setNetError(true);
   };
 
   const inputCls =
@@ -115,25 +129,36 @@ export function CustomPackageForm({
                 </div>
                 <div>
                   <div className="font-serif text-[20px] font-bold text-navy">Request received</div>
-                  <p className="mt-1 text-[14px] text-navy/70">A travel expert will contact you within 24 hours with a tailored quote.</p>
+                  <p className="mt-1 text-[14px] text-navy/70">A travel expert will contact you as soon as possible (usually within 2 hours) with a tailored quote.</p>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => { setSent(false); setAnswer(""); setNetError(false); }}
+                  className="inline-flex items-center gap-2 rounded-full border border-navy/15 px-4 py-2 text-[13.5px] font-medium text-navy/70 transition-colors hover:border-gold hover:text-navy"
+                >
+                  <RotateCw size={15} /> Send another
+                </button>
               </div>
             ) : (
               <form onSubmit={onSubmit} noValidate>
+                <Honeypot />
                 <div className="flex flex-wrap gap-3">
                   {fields.map((f) => (
-                    <div key={f.placeholder} className="relative min-w-[150px] flex-1 basis-[30%]">
+                    <div key={f.placeholder} className={`relative min-w-[150px] flex-1 ${f.kind === "tel" ? "basis-full" : "basis-[30%]"}`}>
                       {f.kind === "select" ? (
                         <>
-                          <select defaultValue="" className={`${inputCls} appearance-none pr-10`} aria-label={f.placeholder}>
+                          <select name={fieldName(f.placeholder)} defaultValue="" className={`${inputCls} appearance-none pr-10`} aria-label={f.placeholder}>
                             <option value="" disabled>{f.placeholder}</option>
                             {f.options?.map((o) => <option key={o}>{o}</option>)}
                           </select>
                           <ChevronDown size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-navy/40" aria-hidden />
                         </>
+                      ) : f.kind === "tel" ? (
+                        <PhoneField placeholder={f.placeholder} />
                       ) : (
                         <>
                           <input
+                            name={fieldName(f.placeholder)}
                             type={f.kind === "date" ? "text" : f.kind}
                             placeholder={f.placeholder}
                             className={`${inputCls} pr-10`}
@@ -149,7 +174,7 @@ export function CustomPackageForm({
 
                 {/* Special request + captcha + submit */}
                 <div className="mt-3 flex flex-col gap-3 dt:flex-row">
-                  <input type="text" placeholder="Type any special request here…" className={`${inputCls} flex-1`} />
+                  <input name="special" type="text" placeholder="Type any special request here…" className={`${inputCls} flex-1`} />
                   <div className="flex gap-3 dt:w-[300px]">
                     <div className="relative flex-1">
                       <input
@@ -165,14 +190,16 @@ export function CustomPackageForm({
                     </div>
                     <button
                       type="submit"
+                      disabled={sending}
                       aria-label="Send request"
-                      className="grid h-[46px] w-[46px] flex-none place-items-center rounded-full bg-gradient-to-br from-gold to-[#b4871a] text-navy shadow-[0_12px_26px_-10px_rgba(219,183,37,0.8)] transition-transform hover:-translate-y-0.5"
+                      className="grid h-[46px] w-[46px] flex-none place-items-center rounded-full bg-gradient-to-br from-gold to-[#b4871a] text-navy shadow-[0_12px_26px_-10px_rgba(219,183,37,0.8)] transition-transform hover:-translate-y-0.5 disabled:opacity-60"
                     >
-                      <Send size={18} />
+                      <Send size={18} className={sending ? "animate-pulse" : ""} />
                     </button>
                   </div>
                 </div>
                 {error && <p className="mt-2 text-[12.5px] font-medium text-red-500">Please answer the question correctly.</p>}
+                {netError && <p className="mt-2 text-[12.5px] font-medium text-red-500">Sorry, something went wrong. Please try again, or message us on WhatsApp.</p>}
               </form>
             )}
           </div>

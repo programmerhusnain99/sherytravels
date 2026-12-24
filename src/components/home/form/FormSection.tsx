@@ -40,7 +40,7 @@ export function FormSection({
   eyebrow = "Get in touch with us",
   headingBefore = "Take The First Step To Plan Your ",
   headingAccent = "Journey",
-  description = "Your journey begins with a simple conversation. Share your dates and preferences, and a travel expert will reply within 24 hours with the best Umrah or Hajj package for you.",
+  description = "Your journey begins with a simple conversation. Share your dates and preferences, and a travel expert will reply within 2 hours with the best Umrah or Hajj package for you.",
   clampDescription,
 }: FormSectionProps = {}) {
   return (

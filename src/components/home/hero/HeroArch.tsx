@@ -30,8 +30,8 @@ const SLIDES: { src: string; alt: string; stats: [Stat, Stat, Stat] }[] = [
     ],
   },
   {
-    src: "/images/home/hero-3.png",
-    alt: "Jabal al-Nour, Makkah",
+    src: "/images/transport-hero.png",
+    alt: "Travel to the Haramain by air and high-speed rail",
     stats: [
       { value: "5★", label: "Unmatched Comfort" },
       { value: "100%", label: "All-Inclusive Stays" },
