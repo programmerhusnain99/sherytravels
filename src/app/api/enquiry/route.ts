@@ -14,7 +14,7 @@ const LABELS: Record<string, string> = {
   dates: "Travel dates",
   departure: "Departure date",
   travellers: "Travellers",
-  persons: "Persons",
+  persons: "Number of passengers",
   from: "Travelling from",
   type: "Inquiry type",
   code: "Country code",

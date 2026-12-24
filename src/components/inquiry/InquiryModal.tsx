@@ -140,7 +140,7 @@ export function InquiryModal({
                   <input id="iq-dates" name="dates" className={inputClasses} placeholder="Approx. dates" />
                 </div>
                 <div className={fieldWrapClasses}>
-                  <label htmlFor="iq-persons" className={labelClasses}>Persons</label>
+                  <label htmlFor="iq-persons" className={labelClasses}>Number of Passengers</label>
                   <input id="iq-persons" name="persons" className={inputClasses} placeholder="2 adults" />
                 </div>
               </div>

@@ -7,28 +7,11 @@ import { buttonClasses } from "@/components/ui/button-styles";
 import { Honeypot } from "@/components/form/Honeypot";
 import { PhoneField } from "@/components/form/PhoneField";
 import { submitEnquiry } from "@/lib/enquiry";
-import {
-  inputClasses,
-  selectClasses,
-  labelClasses,
-  fieldWrapClasses,
-} from "@/components/form/formStyles";
-
-const FROM_CITIES = [
-  "New York",
-  "Chicago",
-  "Los Angeles",
-  "Washington DC",
-  "Dallas",
-  "Houston",
-  "Atlanta",
-];
+import { inputClasses, labelClasses, fieldWrapClasses } from "@/components/form/formStyles";
 
 const EMPTY = {
   name: "",
-  phone: "",
   dates: "",
-  from: "",
   persons: "",
   message: "",
 };
@@ -115,7 +98,7 @@ export function FormEnquiry() {
                 />
               </label>
               <label className={fieldWrapClasses}>
-                <span className={labelClasses}>Persons</span>
+                <span className={labelClasses}>Number of Passengers</span>
                 <input
                   name="persons"
                   type="text"
@@ -126,24 +109,6 @@ export function FormEnquiry() {
                 />
               </label>
             </div>
-
-            {/* From */}
-            <label className={fieldWrapClasses}>
-              <span className={labelClasses}>Travelling From</span>
-              <select
-                name="from"
-                value={values.from}
-                onChange={set("from")}
-                className={selectClasses}
-              >
-                <option value="">Select city</option>
-                {FROM_CITIES.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
-            </label>
 
             {/* Message */}
             <label className={fieldWrapClasses}>

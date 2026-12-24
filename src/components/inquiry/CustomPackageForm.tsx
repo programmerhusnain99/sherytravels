@@ -154,7 +154,7 @@ export function CustomPackageForm({
                           <ChevronDown size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-navy/40" aria-hidden />
                         </>
                       ) : f.kind === "tel" ? (
-                        <PhoneField baseClass={inputCls} placeholder={f.placeholder} />
+                        <PhoneField placeholder={f.placeholder} />
                       ) : (
                         <>
                           <input
