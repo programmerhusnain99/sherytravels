@@ -1,13 +1,17 @@
 "use client";
 
 import { useState } from "react";
+import { RotateCw } from "lucide-react";
 import { Icon } from "@/components/ui/Icon";
 import { buttonClasses } from "@/components/ui/button-styles";
+import { Honeypot } from "@/components/form/Honeypot";
+import { PhoneField } from "@/components/form/PhoneField";
+import { submitEnquiry } from "@/lib/enquiry";
 import { inputClasses, selectClasses, labelClasses, fieldWrapClasses } from "@/components/form/formStyles";
 
 /** Hero enquiry card. Desktop: 5-field row. Mobile: Journey + Phone only. */
 export function HeroEnquiryForm() {
-  const [status, setStatus] = useState<"idle" | "success">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
   return (
     <div className="rounded-2xl border border-navy/10 bg-white p-5 shadow-[0_30px_64px_-26px_rgba(26,62,110,0.4)] dt:p-7">
@@ -18,25 +22,36 @@ export function HeroEnquiryForm() {
           </div>
           <div>
             <div className="font-serif text-[18px] font-bold text-navy">Enquiry sent</div>
-            <div className="text-[13.5px] text-navy/75">A travel expert will reply within 24 hours.</div>
+            <div className="text-[13.5px] text-navy/75">A travel expert will reply as soon as possible (usually within 2 hours).</div>
           </div>
+          <button
+            type="button"
+            onClick={() => setStatus("idle")}
+            aria-label="Send another enquiry"
+            className="ml-auto grid h-10 w-10 flex-none place-items-center rounded-full border border-navy/15 text-navy/70 transition-colors hover:border-gold hover:text-navy"
+          >
+            <RotateCw size={17} />
+          </button>
         </div>
       ) : (
         <>
           <div className="mb-4 flex flex-col gap-1 dt:flex-row dt:items-baseline dt:justify-between">
             <div className="font-serif text-[18px] font-bold text-navy dt:text-[19px]">Plan your journey</div>
-            <div className="text-[13px] text-navy/80">A travel expert replies within 24 hours</div>
+            <div className="text-[13px] text-navy/80">A travel expert replies as soon as possible (usually within 2 hours)</div>
           </div>
           <form
-            onSubmit={(e) => {
+            onSubmit={async (e) => {
               e.preventDefault();
-              setStatus("success");
+              setStatus("sending");
+              const ok = await submitEnquiry(e.currentTarget, "Homepage hero form");
+              setStatus(ok ? "success" : "error");
             }}
             className="flex flex-col gap-3 dt:grid dt:grid-cols-[1.05fr_1fr_0.8fr_1.15fr_auto] dt:items-end dt:gap-3.5"
           >
+            <Honeypot />
             <label className={fieldWrapClasses}>
               <span className={labelClasses}>Journey</span>
-              <select className={selectClasses} defaultValue="Umrah Package" aria-label="Journey">
+              <select name="journey" className={selectClasses} defaultValue="Umrah Package" aria-label="Journey">
                 <option>Umrah Package</option>
                 <option>Hajj Package</option>
                 <option>Transport only</option>
@@ -45,23 +60,32 @@ export function HeroEnquiryForm() {
 
             <label className={fieldWrapClasses}>
               <span className={labelClasses}>Departure date</span>
-              <input type="text" className={inputClasses} placeholder="Select date" />
+              <input name="departure" type="text" className={inputClasses} placeholder="Select date" />
             </label>
 
             <label className={fieldWrapClasses}>
               <span className={labelClasses}>Travellers</span>
-              <input type="text" className={inputClasses} placeholder="2 adults" />
+              <input name="travellers" type="text" className={inputClasses} placeholder="2 adults" />
             </label>
 
             <label className={fieldWrapClasses}>
               <span className={labelClasses}>Phone number</span>
-              <input type="tel" className={inputClasses} placeholder="+44 121 000 0000" />
+              <PhoneField required />
             </label>
 
-            <button type="submit" className={buttonClasses({ variant: "gold", size: "md", className: "w-full dt:w-auto dt:py-3.5" })}>
-              Send Enquiry
+            <button
+              type="submit"
+              disabled={status === "sending"}
+              className={buttonClasses({ variant: "gold", size: "md", className: "w-full dt:w-auto dt:py-3.5 disabled:opacity-60" })}
+            >
+              {status === "sending" ? "Sending…" : "Send Enquiry"}
             </button>
           </form>
+          {status === "error" && (
+            <p className="mt-3 text-[13px] font-medium text-red-600">
+              Sorry, something went wrong. Please try again, or message us on WhatsApp.
+            </p>
+          )}
         </>
       )}
     </div>

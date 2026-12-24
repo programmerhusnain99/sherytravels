@@ -73,7 +73,7 @@ export default function HomePage() {
           eyebrow="Plans to Execution — One Click Away"
           headingBefore="Effortless Umrah & Hajj Planning at One Certified "
           headingAccent="Place"
-          description="Spending hours comparing flights, checking hotel distances, arranging transport, and coordinating drivers can make pilgrimage planning overwhelming. Save time and focus on what matters most. Simply share your preferred travel dates, departure city, and room requirements. Within 24 hours, our travel team will provide carefully curated, all-inclusive Umrah package options tailored to your needs."
+          description="Spending hours comparing flights, checking hotel distances, arranging transport, and coordinating drivers can make pilgrimage planning overwhelming. Save time and focus on what matters most. Simply share your preferred travel dates, departure city, and room requirements. Within 2 hours, our travel team will provide carefully curated, all-inclusive Umrah package options tailored to your needs."
           clampDescription={{ lines: 4 }}
         />
         <FaqSection />

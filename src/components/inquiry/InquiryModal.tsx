@@ -1,19 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { RotateCw } from "lucide-react";
 import { Icon } from "@/components/ui/Icon";
 import { buttonClasses } from "@/components/ui/button-styles";
+import { Honeypot } from "@/components/form/Honeypot";
+import { submitEnquiry } from "@/lib/enquiry";
 import { inputClasses, labelClasses, fieldWrapClasses } from "@/components/form/formStyles";
-
-const COUNTRIES = [
-  { flag: "🇬🇧", code: "+44" },
-  { flag: "🇸🇦", code: "+966" },
-  { flag: "🇵🇰", code: "+92" },
-  { flag: "🇮🇳", code: "+91" },
-  { flag: "🇧🇩", code: "+880" },
-  { flag: "🇺🇸", code: "+1" },
-  { flag: "🇨🇦", code: "+1" },
-];
+import { PhoneField } from "@/components/form/PhoneField";
 
 export function InquiryModal({
   isOpen,
@@ -24,7 +18,7 @@ export function InquiryModal({
 }) {
   const [mounted, setMounted] = useState(false);
   const [shown, setShown] = useState(false);
-  const [status, setStatus] = useState<"idle" | "success">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const closeRef = useRef<HTMLButtonElement>(null);
 
   // Enter/exit animation + mount lifecycle.
@@ -80,20 +74,20 @@ export function InquiryModal({
       >
         {/* Navy header */}
         <div className="relative overflow-hidden bg-navy px-6 py-7 dt:px-8">
-          <div className="absolute -right-6 -top-6 h-32 w-32 rounded-full border border-gold/30" aria-hidden />
+          <div className="pointer-events-none absolute -right-6 -top-6 h-32 w-32 rounded-full border border-gold/30" aria-hidden />
           <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/30 dt:hidden" aria-hidden />
           <div className="flex items-start justify-between gap-4">
             <div>
               <h2 className="font-serif text-[22px] font-bold text-white">Inquire Now</h2>
               <p className="mt-1 text-[13.5px] text-white/75">
-                A travel expert replies within 24 hours.
+                A travel expert replies as soon as possible (usually within 2 hours).
               </p>
             </div>
             <button
               ref={closeRef}
               onClick={onClose}
               aria-label="Close"
-              className="grid h-10 w-10 flex-none place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+              className="relative z-10 grid h-10 w-10 flex-none place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
             >
               <Icon name="close" size={20} />
             </button>
@@ -109,17 +103,27 @@ export function InquiryModal({
               </div>
               <h3 className="font-serif text-[20px] font-bold text-navy">Thank you</h3>
               <p className="mx-auto mt-2 max-w-[340px] text-[14px] text-navy/75">
-                Your inquiry has been received. A travel expert will contact you within 24 hours.
+                Your inquiry has been received. A travel expert will contact you as soon as possible (usually within 2 hours).
               </p>
+              <button
+                type="button"
+                onClick={() => setStatus("idle")}
+                className="mx-auto mt-5 inline-flex items-center gap-2 rounded-full border border-navy/15 px-4 py-2 text-[13.5px] font-medium text-navy/70 transition-colors hover:border-gold hover:text-navy"
+              >
+                <RotateCw size={15} /> Send another
+              </button>
             </div>
           ) : (
             <form
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault();
-                setStatus("success");
+                setStatus("sending");
+                const ok = await submitEnquiry(e.currentTarget, "Inquiry modal");
+                setStatus(ok ? "success" : "error");
               }}
               className="flex flex-col gap-4"
             >
+              <Honeypot />
               <div className={fieldWrapClasses}>
                 <label htmlFor="iq-name" className={labelClasses}>Your Name</label>
                 <input id="iq-name" name="name" required className={inputClasses} placeholder="Full name" />
@@ -127,14 +131,7 @@ export function InquiryModal({
 
               <div className={fieldWrapClasses}>
                 <label htmlFor="iq-phone" className={labelClasses}>Phone Number</label>
-                <div className="flex gap-2">
-                  <select aria-label="Country code" className={`${inputClasses} w-[92px] flex-none appearance-none px-2 text-center`} defaultValue="+44">
-                    {COUNTRIES.map((c, i) => (
-                      <option key={`${c.code}-${i}`} value={c.code}>{c.flag} {c.code}</option>
-                    ))}
-                  </select>
-                  <input id="iq-phone" name="phone" type="tel" required className={inputClasses} placeholder="121 000 0000" />
-                </div>
+                <PhoneField id="iq-phone" required />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
@@ -143,7 +140,7 @@ export function InquiryModal({
                   <input id="iq-dates" name="dates" className={inputClasses} placeholder="Approx. dates" />
                 </div>
                 <div className={fieldWrapClasses}>
-                  <label htmlFor="iq-persons" className={labelClasses}>Persons</label>
+                  <label htmlFor="iq-persons" className={labelClasses}>Number of Passengers</label>
                   <input id="iq-persons" name="persons" className={inputClasses} placeholder="2 adults" />
                 </div>
               </div>
@@ -153,8 +150,17 @@ export function InquiryModal({
                 <textarea id="iq-message" name="message" rows={3} className={`${inputClasses} resize-none`} placeholder="Tell us about your plans" />
               </div>
 
-              <button type="submit" className={buttonClasses({ variant: "gold", size: "lg", className: "w-full mt-1" })}>
-                Send Inquiry
+              {status === "error" && (
+                <p className="text-[13px] font-medium text-red-600">
+                  Sorry, something went wrong. Please try again, or message us on WhatsApp.
+                </p>
+              )}
+              <button
+                type="submit"
+                disabled={status === "sending"}
+                className={buttonClasses({ variant: "gold", size: "lg", className: "w-full mt-1 disabled:opacity-60" })}
+              >
+                {status === "sending" ? "Sending…" : "Send Inquiry"}
               </button>
             </form>
           )}

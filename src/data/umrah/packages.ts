@@ -157,5 +157,5 @@ export const FAQ = [
   { q: "Can I choose my own hotel or room type?", a: "Yes. Each tier offers double, triple and quad room options, and our team can tailor hotels and nights in Makkah and Madinah to your preference." },
   { q: "Do you help with the Umrah visa?", a: "Absolutely. We handle the complete visa process and guide you through every required document." },
   { q: "Is on-ground support available in Saudi Arabia?", a: "Yes — we offer 24/7 support both before departure and throughout your stay, so you're never on your own." },
-  { q: "How do I book or get a quote?", a: "Use the Inquire Now button or the contact form below with your dates and group size, and a travel expert will reply within 24 hours." },
+  { q: "How do I book or get a quote?", a: "Use the Inquire Now button or the contact form below with your dates and group size, and a travel expert will reply within 2 hours." },
 ];
