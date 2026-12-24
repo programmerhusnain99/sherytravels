@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { ChevronDown, Send, Check, RotateCw } from "lucide-react";
 import { UMRAH_FIELDS, HAJJ_FIELDS, RIDE_FIELDS, HOTEL_FIELDS } from "@/data/customPackage";
 import { Honeypot } from "@/components/form/Honeypot";
 import { PhoneField } from "@/components/form/PhoneField";
+import { CaptchaField } from "@/components/form/CaptchaField";
 import { submitEnquiry } from "@/lib/enquiry";
 
 /** Turn a field's placeholder into a safe form-field name (for the email). */
@@ -56,17 +57,8 @@ export function CustomPackageForm({
   const fields = FIELD_SETS[variant];
   const bg = theme ? CUSTOM_BG[theme] : { desktop: image ?? "", mobile: image ?? "" };
   const [sent, setSent] = useState(false);
-  const [a, setA] = useState(3);
-  const [b, setB] = useState(8);
-  const [answer, setAnswer] = useState("");
-  const [error, setError] = useState(false);
   const [sending, setSending] = useState(false);
   const [netError, setNetError] = useState(false);
-
-  useEffect(() => {
-    setA(2 + Math.floor(Math.random() * 7));
-    setB(1 + Math.floor(Math.random() * 8));
-  }, []);
 
   const heading = accent && title.includes(accent)
     ? (() => {
@@ -84,11 +76,6 @@ export function CustomPackageForm({
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const form = e.currentTarget as HTMLFormElement;
-    if (Number(answer) !== a + b) {
-      setError(true);
-      return;
-    }
-    setError(false);
     setNetError(false);
     setSending(true);
     const ok = await submitEnquiry(form, `Custom package request — ${variant}`);
@@ -133,7 +120,7 @@ export function CustomPackageForm({
                 </div>
                 <button
                   type="button"
-                  onClick={() => { setSent(false); setAnswer(""); setNetError(false); }}
+                  onClick={() => { setSent(false); setNetError(false); }}
                   className="inline-flex items-center gap-2 rounded-full border border-navy/15 px-4 py-2 text-[13.5px] font-medium text-navy/70 transition-colors hover:border-gold hover:text-navy"
                 >
                   <RotateCw size={15} /> Send another
@@ -173,32 +160,18 @@ export function CustomPackageForm({
                 </div>
 
                 {/* Special request + captcha + submit */}
-                <div className="mt-3 flex flex-col gap-3 dt:flex-row">
-                  <input name="special" type="text" placeholder="Type any special request here…" className={`${inputCls} flex-1`} />
-                  <div className="flex gap-3 dt:w-[300px]">
-                    <div className="relative flex-1">
-                      <input
-                        type="text"
-                        inputMode="numeric"
-                        value={answer}
-                        onChange={(e) => { setAnswer(e.target.value); setError(false); }}
-                        placeholder="Answer"
-                        aria-label={`What is ${a} plus ${b}?`}
-                        className={`${inputCls} pr-14 ${error ? "border-red-400" : ""}`}
-                      />
-                      <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[13px] font-bold text-navy/55">{a}+{b}</span>
-                    </div>
-                    <button
-                      type="submit"
-                      disabled={sending}
-                      aria-label="Send request"
-                      className="grid h-[46px] w-[46px] flex-none place-items-center rounded-full bg-gradient-to-br from-gold to-[#b4871a] text-navy shadow-[0_12px_26px_-10px_rgba(219,183,37,0.8)] transition-transform hover:-translate-y-0.5 disabled:opacity-60"
-                    >
-                      <Send size={18} className={sending ? "animate-pulse" : ""} />
-                    </button>
-                  </div>
+                <div className="mt-3 flex flex-col gap-3">
+                  <input name="special" type="text" placeholder="Type any special request here…" className={inputCls} />
+                  <CaptchaField />
+                  <button
+                    type="submit"
+                    disabled={sending}
+                    className="inline-flex h-[48px] items-center justify-center gap-2 rounded-lg bg-gradient-to-br from-gold to-[#b4871a] px-6 font-semibold text-navy shadow-[0_12px_26px_-10px_rgba(219,183,37,0.8)] transition-transform hover:-translate-y-0.5 disabled:opacity-60 disabled:hover:translate-y-0"
+                  >
+                    <Send size={18} className={sending ? "animate-pulse" : ""} />
+                    {sending ? "Sending…" : "Send Request"}
+                  </button>
                 </div>
-                {error && <p className="mt-2 text-[12.5px] font-medium text-red-500">Please answer the question correctly.</p>}
                 {netError && <p className="mt-2 text-[12.5px] font-medium text-red-500">Sorry, something went wrong. Please try again, or message us on WhatsApp.</p>}
               </form>
             )}
