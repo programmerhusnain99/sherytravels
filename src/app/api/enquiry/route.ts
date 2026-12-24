@@ -91,12 +91,9 @@ export async function POST(req: NextRequest): Promise<Response> {
     return Response.json({ ok: false, error: "Empty submission" }, { status: 400 });
   }
 
-  const to = process.env.ENQUIRY_TO || (process.env.NODE_ENV !== "production" ? "dev@example.test" : undefined);
-  const from = process.env.ENQUIRY_FROM || "no-reply@sherytravels.co.uk";
-  if (!to) {
-    console.error("[enquiry] ENQUIRY_TO is not configured");
-    return Response.json({ ok: false, error: "Server not configured" }, { status: 500 });
-  }
+  // Real cPanel mailboxes; overridable via env vars if they ever change.
+  const to = process.env.ENQUIRY_TO || "info@sherytravels.co.uk";
+  const from = process.env.ENQUIRY_FROM || "noreply@sherytravels.co.uk";
 
   const replyTo = entries.find(([k]) => k === "email")?.[1];
 
