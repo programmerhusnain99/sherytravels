@@ -128,7 +128,7 @@ export function CustomPackageForm({
                 </div>
                 <div>
                   <div className="font-serif text-[20px] font-bold text-navy">Request received</div>
-                  <p className="mt-1 text-[14px] text-navy/70">A travel expert will contact you within 2 hours with a tailored quote.</p>
+                  <p className="mt-1 text-[14px] text-navy/70">A travel expert will contact you as soon as possible (usually within 2 hours) with a tailored quote.</p>
                 </div>
                 <button
                   type="button"

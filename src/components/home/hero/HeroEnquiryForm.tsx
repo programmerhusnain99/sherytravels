@@ -21,7 +21,7 @@ export function HeroEnquiryForm() {
           </div>
           <div>
             <div className="font-serif text-[18px] font-bold text-navy">Enquiry sent</div>
-            <div className="text-[13.5px] text-navy/75">A travel expert will reply within 2 hours.</div>
+            <div className="text-[13.5px] text-navy/75">A travel expert will reply as soon as possible (usually within 2 hours).</div>
           </div>
           <button
             type="button"
@@ -36,7 +36,7 @@ export function HeroEnquiryForm() {
         <>
           <div className="mb-4 flex flex-col gap-1 dt:flex-row dt:items-baseline dt:justify-between">
             <div className="font-serif text-[18px] font-bold text-navy dt:text-[19px]">Plan your journey</div>
-            <div className="text-[13px] text-navy/80">A travel expert replies within 2 hours</div>
+            <div className="text-[13px] text-navy/80">A travel expert replies as soon as possible (usually within 2 hours)</div>
           </div>
           <form
             onSubmit={async (e) => {
