@@ -7,16 +7,7 @@ import { buttonClasses } from "@/components/ui/button-styles";
 import { Honeypot } from "@/components/form/Honeypot";
 import { submitEnquiry } from "@/lib/enquiry";
 import { inputClasses, labelClasses, fieldWrapClasses } from "@/components/form/formStyles";
-
-const COUNTRIES = [
-  { flag: "🇬🇧", code: "+44" },
-  { flag: "🇸🇦", code: "+966" },
-  { flag: "🇵🇰", code: "+92" },
-  { flag: "🇮🇳", code: "+91" },
-  { flag: "🇧🇩", code: "+880" },
-  { flag: "🇺🇸", code: "+1" },
-  { flag: "🇨🇦", code: "+1" },
-];
+import { PhoneField } from "@/components/form/PhoneField";
 
 export function InquiryModal({
   isOpen,
@@ -83,7 +74,7 @@ export function InquiryModal({
       >
         {/* Navy header */}
         <div className="relative overflow-hidden bg-navy px-6 py-7 dt:px-8">
-          <div className="absolute -right-6 -top-6 h-32 w-32 rounded-full border border-gold/30" aria-hidden />
+          <div className="pointer-events-none absolute -right-6 -top-6 h-32 w-32 rounded-full border border-gold/30" aria-hidden />
           <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/30 dt:hidden" aria-hidden />
           <div className="flex items-start justify-between gap-4">
             <div>
@@ -96,7 +87,7 @@ export function InquiryModal({
               ref={closeRef}
               onClick={onClose}
               aria-label="Close"
-              className="grid h-10 w-10 flex-none place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+              className="relative z-10 grid h-10 w-10 flex-none place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
             >
               <Icon name="close" size={20} />
             </button>
@@ -140,14 +131,7 @@ export function InquiryModal({
 
               <div className={fieldWrapClasses}>
                 <label htmlFor="iq-phone" className={labelClasses}>Phone Number</label>
-                <div className="flex gap-2">
-                  <select name="code" aria-label="Country code" className={`${inputClasses} w-[92px] flex-none appearance-none px-2 text-center`} defaultValue="+44">
-                    {COUNTRIES.map((c, i) => (
-                      <option key={`${c.code}-${i}`} value={c.code}>{c.flag} {c.code}</option>
-                    ))}
-                  </select>
-                  <input id="iq-phone" name="phone" type="tel" required className={inputClasses} placeholder="121 000 0000" />
-                </div>
+                <PhoneField id="iq-phone" required />
               </div>
 
               <div className="grid grid-cols-2 gap-4">

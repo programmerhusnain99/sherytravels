@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ChevronDown, Send, Check, RotateCw } from "lucide-react";
 import { UMRAH_FIELDS, HAJJ_FIELDS, RIDE_FIELDS, HOTEL_FIELDS } from "@/data/customPackage";
 import { Honeypot } from "@/components/form/Honeypot";
+import { PhoneField } from "@/components/form/PhoneField";
 import { submitEnquiry } from "@/lib/enquiry";
 
 /** Turn a field's placeholder into a safe form-field name (for the email). */
@@ -143,7 +144,7 @@ export function CustomPackageForm({
                 <Honeypot />
                 <div className="flex flex-wrap gap-3">
                   {fields.map((f) => (
-                    <div key={f.placeholder} className="relative min-w-[150px] flex-1 basis-[30%]">
+                    <div key={f.placeholder} className={`relative min-w-[150px] flex-1 ${f.kind === "tel" ? "basis-full" : "basis-[30%]"}`}>
                       {f.kind === "select" ? (
                         <>
                           <select name={fieldName(f.placeholder)} defaultValue="" className={`${inputCls} appearance-none pr-10`} aria-label={f.placeholder}>
@@ -152,6 +153,8 @@ export function CustomPackageForm({
                           </select>
                           <ChevronDown size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-navy/40" aria-hidden />
                         </>
+                      ) : f.kind === "tel" ? (
+                        <PhoneField baseClass={inputCls} placeholder={f.placeholder} />
                       ) : (
                         <>
                           <input

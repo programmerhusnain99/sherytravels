@@ -5,6 +5,7 @@ import { RotateCw } from "lucide-react";
 import { Icon } from "@/components/ui/Icon";
 import { buttonClasses } from "@/components/ui/button-styles";
 import { Honeypot } from "@/components/form/Honeypot";
+import { PhoneField } from "@/components/form/PhoneField";
 import { submitEnquiry } from "@/lib/enquiry";
 import { inputClasses, selectClasses, labelClasses, fieldWrapClasses } from "@/components/form/formStyles";
 
@@ -63,7 +64,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
         </div>
         <div className={fieldWrapClasses}>
           <label htmlFor="cf-phone" className={labelClasses}>Phone</label>
-          <input id="cf-phone" name="phone" type="tel" required className={inputClasses} placeholder="+44 121 000 0000" />
+          <PhoneField id="cf-phone" required />
         </div>
       </div>
 

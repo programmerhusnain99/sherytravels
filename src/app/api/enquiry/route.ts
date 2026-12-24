@@ -97,15 +97,21 @@ export async function POST(req: NextRequest): Promise<Response> {
 
   const replyTo = entries.find(([k]) => k === "email")?.[1];
 
+  // Merge the selected country code into the phone number for one tidy line.
+  const codeVal = entries.find(([k]) => k === "code")?.[1];
+  const rows = entries
+    .filter(([k]) => k !== "code")
+    .map(([k, v]) => (k === "phone" && codeVal ? (["phone", `${codeVal} ${v}`] as const) : ([k, v] as const)));
+
   const textBody =
     `New enquiry from the ${source}.\n\n` +
-    entries.map(([k, v]) => `${label(k)}: ${v}`).join("\n") +
+    rows.map(([k, v]) => `${label(k)}: ${v}`).join("\n") +
     `\n\n— Sent from sherytravels.co.uk`;
 
   const htmlBody =
     `<h2 style="font-family:Arial,sans-serif;color:#1a3e6e">New enquiry — ${esc(source)}</h2>` +
     `<table style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">` +
-    entries
+    rows
       .map(
         ([k, v]) =>
           `<tr><td style="padding:4px 14px 4px 0;color:#555;vertical-align:top"><strong>${esc(
