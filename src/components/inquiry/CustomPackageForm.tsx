@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ChevronDown, Send, Check } from "lucide-react";
+import { ChevronDown, Send, Check, RotateCw } from "lucide-react";
 import { UMRAH_FIELDS, HAJJ_FIELDS, RIDE_FIELDS, HOTEL_FIELDS } from "@/data/customPackage";
 import { Honeypot } from "@/components/form/Honeypot";
 import { submitEnquiry } from "@/lib/enquiry";
@@ -128,8 +128,15 @@ export function CustomPackageForm({
                 </div>
                 <div>
                   <div className="font-serif text-[20px] font-bold text-navy">Request received</div>
-                  <p className="mt-1 text-[14px] text-navy/70">A travel expert will contact you within 24 hours with a tailored quote.</p>
+                  <p className="mt-1 text-[14px] text-navy/70">A travel expert will contact you within 2 hours with a tailored quote.</p>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => { setSent(false); setAnswer(""); setNetError(false); }}
+                  className="inline-flex items-center gap-2 rounded-full border border-navy/15 px-4 py-2 text-[13.5px] font-medium text-navy/70 transition-colors hover:border-gold hover:text-navy"
+                >
+                  <RotateCw size={15} /> Send another
+                </button>
               </div>
             ) : (
               <form onSubmit={onSubmit} noValidate>

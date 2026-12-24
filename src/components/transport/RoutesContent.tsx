@@ -18,7 +18,7 @@ import { ROUND_TRIPS, INTERCITY, LOCAL, ADDITIONAL } from "@/data/transport/rout
 const PATH = "/umrah-transport/routes/";
 
 const FAQ = [
-  { q: "How do I get a quote for my route?", a: "Share your pickup, destination, dates and group size through our form or on WhatsApp, and a travel expert replies within 24 hours with the right vehicle for your trip." },
+  { q: "How do I get a quote for my route?", a: "Share your pickup, destination, dates and group size through our form or on WhatsApp, and a travel expert replies within 2 hours with the right vehicle for your trip." },
   { q: "How do I book and pay?", a: "You can book through our website, a direct call, or on WhatsApp. Our team confirms your booking and driver details promptly, and arranges payment with you at booking." },
   { q: "Can I customize a round-trip package?", a: "Yes. Any round trip can include Ziyarat tours, extra hotel transfers, shopping visits and sightseeing stops. Tell us your itinerary and we will arrange it end to end." },
   { q: "Do you provide transport for large groups?", a: "Absolutely — from sedans and family vans to the Toyota Hiace, Coaster and a 50-seat King Long bus. Vehicle choice depends on passenger numbers, luggage and the route." },
@@ -201,7 +201,7 @@ export function RoutesContent({
         eyebrow="Get in touch with us"
         headingBefore="Plan Your "
         headingAccent="Route"
-        description="Tell us your pickup, destination, dates and group size — a travel expert replies within 24 hours with the right vehicle for your journey."
+        description="Tell us your pickup, destination, dates and group size — a travel expert replies within 2 hours with the right vehicle for your journey."
       />
 
       {/* FAQ */}

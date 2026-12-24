@@ -201,7 +201,7 @@ export function FleetsContent({
         eyebrow="Get in touch with us"
         headingBefore="Reserve Your "
         headingAccent="Ride"
-        description="Tell us your route, dates, and group size — a travel expert replies within 24 hours with the right vehicle for your journey."
+        description="Tell us your route, dates, and group size — a travel expert replies within 2 hours with the right vehicle for your journey."
       />
 
       {/* FAQ */}

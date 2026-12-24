@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { RotateCw } from "lucide-react";
 import { Icon } from "@/components/ui/Icon";
 import { buttonClasses } from "@/components/ui/button-styles";
 import { Honeypot } from "@/components/form/Honeypot";
@@ -88,7 +89,7 @@ export function InquiryModal({
             <div>
               <h2 className="font-serif text-[22px] font-bold text-white">Inquire Now</h2>
               <p className="mt-1 text-[13.5px] text-white/75">
-                A travel expert replies within 24 hours.
+                A travel expert replies within 2 hours.
               </p>
             </div>
             <button
@@ -111,8 +112,15 @@ export function InquiryModal({
               </div>
               <h3 className="font-serif text-[20px] font-bold text-navy">Thank you</h3>
               <p className="mx-auto mt-2 max-w-[340px] text-[14px] text-navy/75">
-                Your inquiry has been received. A travel expert will contact you within 24 hours.
+                Your inquiry has been received. A travel expert will contact you within 2 hours.
               </p>
+              <button
+                type="button"
+                onClick={() => setStatus("idle")}
+                className="mx-auto mt-5 inline-flex items-center gap-2 rounded-full border border-navy/15 px-4 py-2 text-[13.5px] font-medium text-navy/70 transition-colors hover:border-gold hover:text-navy"
+              >
+                <RotateCw size={15} /> Send another
+              </button>
             </div>
           ) : (
             <form

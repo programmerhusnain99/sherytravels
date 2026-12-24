@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { RotateCw } from "lucide-react";
 import { Icon } from "@/components/ui/Icon";
 import { buttonClasses } from "@/components/ui/button-styles";
 import { Honeypot } from "@/components/form/Honeypot";
@@ -20,14 +21,22 @@ export function HeroEnquiryForm() {
           </div>
           <div>
             <div className="font-serif text-[18px] font-bold text-navy">Enquiry sent</div>
-            <div className="text-[13.5px] text-navy/75">A travel expert will reply within 24 hours.</div>
+            <div className="text-[13.5px] text-navy/75">A travel expert will reply within 2 hours.</div>
           </div>
+          <button
+            type="button"
+            onClick={() => setStatus("idle")}
+            aria-label="Send another enquiry"
+            className="ml-auto grid h-10 w-10 flex-none place-items-center rounded-full border border-navy/15 text-navy/70 transition-colors hover:border-gold hover:text-navy"
+          >
+            <RotateCw size={17} />
+          </button>
         </div>
       ) : (
         <>
           <div className="mb-4 flex flex-col gap-1 dt:flex-row dt:items-baseline dt:justify-between">
             <div className="font-serif text-[18px] font-bold text-navy dt:text-[19px]">Plan your journey</div>
-            <div className="text-[13px] text-navy/80">A travel expert replies within 24 hours</div>
+            <div className="text-[13px] text-navy/80">A travel expert replies within 2 hours</div>
           </div>
           <form
             onSubmit={async (e) => {

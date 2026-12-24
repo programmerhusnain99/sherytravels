@@ -248,7 +248,7 @@ export function ZiaratContent({
         eyebrow="Get in touch with us"
         headingBefore="Plan Your Ziarat "
         headingAccent="Journey"
-        description="Tell us your preferred cities, dates, and group size — a travel expert replies within 24 hours with a tailored Ziarat plan."
+        description="Tell us your preferred cities, dates, and group size — a travel expert replies within 2 hours with a tailored Ziarat plan."
       />
 
       {/* FAQ */}
