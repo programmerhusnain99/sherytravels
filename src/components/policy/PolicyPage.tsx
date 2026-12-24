@@ -155,13 +155,13 @@ export function PolicyPage({ data }: { data: PolicyPageData }) {
                     <Mail size={18} className="flex-none text-gold" />
                     <span className="text-[14.5px] text-white">{CONTACT_EMAIL}</span>
                   </a>
-                  <a href="tel:+16674391263" className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3 transition-colors hover:border-gold/50">
+                  <a href="tel:+441215297739" className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3 transition-colors hover:border-gold/50">
                     <Phone size={18} className="flex-none text-gold" />
-                    <span className="text-[14.5px] text-white">+1 667-439-1263</span>
+                    <span className="text-[14.5px] text-white">+44 121 529 7739</span>
                   </a>
                   <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3 sm:col-span-2">
                     <MapPin size={18} className="flex-none text-gold" />
-                    <span className="text-[14.5px] text-white/85">419 East Cherry Hill Road, Reisterstown, MD 21136, USA</span>
+                    <span className="text-[14.5px] text-white/85">226 Warwick Road, Sparkhill, Birmingham, B11 2NB, United Kingdom</span>
                   </div>
                 </div>
               </section>

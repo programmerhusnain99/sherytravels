@@ -60,7 +60,7 @@ export function HeroEnquiryForm() {
 
             <label className={fieldWrapClasses}>
               <span className={labelClasses}>Phone number</span>
-              <input name="phone" type="tel" required className={inputClasses} placeholder="+1 667 000 0000" />
+              <input name="phone" type="tel" required className={inputClasses} placeholder="+44 121 000 0000" />
             </label>
 
             <button
