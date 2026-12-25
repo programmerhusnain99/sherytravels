@@ -39,6 +39,7 @@ export const MENU: MenuItem[] = [
       { label: "5-Star Umrah", href: "/umrah-packages/5-star/" },
       { label: "Ramadan Umrah", href: "/umrah-packages/ramadan/" },
       { label: "December Umrah", href: "/umrah-packages/december/" },
+      { label: "January Umrah", href: "/umrah-packages/january/" },
     ],
   },
   {
@@ -99,6 +100,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "5-Star Umrah", href: "/umrah-packages/5-star/" },
       { label: "Ramadan Umrah", href: "/umrah-packages/ramadan/" },
       { label: "December Umrah", href: "/umrah-packages/december/" },
+      { label: "January Umrah", href: "/umrah-packages/january/" },
     ],
   },
   {
