@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { LucideIcon } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
@@ -28,6 +29,17 @@ export interface PackageFaq {
   q: string;
   a: string;
 }
+export interface PackageWhyCard {
+  Icon: LucideIcon;
+  title: string;
+  body: string;
+}
+/** A section heading block — the last word of `heading` renders as the gold accent. */
+export interface PackageSectionHead {
+  eyebrow?: string;
+  heading: string;
+  description?: string;
+}
 export interface PackageLandingData {
   path: string;
   title: string;
@@ -37,15 +49,37 @@ export interface PackageLandingData {
   /** Folder key under public/images/umrah/pages/<imageKey>/ for owner photos. */
   imageKey: string;
   h1: string;
-  heroIntro: string[];
   packagesHeading?: string;
   tiers: PackageTier[];
-  highlightHeading: string;
-  highlightIntro: string[];
-  highlights: PackageHighlight[];
-  planHeading: string;
-  planParagraphs: string[];
-  faq: PackageFaq[];
+
+  /* Legacy content fields — superseded by the per-season fields below and no
+     longer read by this template. Kept optional so existing data (Ramadan)
+     still type-checks. */
+  heroIntro?: string[];
+  highlightHeading?: string;
+  highlightIntro?: string[];
+  highlights?: PackageHighlight[];
+  planHeading?: string;
+  planParagraphs?: string[];
+  faq?: PackageFaq[];
+
+  /* ── Optional per-season content. When set, the shared template renders this
+     page's own copy in place of the shared defaults. Pages that omit these
+     (e.g. Ramadan) keep the shared lower-half copy unchanged. ── */
+  /** Paragraph(s) shown under the H1 in the hero (replaces the shared blurb). */
+  heroParagraphs?: string[];
+  /** "Customise your package" banner copy. `accent` must be a word within `title`. */
+  custom?: { title: string; accent?: string; description: string };
+  /** "Why Shery Travels" dark section with four icon cards. */
+  why?: PackageSectionHead & { cards: PackageWhyCard[] };
+  /** "Explore more" showcase heading + intro. */
+  explore?: PackageSectionHead;
+  /** Numbered "highlights" editorial section. */
+  highlightsSection?: PackageSectionHead & { items: PackageHighlight[] };
+  /** Closing enquiry CTA copy. */
+  cta?: PackageSectionHead;
+  /** FAQ intro + items for this page. */
+  faqContent?: { intro?: string; items: PackageFaq[] };
 }
 
 /** Splits a heading so the last word renders as the gold accent. */
@@ -53,6 +87,12 @@ function splitHeading(text: string): { before: string; accent: string } {
   const words = text.trim().split(/\s+/);
   const accent = words.pop() ?? "";
   return { before: words.length ? words.join(" ") + " " : "", accent };
+}
+
+/** Maps a PackageSectionHead into the eyebrow/headingBefore/headingAccent/description props the section components expect. */
+function sectionHead(s: PackageSectionHead) {
+  const { before, accent } = splitHeading(s.heading);
+  return { eyebrow: s.eyebrow, headingBefore: before, headingAccent: accent, description: s.description };
 }
 
 const DEFAULT_TRAIL = [
@@ -122,7 +162,13 @@ export function PackageLandingPage({
           </div>
           <div className="order-3 max-w-[680px] text-center dt:max-w-[960px]">
             <ClampScroll lines={3} className="text-[15.5px] leading-[1.7] text-navy/80 dt:text-[16.5px]">
-              <p className="font-light text-pretty">{HERO_DESCRIPTION}</p>
+              {data.heroParagraphs?.length ? (
+                data.heroParagraphs.map((p, i) => (
+                  <p key={i} className={`${i ? "mt-3 " : ""}font-light text-pretty`}>{p}</p>
+                ))
+              ) : (
+                <p className="font-light text-pretty">{HERO_DESCRIPTION}</p>
+              )}
             </ClampScroll>
           </div>
           <div className="order-4 w-full"><HeroEnquiryForm /></div>
@@ -151,17 +197,31 @@ export function PackageLandingPage({
       </Section>
 
       {/* Custom package → Why choose us → Explore more → Spiritual highlights → enquiry form → FAQ
-          (identical to the tier pages). */}
+          (identical to the tier pages). Each block uses this page's own copy when
+          provided, otherwise the shared defaults. */}
       <UmrahPackagesCommon
         highlightImage={img.highlight ?? img.hero}
         exploreImages={img.explore}
-        cta={{
-          eyebrow: "Plan your Umrah",
-          headingBefore: `Ready to Begin Your ${data.crumb} Umrah `,
-          headingAccent: "Journey?",
-          description:
-            "Share your dates and group size and our team will put together a tailored plan — visa, flights, hotels and transport included.",
-        }}
+        custom={data.custom}
+        why={data.why ? { ...sectionHead(data.why), cards: data.why.cards } : undefined}
+        explore={data.explore ? sectionHead(data.explore) : undefined}
+        highlights={
+          data.highlightsSection
+            ? { ...sectionHead(data.highlightsSection), items: data.highlightsSection.items }
+            : undefined
+        }
+        faq={data.faqContent}
+        cta={
+          data.cta
+            ? sectionHead(data.cta)
+            : {
+                eyebrow: "Plan your Umrah",
+                headingBefore: `Ready to Begin Your ${data.crumb} Umrah `,
+                headingAccent: "Journey?",
+                description:
+                  "Share your dates and group size and our team will put together a tailored plan — visa, flights, hotels and transport included.",
+              }
+        }
       />
     </PageShell>
   );

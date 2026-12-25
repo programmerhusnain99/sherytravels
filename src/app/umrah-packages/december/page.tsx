@@ -2,7 +2,6 @@ import { pageMetadata } from "@/lib/seo";
 import { PackageLandingPage } from "@/components/sections/PackageLandingPage";
 import { PAGE_DATA } from "@/data/packages/december";
 
-/** Same content as the legacy /umrah/usa-packages/december/ page, served at the new route. */
 const data = { ...PAGE_DATA, path: "/umrah-packages/december/" };
 
 const TRAIL = [
