@@ -11,65 +11,7 @@ export const PAGE_DATA: PackageLandingData = {
   "heroIntro": [
     "Experience the beauty of Umrah during Ramadan, the most sacred month when acts of kindness are rewarded abundantly. At Shery Travels, we understand the spiritual significance of this journey for U.S. Muslims. Our specially designed Ramadan Umrah packages combine ease, devotion, and serenity, allowing you to focus on your prayers and reflection."
   ],
-  "tiers": [
-    {
-      "star": "3 Star",
-      "nights": "7 Nights",
-      "split": "4 In Makkah & 3 In Madina",
-      "rooms": [
-        {
-          "room": "Double Room",
-          "price": "£2,750"
-        },
-        {
-          "room": "Triple Room",
-          "price": "£2,540"
-        },
-        {
-          "room": "Quad Room",
-          "price": "£2,320"
-        }
-      ]
-    },
-    {
-      "star": "4 Star",
-      "nights": "10 Nights",
-      "split": "5 In Makkah & 5 In Madina",
-      "rooms": [
-        {
-          "room": "Double Room",
-          "price": "£3,490"
-        },
-        {
-          "room": "Triple Room",
-          "price": "£3,270"
-        },
-        {
-          "room": "Quad Room",
-          "price": "£3,040"
-        }
-      ]
-    },
-    {
-      "star": "5 Star",
-      "nights": "6 Nights",
-      "split": "3 In Makkah & 3 In Madina",
-      "rooms": [
-        {
-          "room": "Double Room",
-          "price": "£4,290"
-        },
-        {
-          "room": "Triple Room",
-          "price": "£3,970"
-        },
-        {
-          "room": "Quad Room",
-          "price": "£3,750"
-        }
-      ]
-    }
-  ],
+  "monthKey": "ramadan",
   "highlightHeading": "Why Ramadan Is Spiritually Special for Umrah",
   "highlightIntro": [],
   "highlights": [

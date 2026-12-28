@@ -39,7 +39,7 @@ export const UMRAH_CONTENT: Record<"index" | "3-star" | "4-star" | "5-star", Umr
       headingBefore: "Choose Your Umrah ",
       headingAccent: "Packages",
       description:
-        "A smart decision can save you money and make your trip unforgettable. Choose affordability without compromising luxury across our wide range of Umrah packages. Whether you choose the most economical option — a 3-star, 7-day stay in a quad room — or a 4-star or 5-star fortnight stay, the comfort level will match your expectations.",
+        "A smart decision can save you money and make your trip unforgettable. Choose affordability without compromising luxury across our 3, 4 and 5-Star packages — with 7, 10 and 14-night stays for December, January and Ramadan, the comfort level will match your expectations.",
     },
     custom: {
       title: "Unbeatable Access to the Haram — Customize Your Visit",
@@ -116,7 +116,7 @@ export const UMRAH_CONTENT: Record<"index" | "3-star" | "4-star" | "5-star", Umr
       eyebrow: "Explore our deals",
       headingBefore: "Pick Your Perfect 3-Star Umrah Package UK in ",
       headingAccent: "Minutes",
-      description: "Choose from 7 nights in double, triple or quad rooms — for individuals, couples and families.",
+      description: "Choose 7, 10 or 14-night stays across December, January and Ramadan — for individuals, couples and families.",
     },
     custom: {
       title: "Customise Your Umrah for Total Peace of Mind",
@@ -191,7 +191,7 @@ export const UMRAH_CONTENT: Record<"index" | "3-star" | "4-star" | "5-star", Umr
       headingBefore: "Compare and Select Your Ideal 4-Star Umrah ",
       headingAccent: "Package",
       description:
-        "Prices should not stand between you and a sacred Umrah journey. Our 4-Star Umrah packages 2027 offer the premium comfort you expect: 10 nights (5 in Makkah, 5 in Madinah) with free visa documentation and transport, from £695. Compare and choose the package that suits you best.",
+        "Prices should not stand between you and a sacred Umrah journey. Our 4-Star Umrah packages offer the premium comfort you expect — 7, 10 or 14-night stays across December, January and Ramadan, with visa documentation and transport included. Compare and choose the package that suits you best.",
     },
     custom: {
       title: "Build a Custom 4-Star Umrah Package From UK",
@@ -268,7 +268,7 @@ export const UMRAH_CONTENT: Record<"index" | "3-star" | "4-star" | "5-star", Umr
       headingBefore: "Select the Best Suitable 5-Star Umrah ",
       headingAccent: "Package",
       description:
-        "Our prestigious curated options include quad, triple and double room sharing with a seven-day stay at the nearest hotels. Once you book with Shery Travels, we keep you informed with regular updates right up to your departure. Enjoy extra care for disabled and elderly individuals with advanced, customised booking options.",
+        "Our prestigious curated options include 7, 10 and 14-night stays at the nearest hotels across December, January and Ramadan. Once you book with Shery Travels, we keep you informed with regular updates right up to your departure. Enjoy extra care for disabled and elderly individuals with advanced, customised booking options.",
     },
     custom: {
       title: "Design Your Own Perfect Umrah",

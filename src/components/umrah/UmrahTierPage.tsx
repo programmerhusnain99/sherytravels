@@ -13,6 +13,7 @@ import { breadcrumbSchema } from "@/lib/seo";
 import { type UmrahTier } from "@/data/umrah/packages";
 import { UMRAH_CONTENT } from "@/data/umrah/content";
 import type { PackageCard } from "@/data/home/packageCards";
+import { offersByStar, offerCard, type StarCount } from "@/data/packages/offers";
 import { pageImages } from "@/lib/umrahImages";
 import { UmrahPackagesCommon } from "./UmrahPackagesCommon";
 
@@ -24,18 +25,15 @@ export function UmrahTierPage({ tier }: { tier: UmrahTier }) {
   const img = pageImages(tier.slug);
   const content = UMRAH_CONTENT[tier.slug];
   const heroHead = content.heroHead ?? { before: tier.heroHeadBefore, accent: tier.heroHeadAccent };
-  // One card per owner-provided image (loops over ALL of them). Room type and
-  // price cycle through this tier's room list, so adding an image adds a card.
-  const pool: PackageCard[] = img.cards.map((image, i) => {
-    const r = tier.rooms[i % tier.rooms.length];
-    return {
-      title: `${tier.star} · ${r.room}`,
-      image,
-      highlights: [tier.nights, tier.split, "Visa & Transport included"],
-      price: r.price,
-      href: path,
-    };
-  });
+  // This tier's packages across every month (December, January, Ramadan), each
+  // carrying its coloured month pill and linking to that month's page.
+  const starOffers = offersByStar(tier.stars as StarCount);
+  const pool: PackageCard[] = starOffers.map((o, i) =>
+    offerCard(o, img.cards[i % img.cards.length] ?? img.hero, {
+      href: `/umrah-packages/${o.month}/`,
+      withMonth: true,
+    }),
+  );
 
   return (
     <PageShell active="/umrah-packages/" cta={false}>
@@ -87,9 +85,9 @@ export function UmrahTierPage({ tier }: { tier: UmrahTier }) {
             {content.packages.description && (
               <p className="mx-auto mt-4 text-[15.5px] font-light leading-[1.7] text-navy/80 dt:text-[16.5px]">{content.packages.description}</p>
             )}
-            <p className="mt-3 text-[14.5px] text-navy/70">{tier.nights} · {tier.split}</p>
+            <p className="mt-3 text-[14.5px] text-navy/70">December · January · Ramadan departures · 7, 10 &amp; 14-night stays</p>
           </div>
-          <PackageGrid cards={pool} initial={3} step={3} />
+          <PackageGrid cards={pool} initial={6} step={3} />
         </Container>
       </Section>
 

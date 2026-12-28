@@ -14,6 +14,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/seo";
 import { type PackageCard } from "@/data/home/packageCards";
 import { pageImages } from "@/lib/umrahImages";
+import type { MonthKey } from "@/data/packages/months";
+import { offersByMonth, offerCard, STAR_SLUG } from "@/data/packages/offers";
 
 export interface PackageTier {
   star: string; // e.g. "3 Star"
@@ -50,7 +52,9 @@ export interface PackageLandingData {
   imageKey: string;
   h1: string;
   packagesHeading?: string;
-  tiers: PackageTier[];
+  /** Seasonal month key — package cards are built from the central offers list. */
+  monthKey?: MonthKey;
+  tiers?: PackageTier[];
 
   /* Legacy content fields — superseded by the per-season fields below and no
      longer read by this template. Kept optional so existing data (Ramadan)
@@ -121,28 +125,16 @@ export function PackageLandingPage({
 
   const img = pageImages(data.imageKey);
 
-  // One card per owner-provided image (loops over ALL). Room type/price cycle
-  // through the tiers, so adding an image adds a card.
-  const roomList = data.tiers.flatMap((tier) => tier.rooms.map((r) => ({ tier, r })));
-  const gridCards: PackageCard[] =
-    img.cards.length && roomList.length
-      ? img.cards.map((image, i) => {
-          const { tier, r } = roomList[i % roomList.length];
-          return {
-            title: `${tier.star} · ${r.room}`,
-            image,
-            highlights: [tier.nights, tier.split, "Visa & Transport included"],
-            price: r.price,
-            href: data.path,
-          };
-        })
-      : roomList.map(({ tier, r }) => ({
-          title: `${tier.star} · ${r.room}`,
-          image: img.hero,
-          highlights: [tier.nights, tier.split, "Visa & Transport included"],
-          price: r.price,
-          href: data.path,
-        }));
+  // Seasonal package cards come from the central offers list (this month's
+  // 3/4/5-star × duration deals). Each links to the matching tier page. No
+  // month pill here — the whole page is already this one month.
+  const monthOffers = data.monthKey ? offersByMonth(data.monthKey) : [];
+  const gridCards: PackageCard[] = monthOffers.map((o, i) =>
+    offerCard(o, img.cards[i % img.cards.length] ?? img.hero, {
+      href: `/umrah-packages/${STAR_SLUG[o.star]}/`,
+      withMonth: false,
+    }),
+  );
 
   return (
     <PageShell active="/umrah-packages/" cta={false}>
