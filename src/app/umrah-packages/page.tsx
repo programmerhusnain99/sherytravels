@@ -14,6 +14,7 @@ import { UmrahPackagesCommon } from "@/components/umrah/UmrahPackagesCommon";
 import { ClampScroll } from "@/components/ui/ClampScroll";
 import { TIERS } from "@/data/umrah/packages";
 import { UMRAH_CONTENT } from "@/data/umrah/content";
+import { offersByStar, offerCard, type StarCount } from "@/data/packages/offers";
 import { pageImages } from "@/lib/umrahImages";
 
 const PATH = "/umrah-packages/";
@@ -88,7 +89,7 @@ export default function UmrahPackagesPage() {
                       ))}
                     </div>
                     <h3 className="font-serif text-[22px] font-bold text-navy dt:text-[26px]">{tier.star} Umrah Package</h3>
-                    <p className="mt-1 text-[14px] text-navy/70">{tier.nights} · {tier.split}</p>
+                    <p className="mt-1 text-[14px] text-navy/70">December · January · Ramadan · 7, 10 &amp; 14-night stays</p>
                   </div>
                   <Link
                     href={`${PATH}${tier.slug}/`}
@@ -99,13 +100,12 @@ export default function UmrahPackagesPage() {
                   </Link>
                 </div>
                 <PackageRow
-                  cards={tier.rooms.map((r, ri) => ({
-                    title: `${tier.star} · ${r.room}`,
-                    image: img.cards[ti * 3 + ri] ?? r.image,
-                    highlights: [tier.nights, tier.split, "Visa & Transport included"],
-                    price: r.price,
-                    href: `${PATH}${tier.slug}/`,
-                  }))}
+                  cards={offersByStar(tier.stars as StarCount).map((o, oi) =>
+                    offerCard(o, img.cards[(ti * 9 + oi) % img.cards.length] ?? img.hero, {
+                      href: `${PATH}${o.month}/`,
+                      withMonth: true,
+                    }),
+                  )}
                 />
               </div>
             ))}

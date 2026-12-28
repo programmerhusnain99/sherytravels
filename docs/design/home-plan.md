@@ -16,6 +16,7 @@ Approved plan for building the homepage (`/`). Source design analysis:
 ## Architecture
 
 ### Shell (site-wide, built once)
+
 | Component | Type | Notes |
 |---|---|---|
 | `Header` (utility strip + logo row + nav) | [S] | tel: links, nav links |

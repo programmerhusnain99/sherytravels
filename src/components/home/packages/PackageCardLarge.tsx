@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PACKAGE_FEATURES, type PackageCard as TPackageCard } from "@/data/home/packageCards";
 import { Skyline } from "./Skyline";
+import { MonthTag } from "./MonthTag";
 
 /** Corner-bracket frame marks, drawn in the foreground over the card. */
 function Corners() {
@@ -45,11 +46,14 @@ export function PackageCardLarge({ pkg }: { pkg: TPackageCard }) {
 
       {/* Body */}
       <div className="relative flex flex-1 flex-col p-4 dt:p-5">
-        <h3 className="font-serif text-[18px] font-bold leading-tight text-navy dt:text-[19px]">
-          <Link href={pkg.href} className="transition-colors hover:text-gold">
-            {pkg.title}
-          </Link>
-        </h3>
+        <div className="flex items-start justify-between gap-2.5">
+          <h3 className="font-serif text-[18px] font-bold leading-tight text-navy dt:text-[19px]">
+            <Link href={pkg.href} className="transition-colors hover:text-gold">
+              {pkg.title}
+            </Link>
+          </h3>
+          {pkg.month && <MonthTag month={pkg.month} className="mt-0.5" />}
+        </div>
 
         <ul className="mt-3 flex flex-col gap-1.5">
           {pkg.highlights.map((h) => (
