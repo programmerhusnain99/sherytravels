@@ -1,4 +1,4 @@
-/** Uppercase eyebrow label with gold rule(s). Center (rules both sides) or left (one rule). */
+/** Uppercase eyebrow label with gold rule(s).Center (rules both sides) or left (one rule). */
 export function Eyebrow({
   children,
   align = "center",
