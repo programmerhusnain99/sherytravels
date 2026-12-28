@@ -38,7 +38,7 @@ export function PackageGrid({
       <div className="no-scrollbar -mx-5 flex items-stretch gap-4 overflow-x-auto pb-3 pl-5 pr-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden dt:mx-0 dt:grid dt:grid-cols-3 dt:gap-7 dt:overflow-visible dt:p-0">
         {shown.map((pkg, i) => (
           <div
-            key={pkg.title + pkg.href}
+            key={pkg.title + pkg.href + i}
             data-card
             className={`w-[80vw] max-w-[330px] flex-none dt:w-auto dt:max-w-none ${
               i >= initial ? "card-in" : ""

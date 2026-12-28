@@ -8,7 +8,7 @@ import { AccentHeading } from "@/components/ui/AccentHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { DropBounce } from "@/components/motion/DropBounce";
 import { Button } from "@/components/ui/Button";
-import { ScrollText } from "@/components/ui/ScrollText";
+import { ClampScroll } from "@/components/ui/ClampScroll";
 import { UmrahArch } from "./UmrahArch";
 
 const CHECKLIST: { Icon: LucideIcon; label: string }[] = [
@@ -58,31 +58,31 @@ export function UmrahSection() {
               </Reveal>
 
               {/* Arch cluster — appears directly under the heading on mobile */}
-              <div className="order-first mt-8 dt:hidden">
+              <div className="order-first mt-8 mb-6 dt:hidden">
                 <UmrahArch />
               </div>
 
-              <ScrollText maxHeight="150px" className="mt-6 max-w-[520px]">
-                <p className="text-[16.5px] font-light leading-[1.72] text-white/90 text-pretty dt:text-[17.5px]">
+              <ClampScroll lines={4} className="mt-6 max-w-[520px] text-[16.5px] leading-[1.72] text-white/90 dt:text-[17.5px]">
+                <p className="font-light text-pretty">
                   Every Umrah journey deserves more than just a booking: it has to be peaceful &amp;
                   focused. Planning visas, flights, hotels, transport, and Ziyarat arrangements can
                   feel overwhelming for new or even experienced pilgrims. Our Umrah travel agents UK
                   never let you be distracted from the spiritual connection you are waiting for.
                 </p>
-                <p className="mt-5 text-[16.5px] font-light leading-[1.72] text-white/90 text-pretty dt:text-[17.5px]">
+                <p className="mt-5 font-light text-pretty">
                   Under the roof of Shery Travels, every detail is handled with care and concern. We
                   support everything from your UK Umrah visa application and document checks straight
                   to the Haram. As a best Umrah agency, our prime duty is to let you enjoy comfortable
                   flights, air-conditioned intercity transport, &amp; carefully chosen hotels in
                   Makkah and Madinah.
                 </p>
-                <p className="mt-5 text-[16.5px] font-light leading-[1.72] text-white/90 text-pretty dt:text-[17.5px]">
+                <p className="mt-5 font-light text-pretty">
                   Pilgrims supported by us also visit the holy cities with guided Ziyarat tours, &amp;
                   always feel partnered with active email, calls &amp; WhatsApp support. Those who are
                   planning Umrah with their soulmates, close friends, or relatives can easily explore
                   and select Umrah deals according to their budget.
                 </p>
-              </ScrollText>
+              </ClampScroll>
 
               {/* Checklist — desktop only */}
               <div className="mb-8 mt-8 hidden max-w-[520px] grid-cols-2 gap-x-7 gap-y-3.5 border-y border-white/20 py-6 dt:grid">

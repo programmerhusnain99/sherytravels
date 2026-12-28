@@ -18,7 +18,7 @@ import { ROUND_TRIPS, INTERCITY, LOCAL, ADDITIONAL } from "@/data/transport/rout
 const PATH = "/umrah-transport/routes/";
 
 const FAQ = [
-  { q: "How do I get a quote for my route?", a: "Share your pickup, destination, dates and group size through our form or on WhatsApp, and a travel expert replies within 24 hours with the right vehicle for your trip." },
+  { q: "How do I get a quote for my route?", a: "Share your pickup, destination, dates and group size through our form or on WhatsApp, and a travel expert replies within 2 hours with the right vehicle for your trip." },
   { q: "How do I book and pay?", a: "You can book through our website, a direct call, or on WhatsApp. Our team confirms your booking and driver details promptly, and arranges payment with you at booking." },
   { q: "Can I customize a round-trip package?", a: "Yes. Any round trip can include Ziyarat tours, extra hotel transfers, shopping visits and sightseeing stops. Tell us your itinerary and we will arrange it end to end." },
   { q: "Do you provide transport for large groups?", a: "Absolutely — from sedans and family vans to the Toyota Hiace, Coaster and a 50-seat King Long bus. Vehicle choice depends on passenger numbers, luggage and the route." },
@@ -49,8 +49,8 @@ export function RoutesContent({
           </div>
           <div className="relative order-2 flex justify-center">
             <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 -z-0 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(219,183,37,0.12),transparent_70%)]" />
-            <div className="hero-float relative h-[330px] w-[290px] overflow-hidden rounded-t-[145px] rounded-b-[16px] bg-lightblue shadow-[0_34px_62px_-26px_rgba(26,62,110,0.5)] dt:h-[420px] dt:w-[380px] dt:rounded-t-[190px]">
-              <Image src="/images/transportation/transport-hero.webp" alt="Transport routes across the holy cities" fill sizes="(max-width:900px) 290px, 380px" priority className="object-cover" />
+            <div className="hero-float relative h-[400px] w-[340px] dt:h-[500px] dt:w-[540px]">
+              <Image src="/images/transport-hero.png" alt="Transport routes across the holy cities" fill sizes="(max-width:900px) 300px, 420px" priority className="object-contain" />
             </div>
           </div>
           <div className="order-4 w-full"><HeroEnquiryForm /></div>
@@ -201,7 +201,7 @@ export function RoutesContent({
         eyebrow="Get in touch with us"
         headingBefore="Plan Your "
         headingAccent="Route"
-        description="Tell us your pickup, destination, dates and group size — a travel expert replies within 24 hours with the right vehicle for your journey."
+        description="Tell us your pickup, destination, dates and group size — a travel expert replies within 2 hours with the right vehicle for your journey."
       />
 
       {/* FAQ */}

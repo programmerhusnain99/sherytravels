@@ -100,8 +100,8 @@ export function TransportationContent({
           </div>
           <div className="relative order-2 flex justify-center">
             <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 -z-0 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(219,183,37,0.12),transparent_70%)]" />
-            <div className="hero-float relative h-[330px] w-[290px] overflow-hidden rounded-t-[145px] rounded-b-[16px] bg-lightblue shadow-[0_34px_62px_-26px_rgba(26,62,110,0.5)] dt:h-[420px] dt:w-[380px] dt:rounded-t-[190px]">
-              <Image src="/images/transportation/transport-hero.webp" alt="Air-conditioned vehicle for Umrah transfers" fill sizes="(max-width:900px) 290px, 380px" priority className="object-cover" />
+            <div className="hero-float relative h-[400px] w-[340px] dt:h-[500px] dt:w-[540px]">
+              <Image src="/images/transport-hero.png" alt="Air-conditioned transport for Umrah transfers" fill sizes="(max-width:900px) 300px, 420px" priority className="object-contain" />
             </div>
           </div>
         </Container>
@@ -110,7 +110,7 @@ export function TransportationContent({
       {/* Reliable Mecca transportation — dark-blue band with an edge-bleed image that dissolves into the navy */}
       <Section bg="navy" className="relative overflow-hidden py-12 dt:py-0 dt:min-h-[540px]">
         <div aria-hidden className="absolute inset-y-0 left-0 hidden w-[46%] dt:block">
-          <Image src="/images/transportation/vehicles/premium.png" alt="" fill sizes="46vw" className="object-cover" />
+          <Image src="/images/transport-2nd-section.jpeg" alt="" fill sizes="46vw" className="object-cover" />
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(26,62,110,0.3)_0%,rgba(26,62,110,0.55)_50%,rgba(26,62,110,0.9)_82%,#1a3e6e_100%)]" />
           <span className="absolute right-0 top-[18%] bottom-[18%] w-px bg-gradient-to-b from-gold/0 via-gold/40 to-gold/0" />
         </div>
@@ -118,7 +118,7 @@ export function TransportationContent({
         <Container className="relative flex items-center dt:min-h-[540px] dt:py-16">
           <div className="w-full dt:ml-[48%] dt:w-[52%]">
             <div className="relative mb-6 h-[200px] w-full overflow-hidden rounded-2xl dt:hidden">
-              <Image src="/images/transportation/vehicles/premium.png" alt="Air-conditioned Umrah transfer" fill sizes="100vw" className="object-cover" />
+              <Image src="/images/transport-2nd-section.jpeg" alt="Family with a private transfer in Makkah" fill sizes="100vw" className="object-cover" />
               <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(26,62,110,0.5)_100%)]" />
             </div>
             <Eyebrow align="left" tone="white" className="mb-4">Reliable transfers</Eyebrow>
@@ -171,12 +171,9 @@ export function TransportationContent({
         <div aria-hidden className="pointer-events-none absolute right-[6%] top-8 hidden h-[280px] w-[280px] rounded-full border border-navy/[0.06] dt:block" />
         <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.5] [background-image:radial-gradient(rgba(26,62,110,0.05)_1px,transparent_1px)] [background-size:22px_22px]" />
         <Container className="relative grid items-center gap-10 dt:grid-cols-2 dt:gap-16">
-          <div className="relative order-2 mx-auto w-full dt:order-1">
-            {/* Gold corner frame */}
-            <span aria-hidden className="pointer-events-none absolute -left-3 -top-3 z-10 h-16 w-16 rounded-tl-2xl border-l-2 border-t-2 border-gold/70" />
-            <span aria-hidden className="pointer-events-none absolute -bottom-3 -right-3 z-10 h-16 w-16 rounded-br-2xl border-b-2 border-r-2 border-gold/70" />
-            <div className="relative h-[360px] w-full overflow-hidden rounded-2xl bg-lightblue shadow-[0_30px_60px_-26px_rgba(26,62,110,0.45)] dt:h-[420px]">
-              <Image src="/images/transportation/transport-madinah.webp" alt="Transfers near Masjid al-Nabawi in Madinah" fill sizes="(max-width:900px) 100vw, 45vw" className="object-cover" />
+          <div className="relative order-2 mx-auto w-full max-w-[460px] dt:order-1">
+            <div className="relative mx-auto h-[340px] w-full dt:h-[460px]">
+              <Image src="/images/transport-madinah-section.png" alt="Masjid an-Nabawi, Madinah" fill sizes="(max-width:900px) 100vw, 45vw" className="object-contain" />
             </div>
           </div>
           <div className="order-1 dt:order-2">

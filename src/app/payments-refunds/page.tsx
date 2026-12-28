@@ -27,7 +27,7 @@ const DATA: PolicyPageData = {
     "Please read it carefully before confirming a booking. By paying a deposit or the full amount for any package, you accept the terms set out below.",
   ],
   contactIntro:
-    "If you have a question about a payment, an invoice, or a refund, our team is happy to help. Reach us using the details below and we'll respond within 24 hours.",
+    "If you have a question about a payment, an invoice, or a refund, our team is happy to help. Reach us using the details below and we'll respond within 2 hours.",
   sections: [
     {
       h: "Accepted Payment Methods",

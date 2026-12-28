@@ -69,8 +69,8 @@ export function FleetsContent({
           <div className="order-4 w-full"><HeroEnquiryForm /></div>
           <div className="relative order-2 flex justify-center">
             <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 -z-0 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(219,183,37,0.12),transparent_70%)]" />
-            <div className="hero-float relative h-[330px] w-[290px] overflow-hidden rounded-t-[145px] rounded-b-[16px] bg-lightblue shadow-[0_34px_62px_-26px_rgba(26,62,110,0.5)] dt:h-[420px] dt:w-[380px] dt:rounded-t-[190px]">
-              <Image src="/images/transportation/fleets-hero.webp" alt="Modern air-conditioned vehicles for Hajj and Umrah travel" fill sizes="(max-width:900px) 290px, 380px" priority className="object-cover" />
+            <div className="hero-float relative h-[400px] w-[340px] dt:h-[500px] dt:w-[540px]">
+              <Image src="/images/transport-hero.png" alt="Transport for Hajj and Umrah travel" fill sizes="(max-width:900px) 300px, 420px" priority className="object-contain" />
             </div>
           </div>
         </Container>
@@ -201,7 +201,7 @@ export function FleetsContent({
         eyebrow="Get in touch with us"
         headingBefore="Reserve Your "
         headingAccent="Ride"
-        description="Tell us your route, dates, and group size — a travel expert replies within 24 hours with the right vehicle for your journey."
+        description="Tell us your route, dates, and group size — a travel expert replies within 2 hours with the right vehicle for your journey."
       />
 
       {/* FAQ */}

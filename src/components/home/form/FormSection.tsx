@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { AccentHeading } from "@/components/ui/AccentHeading";
 import { Reveal } from "@/components/motion/Reveal";
+import { ClampScroll } from "@/components/ui/ClampScroll";
 import { FormEnquiry } from "./FormEnquiry";
 
 const STATS = [
@@ -14,9 +15,9 @@ const STATS = [
 ];
 
 const CONTACTS = [
-  { icon: Phone, label: "+1-667-439-1263", href: "tel:+16674391263" },
-  { icon: Phone, label: "+966-58-384-2090", href: "tel:+966583842090" },
-  { icon: Mail, label: "info@sherytravels.com", href: "mailto:info@sherytravels.com" },
+  { icon: Phone, label: "+44 121 529 7739", href: "tel:+441215297739" },
+  { icon: Phone, label: "+966 58 384 2090", href: "tel:+966583842090" },
+  { icon: Mail, label: "info@sherytravels.co.uk", href: "mailto:info@sherytravels.co.uk" },
 ];
 
 export interface FormSectionProps {
@@ -24,6 +25,8 @@ export interface FormSectionProps {
   headingBefore?: string;
   headingAccent?: string;
   description?: string;
+  /** When set, the description shows this many lines then scrolls (hidden bar). */
+  clampDescription?: { lines: number; linesDt?: number };
 }
 
 /**
@@ -37,7 +40,8 @@ export function FormSection({
   eyebrow = "Get in touch with us",
   headingBefore = "Take The First Step To Plan Your ",
   headingAccent = "Journey",
-  description = "Your journey begins with a simple conversation. Share your dates and preferences, and a travel expert will reply within 24 hours with the best Umrah or Hajj package for you.",
+  description = "Your journey begins with a simple conversation. Share your dates and preferences, and a travel expert will reply within 2 hours with the best Umrah or Hajj package for you.",
+  clampDescription,
 }: FormSectionProps = {}) {
   return (
     <Section bg="navy" className="relative overflow-hidden dt:min-h-[680px]">
@@ -65,9 +69,15 @@ export function FormSection({
               />
             </Reveal>
 
-            <p className="mx-auto mt-5 max-w-[460px] text-[15.5px] font-light leading-[1.7] text-white/90 dt:mx-0 dt:text-[16.5px]">
-              {description}
-            </p>
+            {clampDescription ? (
+              <ClampScroll lines={clampDescription.lines} linesDt={clampDescription.linesDt} className="mx-auto mt-5 max-w-[460px] text-[15.5px] leading-[1.7] text-white/90 dt:mx-0 dt:text-[16.5px]">
+                <p className="font-light text-pretty">{description}</p>
+              </ClampScroll>
+            ) : (
+              <p className="mx-auto mt-5 max-w-[460px] text-[15.5px] font-light leading-[1.7] text-white/90 dt:mx-0 dt:text-[16.5px]">
+                {description}
+              </p>
+            )}
 
             {/* Gold trust stats */}
             <div className="mt-8 flex items-stretch justify-center gap-7 dt:justify-start dt:gap-10">

@@ -14,19 +14,26 @@ export const SITE = {
   /** Short default description used as a fallback only. */
   description:
     "Shery Travels — your trusted partner for Hajj & Umrah pilgrimages with personalized packages, smooth travel, and 24/7 support.",
-  locale: "en_US",
-  /** Social / sameAs profiles for Organization schema. TODO(client): fill real URLs. */
-  sameAs: [] as string[],
+  locale: "en_GB",
+  /** Social / sameAs profiles for Organization schema. */
+  sameAs: [
+    "https://www.facebook.com/sherytravels",
+    "https://www.instagram.com/sherytravels",
+    "https://www.youtube.com/@sherytravels",
+    "https://www.tiktok.com/@sherytravels",
+    "https://www.linkedin.com/company/sherytravels",
+    "https://x.com/SheryTravels",
+  ] as string[],
   /** Contact details for Organization schema. */
-  telephone: "+1-667-439-1263",
-  email: "info@sherytravels.com",
-  /** US office address (from the live Contact page). */
+  telephone: "+44-121-529-7739",
+  email: "info@sherytravels.co.uk",
+  /** UK office address. */
   address: {
-    street: "419 East Cherry Hill Road",
-    city: "Reisterstown",
-    region: "MD",
-    postalCode: "21136",
-    country: "US",
+    street: "226 Warwick Road, Sparkhill",
+    city: "Birmingham",
+    region: "West Midlands",
+    postalCode: "B11 2NB",
+    country: "GB",
   },
   /** Path to the logo in /public (used by Organization schema). */
   logo: "/images/common/common-logo-lockup.webp",

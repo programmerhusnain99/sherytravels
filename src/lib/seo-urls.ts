@@ -16,6 +16,7 @@ export const SEO_URLS: SeoUrl[] = [
   { path: '/umrah-packages/5-star/', lastModified: '2026-11-18', priority: 0.8 },
   { path: '/umrah-packages/ramadan/', lastModified: '2026-11-18', priority: 0.7 },
   { path: '/umrah-packages/december/', lastModified: '2026-11-18', priority: 0.7 },
+  { path: '/umrah-packages/january/', lastModified: '2026-12-25', priority: 0.7 },
   { path: '/hajj-packages/', lastModified: '2026-11-18', priority: 0.9 },
   { path: '/umrah-transport/', lastModified: '2026-11-18', priority: 0.8 },
   { path: '/umrah-transport/vehicles/', lastModified: '2026-11-18', priority: 0.7 },

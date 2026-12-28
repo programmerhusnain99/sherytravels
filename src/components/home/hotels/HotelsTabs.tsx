@@ -71,7 +71,7 @@ export function HotelsTabs({
                 (shows ~2–3; the up/down arrows scroll it). */}
             <div
               data-hotel-scroll
-              className="no-scrollbar hidden max-h-[420px] flex-col gap-4 overflow-y-auto pr-1 dt:flex"
+              className="no-scrollbar hidden max-h-[320px] flex-col gap-4 overflow-y-auto pr-1 dt:flex"
             >
               {hotels.map((h, i) => (
                 <HotelCardDesktop key={h.name} hotel={h} highlighted={i === 0} />
