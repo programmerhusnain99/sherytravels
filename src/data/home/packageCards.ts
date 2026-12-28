@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import {
   FlightsIcon, HotelsIcon, VisaIcon, TransportIcon, GuideIcon,
 } from "@/components/icons/PackageIcons";
+import type { MonthKey } from "@/data/packages/months";
 
 export type PackageCard = {
   title: string;
@@ -9,6 +10,8 @@ export type PackageCard = {
   highlights: string[];
   price: string;
   href: string;
+  /** When set, a coloured month pill is shown beside the card's name. */
+  month?: MonthKey;
 };
 
 export type PackageFeatureIcon = ComponentType<{ className?: string }>;

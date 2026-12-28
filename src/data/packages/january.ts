@@ -93,38 +93,7 @@ export const PAGE_DATA: PackageLandingData = {
       "Booking Umrah or Hajj online can feel confusing when so many agencies make empty promises. Shery Travels is here for your ease and comfort — talk to our team anytime, tell us your plans, and we'll handle the hard work seamlessly. Fill out the booking form before the slots fill up.",
   },
 
-  tiers: [
-    {
-      star: "3 Star",
-      nights: "7 Nights",
-      split: "4 In Makkah & 3 In Madina",
-      rooms: [
-        { room: "Double Room", price: "£519" },
-        { room: "Triple Room", price: "£459" },
-        { room: "Quad Room", price: "£399" },
-      ],
-    },
-    {
-      star: "4 Star",
-      nights: "10 Nights",
-      split: "5 In Makkah & 5 In Madina",
-      rooms: [
-        { room: "Double Room", price: "£819" },
-        { room: "Triple Room", price: "£759" },
-        { room: "Quad Room", price: "£699" },
-      ],
-    },
-    {
-      star: "5 Star",
-      nights: "6 Nights",
-      split: "3 In Makkah & 3 In Madina",
-      rooms: [
-        { room: "Double Room", price: "£959" },
-        { room: "Triple Room", price: "£879" },
-        { room: "Quad Room", price: "£799" },
-      ],
-    },
-  ],
+  monthKey: "january",
 
   faqContent: {
     intro:

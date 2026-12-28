@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PACKAGE_FEATURES, type PackageCard as TPackageCard } from "@/data/home/packageCards";
 import { Skyline } from "./Skyline";
+import { MonthTag } from "./MonthTag";
 
 /** Corner-bracket frame marks, drawn in the foreground over the card. */
 function Corners() {
@@ -62,10 +63,13 @@ export function PackageCard({ pkg }: { pkg: TPackageCard }) {
           </div>
         </div>
 
-        {/* Title */}
-        <h3 className="mt-2.5 font-serif text-[15px] font-bold leading-none text-navy dt:text-[16px]">
-          {pkg.title}
-        </h3>
+        {/* Title + month tag */}
+        <div className="mt-2.5 flex items-center justify-between gap-2.5">
+          <h3 className="font-serif text-[15px] font-bold leading-none text-navy dt:text-[16px]">
+            {pkg.title}
+          </h3>
+          {pkg.month && <MonthTag month={pkg.month} />}
+        </div>
 
         {/* Skyline band — sits just above the divider line above the icons */}
         <div className="pt-1 text-lightblue" aria-hidden>

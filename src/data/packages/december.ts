@@ -93,38 +93,7 @@ export const PAGE_DATA: PackageLandingData = {
       "Every Muslim wishes to perform Umrah at least once in their lifetime, and the Christmas holidays are the perfect time to make it even more memorable. Whether you travel solo or in a group, Shery Travels is the choice for customer-first service and flawless planning — start your spiritual journey in the best month of the year.",
   },
 
-  tiers: [
-    {
-      star: "3 Star",
-      nights: "7 Nights",
-      split: "4 In Makkah & 3 In Madina",
-      rooms: [
-        { room: "Double Room", price: "£1,250" },
-        { room: "Triple Room", price: "£1,090" },
-        { room: "Quad Room", price: "£940" },
-      ],
-    },
-    {
-      star: "4 Star",
-      nights: "10 Nights",
-      split: "5 In Makkah & 5 In Madina",
-      rooms: [
-        { room: "Double Room", price: "£1,395" },
-        { room: "Triple Room", price: "£1,250" },
-        { room: "Quad Room", price: "£1,140" },
-      ],
-    },
-    {
-      star: "5 Star",
-      nights: "6 Nights",
-      split: "3 In Makkah & 3 In Madina",
-      rooms: [
-        { room: "Double Room", price: "£1,950" },
-        { room: "Triple Room", price: "£1,790" },
-        { room: "Quad Room", price: "£1,670" },
-      ],
-    },
-  ],
+  monthKey: "december",
 
   faqContent: {
     intro:
