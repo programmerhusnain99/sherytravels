@@ -115,36 +115,41 @@ export function RamadanPage() {
         </Container>
       </Section>
 
-      {/* ───────── NEW #2 · What sets us apart — sticky render + feature list ───────── */}
+      {/* ───────── NEW #2 · What sets us apart — bento grid with render anchor ───────── */}
       <Section bg="white" className="relative overflow-hidden bg-gradient-to-b from-white via-ice/50 to-white py-11 dt:py-16">
         <div aria-hidden className="pointer-events-none absolute -right-24 top-24 h-[340px] w-[340px] rounded-full bg-[radial-gradient(circle,rgba(219,183,37,0.1),transparent_70%)] blur-2xl" />
+        <div aria-hidden className="pointer-events-none absolute -left-24 bottom-10 h-[320px] w-[320px] rounded-full bg-[radial-gradient(circle,rgba(47,128,237,0.08),transparent_70%)] blur-2xl" />
         <Container className="relative">
-          <div className="grid gap-9 dt:grid-cols-[minmax(0,410px)_minmax(0,1fr)] dt:gap-14">
-            {/* left: heading + render (sticky on desktop) */}
-            <div className="text-center dt:sticky dt:top-24 dt:self-start dt:text-left">
-              <Eyebrow align="center" className="mb-4 dt:justify-start">{RAMADAN.features.eyebrow}</Eyebrow>
-              <AccentHeading as="h2" before={RAMADAN.features.before} accent={RAMADAN.features.accent} className="text-[26px] leading-tight text-navy dt:text-[36px]" />
-              <ClampScroll lines={4} className="mx-auto mt-4 max-w-[520px] text-[14.5px] leading-relaxed text-navy/70 dt:mx-0 dt:text-[15.5px]">
-                <p className="font-light text-pretty">{RAMADAN.features.intro}</p>
-              </ClampScroll>
-              <div className="relative mx-auto mt-7 h-[230px] w-[250px] dt:h-[320px] dt:w-full">
-                <Image src={KAABA_CLOCK} alt="The Kaaba and the Makkah Clock Tower" fill sizes="(max-width:900px) 250px, 410px" className="object-contain drop-shadow-[0_30px_50px_rgba(26,62,110,0.3)]" />
+          <div className="mx-auto mb-9 max-w-[780px] text-center dt:mb-12">
+            <Eyebrow align="center" className="mb-4">{RAMADAN.features.eyebrow}</Eyebrow>
+            <AccentHeading as="h2" before={RAMADAN.features.before} accent={RAMADAN.features.accent} className="text-[26px] leading-tight text-navy dt:text-[38px]" />
+            <ClampScroll lines={3} className="mx-auto mt-4 max-w-[640px] text-[14.5px] leading-relaxed text-navy/70 dt:text-[16px]">
+              <p className="font-light text-pretty">{RAMADAN.features.intro}</p>
+            </ClampScroll>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 dt:grid-cols-3 dt:gap-5">
+            {/* render anchor tile (spans two rows on desktop) */}
+            <div className="relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-3xl bg-gradient-to-br from-navy to-[#102a4d] p-6 text-white dt:row-span-2">
+              <div aria-hidden className="pointer-events-none absolute -top-6 left-1/2 h-[220px] w-[220px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(219,183,37,0.25),transparent_70%)] dt:h-[300px] dt:w-[300px]" />
+              <Image src={KAABA_CLOCK} alt="The Kaaba and the Makkah Clock Tower" fill sizes="(max-width:640px) 100vw, 360px" className="object-contain object-top p-5" />
+              <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-navy via-navy/90 to-transparent" />
+              <div className="relative z-10 mt-auto pt-24">
+                <p className="font-serif text-[20px] font-bold leading-snug dt:text-[22px]">Your Ramadan, handled end to end</p>
+                <p className="mt-1.5 text-[13px] font-light text-white/75">From your niyyah to your final Ziyarat — seven ways we carry the load for you.</p>
               </div>
             </div>
-            {/* right: 7 features */}
-            <div className="flex flex-col gap-4">
-              {RAMADAN.features.items.map(({ Icon, title, body }) => (
-                <div key={title} className="group flex gap-4 rounded-2xl border border-navy/10 bg-white p-5 shadow-[0_18px_44px_-30px_rgba(26,62,110,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/50">
-                  <span className="grid h-11 w-11 flex-none place-items-center rounded-xl bg-gradient-to-br from-gold to-[#b4871a] text-navy shadow-[0_10px_22px_-10px_rgba(219,183,37,0.65)]"><Icon size={20} aria-hidden /></span>
-                  <div className="min-w-0">
-                    <h3 className="font-serif text-[16px] font-bold leading-tight text-navy dt:text-[16.5px]">{title}</h3>
-                    <ClampScroll lines={4} className="mt-1.5 text-[13.5px] leading-relaxed text-navy/70">
-                      <p className="font-light text-pretty">{body}</p>
-                    </ClampScroll>
-                  </div>
-                </div>
-              ))}
-            </div>
+
+            {RAMADAN.features.items.map(({ Icon, title, body }, i) => (
+              <div key={title} className="group relative overflow-hidden rounded-2xl border border-navy/10 bg-white p-5 shadow-[0_18px_44px_-30px_rgba(26,62,110,0.5)] transition-all duration-300 hover:-translate-y-1 hover:border-gold/50">
+                <span aria-hidden className="pointer-events-none absolute right-3 top-1 font-serif text-[46px] font-bold leading-none text-navy/[0.06]">{String(i + 1).padStart(2, "0")}</span>
+                <span className="relative grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-gold to-[#b4871a] text-navy shadow-[0_10px_22px_-10px_rgba(219,183,37,0.65)]"><Icon size={20} aria-hidden /></span>
+                <h3 className="relative mt-3 font-serif text-[15.5px] font-bold leading-tight text-navy">{title}</h3>
+                <ClampScroll lines={4} className="relative mt-1.5 text-[13px] leading-relaxed text-navy/65">
+                  <p className="font-light text-pretty">{body}</p>
+                </ClampScroll>
+              </div>
+            ))}
           </div>
         </Container>
       </Section>
