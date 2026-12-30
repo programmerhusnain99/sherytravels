@@ -27,6 +27,7 @@ const MADINAH = "/images/transport-madinah-section.png";
 const KAABA_CLOCK = "/images/umrah/pages/index/highlight.png";
 const CLOCK = "/images/contact-hero.png";
 const PICK_IMG = [HARAM, MADINAH, KAABA_CLOCK];
+const ASHRA_IMG = [HARAM, KAABA_CLOCK, MADINAH];
 
 /** Redesigned, bespoke Ramadan Umrah page — every section a distinct, image-rich layout. */
 export function RamadanPage() {
@@ -84,6 +85,11 @@ export function RamadanPage() {
       {/* ───────── NEW #1 · Inside Each Ashra — price timeline with Madinah render ───────── */}
       <Section bg="navy" className="relative overflow-hidden py-11 dt:py-16">
         <div aria-hidden className="pointer-events-none absolute left-1/2 -top-24 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(219,183,37,0.14),transparent_70%)]" />
+        {/* decorative crescent + stars */}
+        <svg aria-hidden viewBox="0 0 24 24" fill="currentColor" className="pointer-events-none absolute right-6 top-8 hidden h-24 w-24 text-gold/[0.07] dt:block"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+        <div aria-hidden className="pointer-events-none absolute left-[12%] top-14 hidden h-1.5 w-1.5 rotate-45 rounded-[1px] bg-gold/25 dt:block" />
+        <div aria-hidden className="pointer-events-none absolute left-[22%] top-24 hidden h-1 w-1 rotate-45 rounded-[1px] bg-gold/20 dt:block" />
+        <div aria-hidden className="pointer-events-none absolute right-[18%] bottom-16 hidden h-1.5 w-1.5 rotate-45 rounded-[1px] bg-gold/20 dt:block" />
         <Container className="relative">
           <div className="mb-9 grid items-center gap-8 dt:mb-12 dt:grid-cols-[minmax(0,1fr)_minmax(0,380px)] dt:gap-12">
             <div className="text-center dt:text-left">
@@ -91,14 +97,18 @@ export function RamadanPage() {
               <AccentHeading as="h2" before={RAMADAN.ashras.before} accent={RAMADAN.ashras.accent} className="text-[26px] leading-tight text-white dt:text-[38px]" />
               <p className="mx-auto mt-4 max-w-[560px] text-[15px] font-light leading-relaxed text-white/70 dt:mx-0 dt:text-[16px]">{RAMADAN.ashras.intro}</p>
             </div>
-            <div className="relative mx-auto h-[200px] w-[280px] dt:h-[280px] dt:w-full">
-              <Image src={MADINAH} alt="Masjid an-Nabawi, Madinah" fill sizes="(max-width:900px) 280px, 380px" className="object-contain drop-shadow-[0_30px_50px_rgba(0,0,0,0.45)]" />
+            <div className="relative mx-auto h-[220px] w-[300px] dt:h-[300px] dt:w-full">
+              <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[220px] w-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(219,183,37,0.22),transparent_70%)] dt:h-[300px] dt:w-[300px]" />
+              <Image src={MADINAH} alt="Masjid an-Nabawi, Madinah" fill sizes="(max-width:900px) 300px, 380px" className="object-contain drop-shadow-[0_30px_50px_rgba(0,0,0,0.45)]" />
             </div>
           </div>
           <div className="grid gap-5 dt:grid-cols-3 dt:gap-6">
-            {RAMADAN.ashras.steps.map((s) => (
-              <div key={s.n} className="relative rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.08] to-white/[0.015] p-6">
-                <div className="mb-4 flex items-center justify-between">
+            {RAMADAN.ashras.steps.map((s, i) => (
+              <div key={s.n} className="group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.1] to-white/[0.015] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-gold/40">
+                <div aria-hidden className="pointer-events-none absolute -bottom-6 -right-6 h-32 w-32 opacity-[0.13] transition-opacity duration-300 group-hover:opacity-25">
+                  <Image src={ASHRA_IMG[i]} alt="" fill sizes="130px" className="object-contain object-bottom" />
+                </div>
+                <div className="relative mb-4 flex items-center justify-between">
                   <span className="grid h-[52px] w-[52px] place-items-center rounded-full bg-gradient-to-br from-gold to-[#b4871a] font-serif text-[18px] font-bold text-navy shadow-[0_12px_26px_-10px_rgba(219,183,37,0.7)]">{s.n}</span>
                   <span className="inline-flex items-center gap-1" title={`Crowd: ${s.crowd}`}>
                     {Array.from({ length: 3 }).map((_, d) => (
@@ -106,10 +116,10 @@ export function RamadanPage() {
                     ))}
                   </span>
                 </div>
-                <h3 className="font-serif text-[21px] font-bold text-white">{s.name}</h3>
-                <div className="mt-2 inline-flex rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-[12.5px] font-semibold text-gold">{s.dates}</div>
-                <p className="mt-2 text-[13px] font-medium uppercase tracking-wide text-white/50">{s.tone}</p>
-                <p className="mt-3 text-[13.5px] font-light leading-relaxed text-white/70">{s.body}</p>
+                <h3 className="relative font-serif text-[21px] font-bold text-white">{s.name}</h3>
+                <div className="relative mt-2 inline-flex rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-[12.5px] font-semibold text-gold">{s.dates}</div>
+                <p className="relative mt-2 text-[13px] font-medium uppercase tracking-wide text-white/50">{s.tone}</p>
+                <p className="relative mt-3 text-[13.5px] font-light leading-relaxed text-white/75">{s.body}</p>
               </div>
             ))}
           </div>
