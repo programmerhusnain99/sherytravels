@@ -39,12 +39,14 @@ export function FeatureBento() {
         return (
           <div
             key={`${i}-${shown}`}
-            className={`card-in group relative overflow-hidden rounded-2xl border border-navy/10 bg-white p-5 shadow-[0_18px_44px_-30px_rgba(26,62,110,0.5)] transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-gold/50 ${shown ? "" : "hidden dt:block"}`}
+            className={`card-in group relative overflow-hidden rounded-2xl border border-navy/10 bg-gradient-to-br from-white to-ice/40 p-5 shadow-[0_18px_44px_-30px_rgba(26,62,110,0.5)] transition-all duration-300 hover:-translate-y-1 hover:border-gold/50 hover:shadow-[0_34px_60px_-30px_rgba(26,62,110,0.45)] ${shown ? "" : "hidden dt:block"}`}
           >
-            <span aria-hidden className="pointer-events-none absolute right-3 top-1 font-serif text-[46px] font-bold leading-none text-navy/[0.06]">{String(i + 1).padStart(2, "0")}</span>
-            <span className="relative grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-gold to-[#b4871a] text-navy shadow-[0_10px_22px_-10px_rgba(219,183,37,0.65)]"><Icon size={20} aria-hidden /></span>
-            <h3 className="relative mt-3 font-serif text-[15.5px] font-bold leading-tight text-navy">{title}</h3>
-            <ClampScroll lines={4} className="relative mt-1.5 text-[13px] leading-relaxed text-navy/65">
+            <span aria-hidden className="pointer-events-none absolute -right-7 -top-7 h-24 w-24 rounded-full bg-gold/0 blur-2xl transition-colors duration-300 group-hover:bg-gold/25" />
+            <span aria-hidden className="pointer-events-none absolute right-2 top-0 font-serif text-[52px] font-bold leading-none text-navy/[0.05] transition-colors duration-300 group-hover:text-gold/20">{String(i + 1).padStart(2, "0")}</span>
+            <span className="relative grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-gold to-[#b4871a] text-navy shadow-[0_12px_24px_-10px_rgba(219,183,37,0.7)] ring-4 ring-gold/10 transition-transform duration-300 group-hover:-rotate-6"><Icon size={22} aria-hidden /></span>
+            <h3 className="relative mt-3.5 font-serif text-[15.5px] font-bold leading-tight text-navy">{title}</h3>
+            <span aria-hidden className="relative mt-2.5 block h-[3px] w-9 rounded-full bg-gradient-to-r from-gold to-gold/0" />
+            <ClampScroll lines={4} className="relative mt-2.5 text-[13px] leading-relaxed text-navy/65">
               <p className="font-light text-pretty">{body}</p>
             </ClampScroll>
           </div>
