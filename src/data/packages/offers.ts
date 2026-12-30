@@ -56,15 +56,15 @@ export const OFFERS: Offer[] = [
   { month: "january", star: 5, label: "14 Nights", split: SPLIT_14, price: "£1069" },
 
   // ── Ramadan ──
-  { month: "ramadan", star: 3, label: "First Ashra 7 Nights", split: SPLIT_7, price: "£1095" },
-  { month: "ramadan", star: 3, label: "Last 10 Nights", split: SPLIT_10, price: "£1250" },
-  { month: "ramadan", star: 3, label: "14 Nights", split: SPLIT_14, price: "£1549" },
-  { month: "ramadan", star: 4, label: "First Ashra 7 Nights", split: SPLIT_7, price: "£1279" },
-  { month: "ramadan", star: 4, label: "Last 10 Nights", split: SPLIT_10, price: "£1419" },
-  { month: "ramadan", star: 4, label: "14 Nights", split: SPLIT_14, price: "£1689" },
-  { month: "ramadan", star: 5, label: "First Ashra 7 Nights", split: SPLIT_7, price: "£1531" },
-  { month: "ramadan", star: 5, label: "Last 10 Nights", split: SPLIT_10, price: "£1659" },
-  { month: "ramadan", star: 5, label: "14 Nights", split: SPLIT_14, price: "£1869" },
+  { month: "ramadan", star: 3, label: "First Ashra 7 Nights", split: SPLIT_7, price: "£1050" },
+  { month: "ramadan", star: 3, label: "Last 10 Nights", split: SPLIT_10, price: "£1290" },
+  { month: "ramadan", star: 3, label: "14 Nights", split: SPLIT_14, price: "£1295" },
+  { month: "ramadan", star: 4, label: "First Ashra 7 Nights", split: SPLIT_7, price: "£1250" },
+  { month: "ramadan", star: 4, label: "Last 10 Nights", split: SPLIT_10, price: "£1455" },
+  { month: "ramadan", star: 4, label: "14 Nights", split: SPLIT_14, price: "£1495" },
+  { month: "ramadan", star: 5, label: "First Ashra 7 Nights", split: SPLIT_7, price: "£1550" },
+  { month: "ramadan", star: 5, label: "Last 10 Nights", split: SPLIT_10, price: "£1690" },
+  { month: "ramadan", star: 5, label: "14 Nights", split: SPLIT_14, price: "£1750" },
 ];
 
 export function offersByMonth(month: MonthKey): Offer[] {
