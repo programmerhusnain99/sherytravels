@@ -12,6 +12,7 @@ import { PackageGrid } from "@/components/home/packages/PackageGrid";
 import { PackagesShowcase } from "@/components/home/packages/PackagesShowcase";
 import { FormSection } from "@/components/home/form/FormSection";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
+import { FeatureBento } from "./FeatureBento";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/seo";
 import { pageImages } from "@/lib/umrahImages";
@@ -128,29 +129,7 @@ export function RamadanPage() {
             </ClampScroll>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 dt:grid-cols-3 dt:gap-5">
-            {/* render anchor tile (spans two rows on desktop) */}
-            <div className="relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-3xl bg-gradient-to-br from-navy to-[#102a4d] p-6 text-white dt:row-span-2">
-              <div aria-hidden className="pointer-events-none absolute -top-6 left-1/2 h-[220px] w-[220px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(219,183,37,0.25),transparent_70%)] dt:h-[300px] dt:w-[300px]" />
-              <Image src={KAABA_CLOCK} alt="The Kaaba and the Makkah Clock Tower" fill sizes="(max-width:640px) 100vw, 360px" className="object-contain object-top p-5" />
-              <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-navy via-navy/90 to-transparent" />
-              <div className="relative z-10 mt-auto pt-24">
-                <p className="font-serif text-[20px] font-bold leading-snug dt:text-[22px]">Your Ramadan, handled end to end</p>
-                <p className="mt-1.5 text-[13px] font-light text-white/75">From your niyyah to your final Ziyarat — seven ways we carry the load for you.</p>
-              </div>
-            </div>
-
-            {RAMADAN.features.items.map(({ Icon, title, body }, i) => (
-              <div key={title} className="group relative overflow-hidden rounded-2xl border border-navy/10 bg-white p-5 shadow-[0_18px_44px_-30px_rgba(26,62,110,0.5)] transition-all duration-300 hover:-translate-y-1 hover:border-gold/50">
-                <span aria-hidden className="pointer-events-none absolute right-3 top-1 font-serif text-[46px] font-bold leading-none text-navy/[0.06]">{String(i + 1).padStart(2, "0")}</span>
-                <span className="relative grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-gold to-[#b4871a] text-navy shadow-[0_10px_22px_-10px_rgba(219,183,37,0.65)]"><Icon size={20} aria-hidden /></span>
-                <h3 className="relative mt-3 font-serif text-[15.5px] font-bold leading-tight text-navy">{title}</h3>
-                <ClampScroll lines={4} className="relative mt-1.5 text-[13px] leading-relaxed text-navy/65">
-                  <p className="font-light text-pretty">{body}</p>
-                </ClampScroll>
-              </div>
-            ))}
-          </div>
+          <FeatureBento />
         </Container>
       </Section>
 
