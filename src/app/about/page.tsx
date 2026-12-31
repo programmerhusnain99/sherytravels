@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Users, HeartHandshake, Check, ClipboardList, Crown, BadgeCheck } from "lucide-react";
+import { Users, HeartHandshake, Check, Landmark, Sparkles, CarFront, FileCheck2, Target, Eye } from "lucide-react";
 import { pageMetadata, breadcrumbSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { PageShell } from "@/components/layout/PageShell";
@@ -20,27 +20,32 @@ const ABOUT_HERO_DESCRIPTION =
 
 export const metadata = pageMetadata({
   path: PATH,
-  title: "Shery Travels: A top-rated Hajj & Umrah Travel Agency in UK",
+  title: "Shery Travels: Most reliable Hajj & Umrah Travel Agency in UK",
   description:
     "Shery Travels provides travel assistance for Hajj and Umrah pilgrims. It presents 3-, 4- and 5-star, customised and VIP packages for British Muslims with flexible payment options.",
   ogType: "article",
 });
 
-const PILLARS = [
+const SERVICES = [
   {
-    Icon: ClipboardList,
-    title: "Simple Booking Process",
-    body: "Now pilgrims book their Umrah or Hajj first and pay later, becoming our partners with the lowest initial deposit of 30%. Filling out one form keeps you updated about price and travel updates via WhatsApp, phone calls, texts, and social media.",
+    Icon: Landmark,
+    title: "Seamless Hajj Services",
+    body: "We handle every logistical detail of Hajj with dedicated on-ground support. Our Hajj packages are inclusive, budget-friendly and fully personalised — book by filling one form and paying the lowest initial deposit.",
   },
   {
-    Icon: Crown,
-    title: "VIP & Highly Personalized Packages",
-    body: "Our founder had a vision of solving every small problem the Muslim community in the UK faces with Hajj & Umrah. That's why we present 3-Star, 4-Star, and 5-Star deals at very reasonable prices, with customisation & VIP packages also available. We prioritise your preferences.",
+    Icon: Sparkles,
+    title: "Unmatched Umrah Solutions",
+    body: "Outstanding Umrah packages that answer every concern of the Muslim community — 3-Star, 4-Star and 5-Star deals at reasonable prices, plus customisation and VIP options. Your preferences always come first.",
   },
   {
-    Icon: BadgeCheck,
-    title: "Registered Travel Agency",
-    body: "We not only aim and work towards excellence — we are ATOL protected, and all our arrangements are Nusuk-supported. We are registered in Saudi Arabia and UK Government compliant, with a team capable of handling small to complicated issues, online & offline, anytime.",
+    Icon: CarFront,
+    title: "Smooth & Sacred Travels",
+    body: "Travel between Jeddah, Makkah and Madinah in modern, air-conditioned vehicles with experienced drivers — punctual airport pickups, Ziyarat tours and stress-free inter-city transfers on your schedule.",
+  },
+  {
+    Icon: FileCheck2,
+    title: "Easy Visa & Documentation",
+    body: "No more worrying about embassy requirements and paperwork. We handle the entire visa application accurately and efficiently, keeping you updated at every step so your documents are ready right on time.",
   },
 ];
 
@@ -101,6 +106,35 @@ export default function AboutPage() {
         </Container>
       </Section>
 
+      {/* Our Founder's Inspiration | Mission & Vision */}
+      <Section bg="white" className="relative overflow-hidden bg-gradient-to-b from-white to-ice/60 py-11 dt:py-16">
+        <div aria-hidden className="pointer-events-none absolute -right-24 top-10 h-[320px] w-[320px] rounded-full bg-[radial-gradient(circle,rgba(219,183,37,0.1),transparent_70%)] blur-2xl" />
+        <Container className="relative">
+          <div className="mx-auto max-w-[820px] text-center">
+            <Eyebrow align="center" className="mb-4">Our Identity</Eyebrow>
+            <AccentHeading as="h2" before="Our Founder&apos;s Inspiration, Mission &amp; " accent="Vision" className="text-[27px] leading-tight text-navy dt:text-[38px]" />
+            <p className="mx-auto mt-5 max-w-[700px] text-[15.5px] font-light leading-[1.7] text-navy/80 dt:text-[16.5px]">
+              Under the vision and leadership of our founder, <span className="font-semibold text-navy">Shaharryar Bilal</span>, we aim to build a platform grounded in customer care, dedication and sincere efforts. We intend to make every sacred journey memorable through personal attention and complete peace of mind — earning the trust of every pilgrim so they confidently return to Shery Travels and recommend us to their friends and family.
+            </p>
+          </div>
+          <div className="mx-auto mt-8 grid max-w-[880px] gap-4 dt:mt-10 dt:grid-cols-2 dt:gap-5">
+            {[
+              { Icon: Target, title: "Our Mission", body: "To make every sacred journey memorable — delivering personal attention, complete peace of mind and faith-first care from the first enquiry to the safe return home." },
+              { Icon: Eye, title: "Our Vision", body: "A platform grounded in customer care, dedication and sincere effort that every British Muslim trusts for Hajj & Umrah — and recommends to those they love." },
+            ].map(({ Icon, title, body }) => (
+              <div key={title} className="group relative overflow-hidden rounded-2xl border border-navy/10 bg-white p-6 shadow-[0_18px_44px_-30px_rgba(26,62,110,0.5)] transition-all duration-300 hover:-translate-y-1 hover:border-gold/50">
+                <span aria-hidden className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-gold/0 blur-2xl transition-colors duration-300 group-hover:bg-gold/20" />
+                <div className="relative mb-3 flex items-center gap-3">
+                  <span className="grid h-12 w-12 flex-none place-items-center rounded-2xl bg-gradient-to-br from-gold to-[#b4871a] text-navy shadow-[0_12px_24px_-10px_rgba(219,183,37,0.7)] ring-4 ring-gold/10"><Icon size={22} /></span>
+                  <h3 className="font-serif text-[18px] font-bold text-navy">{title}</h3>
+                </div>
+                <p className="relative text-[14px] font-light leading-relaxed text-navy/70">{body}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
       {/* Story — dark-blue band with image */}
       <Section bg="navy" className="relative overflow-hidden py-12 dt:py-16">
         <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(219,183,37,0.12),transparent_70%)]" />
@@ -147,8 +181,8 @@ export default function AboutPage() {
               We reform itineraries for our customers and ensure that travellers have their best time in KSA without any unpleasant experience. From hotel reservations to planning Ziyarat during Hajj &amp; Umrah, our team coordinates and makes your sacred journey smooth and easy.
             </p>
           </div>
-          <div className="grid gap-4 dt:grid-cols-3 dt:gap-5">
-            {PILLARS.map(({ Icon, title, body }, i) => (
+          <div className="grid gap-4 dt:grid-cols-2 dt:gap-5">
+            {SERVICES.map(({ Icon, title, body }, i) => (
               <div
                 key={title}
                 className="group relative overflow-hidden rounded-xl border border-navy/10 bg-white p-5 shadow-[0_16px_36px_-30px_rgba(26,62,110,0.45)] transition-transform duration-300 hover:-translate-y-1"
@@ -205,7 +239,8 @@ export default function AboutPage() {
         eyebrow="Stay Connected"
         headingBefore="Direct Flights. Handpicked Stays. Real Care. Let's "
         headingAccent="Start!"
-        description="Many pilgrims waste too much time comparing different Umrah travel partners and end up picking the one who hardly cares. Our expertise and services speak louder than our words. Let's begin and connect with Allah."
+        description="We don't just aim for excellence — we're ATOL protected and all our arrangements are Nusuk-supported. Registered in Saudi Arabia and UK Government compliant, we partner with top airlines including British Airways, Emirates, Qatar Airways and Etihad. Our expertise and services speak louder than our words — let's begin and connect with Allah."
+        clampDescription={{ lines: 4 }}
       />
 
       {/* FAQ */}
